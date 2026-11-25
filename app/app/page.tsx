@@ -7,6 +7,7 @@ import { ClientDoc, DOC_CSS, type Approval, type Partner } from "@/components/Cl
 import { SECCIONES, SECCION_TITULO, type Resumen } from "@/lib/schema";
 import { indexSource, validateItem, findClauses, readability, anchorToSource } from "@/lib/validate";
 import { clasificarDocumento, detectarTensiones } from "@/lib/curate";
+import { anonimizar, ETIQUETA_DATO, type Anonimizacion, type TipoDato } from "@/lib/anonimizar";
 import { isBlocking, type Meta, type ReviewItem } from "@/lib/types";
 
 const MAX_CHARS = 150_000;
@@ -67,6 +68,15 @@ export default function Home() {
 
   const fuente = useMemo(() => indexSource(source), [source]);
 
+  // Candado 2: anonimización. Se aplica al cargar (PDF o ejemplo) y otra vez antes de generar,
+  // de modo que el texto que se valida es exactamente el que recibió el modelo.
+  const [anon, setAnon] = useState<Pick<Anonimizacion, "total" | "reemplazos"> | null>(null);
+  function cargarTexto(raw: string) {
+    const a = anonimizar(raw);
+    setSource(a.texto);
+    setAnon({ total: a.total, reemplazos: a.reemplazos });
+  }
+
   // Candado 1: curación de la fuente (determinística, se recalcula al cambiar el texto)
   const curacion = useMemo(() => {
     if (source.trim().length < 500) return null;
@@ -79,7 +89,7 @@ export default function Home() {
     const s = SAMPLES.find((x) => x.id === id)!;
     const r = await fetch(`/samples/${id}.txt`);
     if (!r.ok) return setError("No se pudo cargar la póliza de ejemplo.");
-    setSource(await r.text());
+    cargarTexto(await r.text());
     setSampleId(id);
     setPdfInfo(null);
     setPartner((p) => ({ ...p, ...s.partner }));
@@ -96,7 +106,7 @@ export default function Home() {
       setPdfInfo(null);
       return setError(j.error);
     }
-    setSource(j.text);
+    cargarTexto(j.text);
     setSampleId(null);
     setPdfInfo(`${file.name}: ${j.pages} páginas, ${j.text.length.toLocaleString("es-PE")} caracteres extraídos${j.truncated ? " (recortado al límite)" : ""}. Revisa el texto antes de generar.`);
   }
@@ -157,6 +167,17 @@ export default function Home() {
     setError(null);
     if (source.trim().length < 500) return setError("Carga o pega una póliza (mínimo 500 caracteres).");
     if (source.length > MAX_CHARS) return setError(`El texto supera ${MAX_CHARS.toLocaleString("es-PE")} caracteres. Recórtalo a las condiciones relevantes.`);
+    // Texto pegado o editado: se anonimiza aquí, antes de que salga del navegador.
+    const a = anonimizar(source);
+    const texto = a.texto;
+    if (a.total > 0) {
+      setSource(texto);
+      setAnon((prev) => {
+        const r: Partial<Record<TipoDato, number>> = { ...(prev?.reemplazos ?? {}) };
+        for (const [k, v] of Object.entries(a.reemplazos)) r[k as TipoDato] = (r[k as TipoDato] ?? 0) + (v ?? 0);
+        return { total: (prev?.total ?? 0) + a.total, reemplazos: r };
+      });
+    }
     setStep("loading");
     setProgress(0);
     setElapsed(0);
@@ -169,7 +190,7 @@ export default function Home() {
         signal: ac.signal,
         method: "POST",
         headers: { "Content-Type": "application/json", "x-access-code": accessCode },
-        body: JSON.stringify({ text: source, tono }),
+        body: JSON.stringify({ text: texto, tono }),
       });
       if (!res.ok || !res.body) {
         const j = await res.json().catch(() => ({}));
@@ -192,7 +213,7 @@ export default function Home() {
           if (ev.type === "progress") setProgress(ev.chars);
           if (ev.type === "error") throw new Error(ev.error);
           if (ev.type === "result") {
-            await accept(ev.resumen, ev.meta, source);
+            await accept(ev.resumen, ev.meta, texto);
             return;
           }
         }
@@ -450,6 +471,19 @@ export default function Home() {
                         </span>
                       </div>
                       <p className="small" style={{ margin: "6px 0 0" }}>{curacion.clasif.razon}</p>
+                      <div className="row small" style={{ marginTop: 6, gap: 6 }}>
+                        <b>Datos personales:</b>
+                        {anon && anon.total > 0 ? (
+                          <span className="chip ok" title="Se reemplazan antes de enviar el texto al modelo">
+                            🛡 {anon.total} reemplazados ·{" "}
+                            {Object.entries(anon.reemplazos)
+                              .map(([k, v]) => `${ETIQUETA_DATO[k as TipoDato]} (${v})`)
+                              .join(", ")}
+                          </span>
+                        ) : (
+                          <span className="chip neutral">No se detectaron en campos del asegurado</span>
+                        )}
+                      </div>
                       {curacion.clasif.bloquea && (
                         <div className="alert bad small" style={{ marginTop: 8 }}>
                           Generación bloqueada: solo se resumen pólizas (condiciones generales y particulares). Carga el documento contractual.

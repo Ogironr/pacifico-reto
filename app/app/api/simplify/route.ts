@@ -3,6 +3,7 @@ import { systemPrompt, userPrompt, PROMPT_VERSION, type Tono } from "@/lib/promp
 import { checkAccess, MAX_CHARS } from "@/lib/guard";
 import { generateJson, isConfigured, LlmError } from "@/lib/llm";
 import { clasificarDocumento } from "@/lib/curate";
+import { anonimizar } from "@/lib/anonimizar";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -17,7 +18,9 @@ export async function POST(req: Request) {
   } catch {
     return Response.json({ error: "Solicitud inválida." }, { status: 400 });
   }
-  const text = (body.text ?? "").trim();
+  // Candado 2 también en el servidor: los datos del asegurado se reemplazan antes de
+  // cualquier llamada al modelo, aunque el cliente no lo haya hecho.
+  const text = anonimizar((body.text ?? "").trim()).texto;
   const tono: Tono = body.tono === "usted" ? "usted" : "tu";
   if (text.length < 500) {
     return Response.json({ error: "El texto es muy corto para ser una póliza (mínimo 500 caracteres)." }, { status: 400 });

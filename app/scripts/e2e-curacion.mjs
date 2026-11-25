@@ -23,6 +23,14 @@ for (const f of readdirSync(dir).filter((x) => x.toLowerCase().endsWith(".pdf"))
   const c = cur.clasificacion;
   let linea = `${f}\n  ${ex.pages} págs · ${c.etiqueta} · ${c.bloquea ? "BLOQUEADO" : "pasa"} · huella ${cur.huella.slice(0, 12)}…`;
   if (cur.tensiones.length) linea += `\n  tensiones: ${cur.tensiones.map((t) => t.tema).join(", ")}`;
+  linea += `\n  datos personales reemplazados: ${cur.anonimizacion.total} ${JSON.stringify(cur.anonimizacion.reemplazos)}`;
+  // Candado 2: el nombre del saludo de la carta (si existe) no debe quedar en el texto curado.
+  const nombre = /Se[ñn]or\(a\)\.-\s*\n?\s*([^\n]+?)\s*(?:\n|Póliza)/.exec(ex.text)?.[1]?.trim();
+  if (nombre) {
+    const filtra = cur.texto.includes(nombre);
+    linea += `\n  nombre del asegurado en el texto curado: ${filtra ? "PRESENTE (¡falla!)" : "ausente ✓"}`;
+    if (filtra) fallas++;
+  }
   if (c.bloquea) {
     const res = await fetch(`${base}/api/simplify`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: ex.text, tono: "tu" }) });
     linea += `\n  /api/simplify → HTTP ${res.status} ${res.status === 422 ? "(bloqueado en el servidor, sin llamar al modelo)" : "(¡debería ser 422!)"}`;
