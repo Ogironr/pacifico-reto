@@ -172,6 +172,11 @@ b{font-weight:600;color:var(--ink)}
 .st.ia{--c:#0099CC}.st.lg{--c:#004C66}.st.mkt{--c:#5235A2}.st.dis{--c:#E02667}
 .scope p{font-size:21px;line-height:1.4}
 /* Oportunidades de curación (lámina 3) */
+.opps3{display:grid;grid-template-columns:2.05fr 1fr;gap:28px}
+.sub2{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.subh{font:600 15px var(--font-mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--ink-2);margin:10px 0 0}
+.opps3 .opp-col li{padding:8px 0;font-size:21px}
+.opps3 .opp-col li small{font-size:17px}
 .opps{gap:28px}
 .opp-col{background:rgba(255,255,255,.78);border:1.5px solid var(--line);padding:18px 26px 8px}
 .opp-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
@@ -396,23 +401,37 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
     </div>
     <!-- Oportunidades de mejora en la curación, con ejemplos literales de las tres pólizas
          (detalle y conteos en docs/analisis-polizas.md · app/scripts/analisis-claridad.ts) -->
-    <div class="grid2 opps reveal" style="--i:2">
-      <div class="opp-col">
-        <div class="opp-head"><span class="label">Ambigüedades del texto</span><span class="who legal">Las decide Legal</span></div>
-        <ul>
-          <li><b>«y/o»: ¿uno, otro o ambos?</b><small>«Tarjetas de Débito y/o Crédito»: resumirlo con «y» o con «o» cambia la cobertura.</small></li>
-          <li><b>Remisiones a otros artículos</b><small>«las coberturas antes citadas en los numerales A, B, C, D y E»: el resumen no puede depender de lo que no cita.</small></li>
-          <li><b>Un beneficio que choca con una exclusión</b><small>«cambiazo» cubierto frente a «fraude o estafa de cualquier tipo» excluido.</small></li>
-          <li><b>Palabras con significado legal propio</b><small>DINERO, TITULAR, ASEGURADO: van al glosario con su definición citada.</small></li>
-        </ul>
+    <div class="opps3 reveal" style="--i:2">
+      <div class="opp-col legal-box">
+        <div class="opp-head"><span class="label">Lo que decide Legal</span><span class="who legal">Legal firma</span></div>
+        <div class="sub2">
+          <div>
+            <p class="subh">Ambigüedades del texto</p>
+            <ul>
+              <li><b>«y/o»: ¿uno, otro o ambos?</b><small>«Tarjetas de Débito y/o Crédito»: cambia la cobertura.</small></li>
+              <li><b>Remite a otro artículo</b><small>«las coberturas citadas en los numerales A, B, C, D y E».</small></li>
+              <li><b>Cubre y excluye lo mismo</b><small>«cambiazo» cubierto; «fraude de cualquier tipo» excluido.</small></li>
+              <li><b>Palabra con sentido legal propio</b><small>DINERO o TITULAR: al glosario, con su cita.</small></li>
+            </ul>
+          </div>
+          <div>
+            <p class="subh">Gobierno del documento</p>
+            <ul>
+              <li><b>¿Es la versión vigente?</b><small>Viajero es «para landing»: Legal confirma versión y fecha.</small></li>
+              <li><b>¿Es la póliza o un folleto?</b><small>«Priman los términos… de la póliza»: se rechaza.</small></li>
+              <li><b>¿Falta una sección clave?</b><small>Sin exclusiones o sin cómo reclamar: Legal lo confirma.</small></li>
+              <li><b>¿Quién responde?</b><small>Nombre, fecha y huella: si el texto cambia, la firma no vale.</small></li>
+            </ul>
+          </div>
+        </div>
       </div>
       <div class="opp-col">
-        <div class="opp-head"><span class="label">Datos que no están en la póliza</span><span class="who socio">Los completa el socio</span></div>
+        <div class="opp-head"><span class="label">Datos que faltan</span><span class="who socio">Los completa el socio</span></div>
         <ul>
-          <li><b>Plazos en blanco</b><small>«hasta XX horas previas al bloqueo»: 10 veces en Tarjeta Plus; el número lo fija cada socio.</small></li>
-          <li><b>Montos del plan: suma asegurada, prima y deducible</b><small>«hasta por el monto de la suma asegurada», sin la cifra.</small></li>
-          <li><b>Quién es el socio y por dónde se avisa</b><small>«la ENTIDAD DEL SISTEMA FINANCIERO indicada en las Condiciones Particulares»: nombre, app o tienda, teléfono.</small></li>
-          <li><b>Cómo se cobra y cómo se cancela en su canal</b> <span class="est pro">Pendiente</span><small>Cargo en la tarjeta, en el recibo del celular o en el pasaje.</small></li>
+          <li><b>Plazos en blanco</b><small>«hasta XX horas previas al bloqueo» (10 veces).</small></li>
+          <li><b>Montos del plan</b><small>Suma asegurada, prima y deducible, sin cifra.</small></li>
+          <li><b>Quién es y por dónde se avisa</b><small>«la ENTIDAD… indicada en las Condiciones Particulares».</small></li>
+          <li><b>Cobro y cancelación en su canal</b> <span class="est pro">Pendiente</span><small>Cargo en la tarjeta, el recibo o el pasaje.</small></li>
         </ul>
       </div>
     </div>

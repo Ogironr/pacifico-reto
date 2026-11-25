@@ -129,25 +129,36 @@ Los dos dolores están conectados por el socio. Cuando hay un siniestro, el clie
 | Viajero Seguro · 13 págs. | **Condicionado «para landing»**: generales y particulares en una versión para la web del canal | ⚠ ¿Versión vigente? Nadie lo garantiza |
 | Tarjeta Plus · 18 págs. | **Solo condiciones generales**: 3 capítulos y artículos numerados; remite a las «Condiciones Particulares» | ⚠ Sin montos: van en las particulares |
 
-**Oportunidades de mejora en la curación** (dos columnas, cada una con un ejemplo literal de las pólizas):
+**Oportunidades de mejora en la curación** (dos bloques; cada caso con un ejemplo real):
 
-**Ambigüedades del texto → las decide Legal**
+**Lo que decide Legal (Legal firma)**
 
-| Oportunidad | Ejemplo real | Estado |
+*Ambigüedades del texto*
+
+| Caso | Ejemplo en la lámina | En el prototipo |
 |---|---|---|
-| «y/o»: ¿uno, otro o ambos? | «Tarjetas de Débito y/o Crédito»: resumirlo con «y» o con «o» cambia la cobertura | En prototipo |
-| Remisiones a otros artículos | «las coberturas antes citadas en los numerales A, B, C, D y E»: el resumen no puede depender de lo que no cita | En prototipo |
-| Un beneficio que choca con una exclusión | «cambiazo» cubierto frente a «fraude o estafa de cualquier tipo» excluido | En prototipo |
-| Palabras con significado legal propio | DINERO, TITULAR, ASEGURADO: van al glosario con su definición citada | En prototipo |
+| «y/o»: ¿uno, otro o ambos? | «Tarjetas de Débito y/o Crédito»: cambia la cobertura | Sí: observación; Legal fija la lectura |
+| Remite a otro artículo | «las coberturas citadas en los numerales A, B, C, D y E» | Sí: observación; Legal fija el criterio |
+| Cubre y excluye lo mismo | «cambiazo» cubierto; «fraude de cualquier tipo» excluido | Sí: detección de tensiones |
+| Palabra con sentido legal propio | DINERO o TITULAR: al glosario, con su cita | Sí: glosario con cita |
 
-**Datos que no están en la póliza → los completa el socio**
+*Gobierno del documento*
 
-| Oportunidad | Ejemplo real | Estado |
+| Caso | Ejemplo en la lámina | En el prototipo |
 |---|---|---|
-| Plazos en blanco | «hasta XX horas previas al bloqueo»: 10 veces en Tarjeta Plus; el número lo fija cada socio | En prototipo |
-| Montos del plan: suma asegurada, prima y deducible | «hasta por el monto de la suma asegurada», sin la cifra | En prototipo (suma y prima) |
-| Quién es el socio y por dónde se avisa | «la ENTIDAD DEL SISTEMA FINANCIERO indicada en las Condiciones Particulares»: nombre, app o tienda, teléfono | En prototipo |
-| Cómo se cobra y cómo se cancela en su canal | Cargo en la tarjeta, en el recibo del celular o en el pasaje | Pendiente (única con etiqueta en la lámina) |
+| ¿Es la versión vigente? | Viajero es «para landing»: Legal confirma versión y fecha | Sí: firma de la fuente |
+| ¿Es la póliza o un folleto? | «Priman los términos… de la póliza»: se rechaza | Sí: control de tipo de documento |
+| ¿Falta una sección clave? | Sin exclusiones o sin cómo reclamar: Legal lo confirma | Sí: checklist de secciones mínimas |
+| ¿Quién responde? | Nombre, fecha y huella: si el texto cambia, la firma no vale | Sí: registro firmado (HMAC); texto alterado → 409 |
+
+**Datos que faltan (los completa el socio: son sus inputs)**
+
+| Caso | Ejemplo en la lámina | En el prototipo |
+|---|---|---|
+| Plazos en blanco | «hasta XX horas previas al bloqueo» (10 veces) | Sí |
+| Montos del plan | Suma asegurada, prima y deducible, sin cifra | Sí (suma y prima) |
+| Quién es y por dónde se avisa | «la ENTIDAD… indicada en las Condiciones Particulares» | Sí |
+| Cobro y cancelación en su canal | Cargo en la tarjeta, el recibo o el pasaje | Pendiente (única etiqueta en la lámina) |
 
 **Qué significa cada estado:**
 - **En prototipo:** funciona hoy (`app/lib/observaciones.ts`, sin IA). La curación lista cada caso como una observación; Legal elige un criterio o el socio completa el dato, y las respuestas se firman con la fuente como «anexo de curación». El modelo cita el anexo y el validador lo comprueba.
@@ -394,3 +405,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-25: lámina 4. Se reemplaza «qué decidí hacer y qué no» por el flujo de cinco pasos y el alcance de la demo; se quitan la puntuación y el consejo de asesores.
 - 2026-11-25: el prototipo recorre los cinco pasos. Observaciones con anexo de curación firmado, guía de tono de Marketing y plantillas de socio. Lámina 3: se quitan las etiquetas salvo «Pendiente»; lámina 5: cajas 01 y 02 actualizadas.
 - 2026-11-25: lámina 3, nueva afirmación: «Primero certificamos, después la IA interpreta» (gobierno de documentos, responsables y versiones).
+- 2026-11-25: lámina 3. El bloque de Legal pasa a «Lo que decide Legal», con ambigüedades del texto y gobierno del documento (versión, tipo, secciones y responsable); los datos del socio se acortan.
