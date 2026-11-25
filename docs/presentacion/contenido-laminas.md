@@ -135,8 +135,8 @@ Los dos dolores están conectados por el socio. Cuando hay un siniestro, el clie
 
 | Oportunidad | Ejemplo real | Estado |
 |---|---|---|
-| «y/o»: ¿uno, otro o ambos? | «Tarjetas de Débito y/o Crédito»: resumirlo con «y» o con «o» cambia la cobertura | Propuesta |
-| Remisiones a otros artículos | «las coberturas antes citadas en los numerales A, B, C, D y E»: el resumen no puede depender de lo que no cita | Propuesta |
+| «y/o»: ¿uno, otro o ambos? | «Tarjetas de Débito y/o Crédito»: resumirlo con «y» o con «o» cambia la cobertura | En prototipo |
+| Remisiones a otros artículos | «las coberturas antes citadas en los numerales A, B, C, D y E»: el resumen no puede depender de lo que no cita | En prototipo |
 | Un beneficio que choca con una exclusión | «cambiazo» cubierto frente a «fraude o estafa de cualquier tipo» excluido | En prototipo |
 | Palabras con significado legal propio | DINERO, TITULAR, ASEGURADO: van al glosario con su definición citada | En prototipo |
 
@@ -144,19 +144,19 @@ Los dos dolores están conectados por el socio. Cuando hay un siniestro, el clie
 
 | Oportunidad | Ejemplo real | Estado |
 |---|---|---|
-| Plazos en blanco | «hasta XX horas previas al bloqueo»: 9 veces en Tarjeta Plus; el número lo fija cada socio | Propuesta |
-| Montos del plan: suma asegurada, prima y deducible | «hasta por el monto de la suma asegurada», sin la cifra | Propuesta |
-| Quién es el socio y por dónde se avisa | «la ENTIDAD DEL SISTEMA FINANCIERO indicada en las Condiciones Particulares»: nombre, app o tienda, teléfono | Propuesta |
-| Cómo se cobra y cómo se cancela en su canal | Cargo en la tarjeta, en el recibo del celular o en el pasaje | Propuesta |
+| Plazos en blanco | «hasta XX horas previas al bloqueo»: 10 veces en Tarjeta Plus; el número lo fija cada socio | En prototipo |
+| Montos del plan: suma asegurada, prima y deducible | «hasta por el monto de la suma asegurada», sin la cifra | En prototipo (suma y prima) |
+| Quién es el socio y por dónde se avisa | «la ENTIDAD DEL SISTEMA FINANCIERO indicada en las Condiciones Particulares»: nombre, app o tienda, teléfono | En prototipo |
+| Cómo se cobra y cómo se cancela en su canal | Cargo en la tarjeta, en el recibo del celular o en el pasaje | Pendiente (única con etiqueta en la lámina) |
 
 **Qué significa cada estado:**
-- **En prototipo:** funciona hoy. El control de tipo de documento detecta la tensión beneficio-exclusión, y el glosario es una sección del resumen donde cada término trae su cita.
-- **Propuesta:** diseñada y con ejemplos reales, pero sin construir. La curación marca el caso y lo envía a Legal o al socio.
+- **En prototipo:** funciona hoy (`app/lib/observaciones.ts`, sin IA). La curación lista cada caso como una observación; Legal elige un criterio o el socio completa el dato, y las respuestas se firman con la fuente como «anexo de curación». El modelo cita el anexo y el validador lo comprueba.
+- **Pendiente:** solo «cómo se cobra y cómo se cancela en su canal». Es el único que lleva etiqueta en la lámina; los demás no la llevan porque funcionan.
 
-**Afirmación:** **La IA marca, no decide:** si la curación encuentra una ambigüedad o un dato faltante, lo consulta con Legal o con el socio. La respuesta se fija una vez en la plantilla del producto.
+**Afirmación:** **La IA marca, no decide:** la curación detecta cada caso y Legal o el socio lo resuelven. La respuesta se firma con la fuente como «anexo de curación» y el resumen la cita.
 
 **Notas del orador (2 min):**
-Pedí tres pólizas y recibí tres formas distintas de documento: un paquete contractual con datos personales de un asegurado, un condicionado armado para la web de un canal y unas condiciones generales que no traen montos. Al leerlas aparecen dos tipos de problema. El primero son ambigüedades que la IA no debe resolver sola. Por ejemplo, «Tarjetas de Débito y/o Crédito»: si lo resume como «y» o como «o», cambia la cobertura; eso lo decide Legal. El segundo son datos que simplemente no están en la póliza: Tarjeta Plus dice nueve veces «hasta XX horas», y ese número lo pone cada socio. Por eso la curación marca, Legal o el socio responden, y la respuesta queda fijada una vez por producto, no por documento. Si preguntan por la ficha comercial: es el resumen de marketing del seguro de tarjeta; el control de tipo de documento la rechaza porque ella misma dice que priman los términos de la póliza.
+Pedí tres pólizas y recibí tres formas distintas de documento: un paquete contractual con datos personales de un asegurado, un condicionado armado para la web de un canal y unas condiciones generales que no traen montos. Al leerlas aparecen dos tipos de problema. El primero son ambigüedades que la IA no debe resolver sola. Por ejemplo, «Tarjetas de Débito y/o Crédito»: si lo resume como «y» o como «o», cambia la cobertura; eso lo decide Legal. El segundo son datos que simplemente no están en la póliza: Tarjeta Plus deja diez plazos en «XX», y ese número lo pone cada socio. Por eso la curación marca, Legal o el socio responden, y la respuesta se firma con la fuente. En la demo se ve: el resumen dice «24 horas» y cita la línea del anexo donde el socio lo fijó. Si preguntan por la ficha comercial: es el resumen de marketing del seguro de tarjeta; el control de tipo de documento la rechaza porque ella misma dice que priman los términos de la póliza.
 
 **Fuentes:** citas literales de `app/public/samples/tarjeta-plus.txt` y del análisis de la ficha comercial; conteos en [`docs/analisis-polizas.md`](../analisis-polizas.md) (script `app/scripts/analisis-claridad.ts`, sin IA).
 
@@ -201,8 +201,8 @@ La solución tiene cinco pasos y en cada uno queda claro quién responde. La IA 
 
 | Paso | Carril | Qué hace |
 |---|---|---|
-| 01 · Curación | Automático | **3 controles**: tipo de documento (rechaza material comercial), datos personales (anonimiza antes del modelo) y secciones mínimas (si falta una crítica, Legal debe confirmarlo) |
-| 02 · Legal firma | **Legal, por documento** | Fuente validada: confirma la versión vigente. Registro firmado con la huella del texto; sin esto no se genera |
+| 01 · Curación | Automático | **3 controles + observaciones** (ambigüedades para Legal y datos faltantes para el socio). Controles: tipo de documento (rechaza material comercial), datos personales (anonimiza antes del modelo) y secciones mínimas (si falta una crítica, Legal debe confirmarlo) |
+| 02 · Legal firma | **Legal, por documento, con el socio** | Certificación: resuelve las observaciones y confirma la versión vigente. Las respuestas van como «anexo de curación» dentro del texto firmado (huella); sin esto no se genera |
 | 03 · IA | Automático | Simplificación: esquema fijo; cada frase trae su cita. Aplica la guía de tono y glosario |
 | 04 · Código | Automático | Validador sin IA: cita literal y cifras. Si algo no se verifica, **se bloquea** y vuelve |
 | 05 · Legal firma | **Legal, por documento** | Aprobación: nada se publica sin firma |
@@ -218,7 +218,7 @@ La solución tiene cinco pasos y en cada uno queda claro quién responde. La IA 
 **Notas del orador (2 min):**
 Tres carriles con tres ritmos. El celeste es automático: tres controles antes del modelo, la IA y un validador sin IA. El naranja es Legal, que firma dos veces por documento: la fuente y el resultado. El morado es el cambio para Marketing y Diseño: ya no revisan documento por documento; aprueban una vez la guía de tono y la plantilla de cada socio, y todos los documentos las heredan. Ahí se van las idas y vueltas del dolor 2. El ciclo de vida del documento es recibido → curado → fuente validada → borrador → aprobado → publicado → obsoleto al cambiar la versión.
 
-**Fuentes:** el código en `app/lib/curate.ts` (controles de tipo y secciones), `app/lib/anonimizar.ts` (datos personales), `app/lib/validacion.ts` y `app/app/api/validate-source/route.ts` (firma de la fuente), `app/lib/validate.ts` (validador) y `app/lib/llm.ts` (proveedores). Los 3 controles y la firma de la fuente están **construidos y probados** (29 pruebas automáticas y pruebas de punta a punta en Docker; ver [`docs/metricas-prototipo.md`](../metricas-prototipo.md)). En el prototipo, los dos activos son configuración: el trato tú/usted y el glosario del esquema (tono) y el nombre, color y logo del socio (plantilla). La aprobación formal de esos activos por Marketing y Diseño está en la etapa 2.
+**Fuentes:** el código en `app/lib/curate.ts` (controles de tipo y secciones), `app/lib/anonimizar.ts` (datos personales), `app/lib/validacion.ts` y `app/app/api/validate-source/route.ts` (firma de la fuente), `app/lib/validate.ts` (validador) y `app/lib/llm.ts` (proveedores). Los 3 controles y la firma de la fuente están **construidos y probados** (29 pruebas automáticas y pruebas de punta a punta en Docker; ver [`docs/metricas-prototipo.md`](../metricas-prototipo.md)). En el prototipo, los dos activos son listas cerradas: guías de tono (`app/lib/guia.ts`; el servidor solo acepta una guía por su id, así nadie inyecta instrucciones desde el navegador) y plantillas de socios ficticios (`app/lib/plantillas.ts`). El flujo de aprobación de esos activos por Marketing y Diseño, con usuarios y roles, está en la etapa 2.
 
 ---
 
@@ -390,3 +390,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-25: creación. Contenido extraído de `poliza-clara.html` (versión con diagramas de carriles y línea de tiempo), con las fuentes de cada cifra y las notas del orador.
 - 2026-11-25: lámina 3. La tabla de conteos se reemplaza por oportunidades de curación en dos columnas: ambigüedades que decide Legal y datos que completa el socio.
 - 2026-11-25: lámina 4. Se reemplaza «qué decidí hacer y qué no» por el flujo de cinco pasos y el alcance de la demo; se quitan la puntuación y el consejo de asesores.
+- 2026-11-25: el prototipo recorre los cinco pasos. Observaciones con anexo de curación firmado, guía de tono de Marketing y plantillas de socio. Lámina 3: se quitan las etiquetas salvo «Pendiente»; lámina 5: cajas 01 y 02 actualizadas.

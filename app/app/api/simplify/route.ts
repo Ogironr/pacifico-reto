@@ -5,6 +5,7 @@ import { generateJson, isConfigured, LlmError } from "@/lib/llm";
 import { clasificarDocumento } from "@/lib/curate";
 import { anonimizar } from "@/lib/anonimizar";
 import { verificarValidacion, type ValidacionFuente } from "@/lib/validacion";
+import { guiaPorId } from "@/lib/guia";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -13,7 +14,7 @@ export async function POST(req: Request) {
   const denied = checkAccess(req);
   if (denied) return denied;
 
-  let body: { text?: string; tono?: Tono; validacion?: Partial<ValidacionFuente> };
+  let body: { text?: string; tono?: Tono; guia?: string; validacion?: Partial<ValidacionFuente> };
   try {
     body = await req.json();
   } catch {
@@ -22,7 +23,9 @@ export async function POST(req: Request) {
   // Candado 2 también en el servidor: los datos del asegurado se reemplazan antes de
   // cualquier llamada al modelo, aunque el cliente no lo haya hecho.
   const text = anonimizar((body.text ?? "").trim()).texto;
-  const tono: Tono = body.tono === "usted" ? "usted" : "tu";
+  // Paso 3: la guía de tono de Marketing se elige por id; su trato manda sobre "tono".
+  const guia = body.guia ? guiaPorId(body.guia) : null;
+  const tono: Tono = guia ? guia.trato : body.tono === "usted" ? "usted" : "tu";
   if (text.length < 500) {
     return Response.json({ error: "El texto es muy corto para ser una póliza (mínimo 500 caracteres)." }, { status: 400 });
   }
@@ -77,7 +80,7 @@ export async function POST(req: Request) {
         let lastSent = 0;
         const r = await generateJson({
           signal: abort.signal,
-          system: systemPrompt(tono),
+          system: systemPrompt(tono, guia?.reglas),
           user: userPrompt(text),
           schema: RESUMEN_JSON_SCHEMA as unknown as Record<string, unknown>,
           onDelta: (chars) => {
@@ -109,6 +112,7 @@ export async function POST(req: Request) {
             tokens_salida: r.tokens_salida,
             precalculado: false,
             fuente,
+            guia: guia ? { id: guia.id, nombre: guia.nombre, aprobadaPor: guia.aprobadaPor } : undefined,
           },
         });
       } catch (err) {

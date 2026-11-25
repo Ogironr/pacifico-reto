@@ -5,6 +5,11 @@ export interface Partner {
   nombre: string;
   color: string;
   logo: string | null; // data URL
+  /** paso 5: plantilla de Diseño (si no hay, se usa el estilo por defecto) */
+  fuente?: string;
+  radio?: number;
+  cabecera?: "solida" | "clara";
+  plantilla?: { nombre: string; aprobadaPor: string };
 }
 
 export interface Approval {
@@ -14,7 +19,10 @@ export interface Approval {
 
 // CSS autocontenido: se usa en pantalla y se incrusta en el HTML exportado.
 export const DOC_CSS = `
-.pc-doc{--brand:#0b5cad;max-width:760px;margin:0 auto;background:#fff;color:#16202c;font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;border:1px solid #e2e6ec;border-radius:12px;overflow:hidden;position:relative}
+.pc-doc{--brand:#0b5cad;max-width:760px;margin:0 auto;background:#fff;color:#16202c;font:16px/1.55 var(--font,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif);border:1px solid #e2e6ec;border-radius:var(--radius,12px);overflow:hidden;position:relative}
+.pc-doc.clara .pc-head{background:#fff;color:#16202c;border-bottom:5px solid var(--brand)}
+.pc-doc.clara .pc-head h1{color:var(--brand)}
+.pc-doc .pc-key{border-radius:var(--radius,10px)}
 .pc-doc *{box-sizing:border-box}
 .pc-head{background:var(--brand);color:#fff;padding:22px 24px}
 .pc-head .pc-partner{display:flex;align-items:center;gap:10px;font-size:13px;opacity:.95;margin-bottom:10px}
@@ -62,6 +70,7 @@ export function ClientDoc({
   sourceHash,
   modelo,
   fuente,
+  guia,
   showBadges = true,
 }: {
   resumen: Resumen;
@@ -72,6 +81,8 @@ export function ClientDoc({
   modelo: string;
   /** candado 3: validación de la fuente por Legal */
   fuente?: { revisor: string; fecha: string; huella: string; observacion?: string };
+  /** paso 3: guía de tono de Marketing */
+  guia?: { nombre: string; aprobadaPor: string };
   showBadges?: boolean;
 }) {
   const visibles = items.filter((i) => i.estado !== "descartado");
@@ -79,7 +90,14 @@ export function ClientDoc({
   const p = resumen.producto;
 
   return (
-    <div className="pc-doc" style={{ ["--brand" as string]: partner.color }}>
+    <div
+      className={"pc-doc" + (partner.cabecera === "clara" ? " clara" : "")}
+      style={{
+        ["--brand" as string]: partner.color,
+        ...(partner.fuente ? { ["--font" as string]: partner.fuente } : {}),
+        ...(partner.radio != null ? { ["--radius" as string]: `${partner.radio}px` } : {}),
+      }}
+    >
       {!approval && <div className="pc-wm">BORRADOR<br />NO PUBLICAR</div>}
       <div className="pc-head">
         <div className="pc-partner">
@@ -154,6 +172,12 @@ export function ClientDoc({
             : ""}{" "}
           Huella del documento fuente (SHA-256): {sourceHash.slice(0, 16)}…
         </p>
+        {(guia || partner.plantilla) && (
+          <p>
+            {guia ? `Guía de tono «${guia.nombre}» (${guia.aprobadaPor}). ` : ""}
+            {partner.plantilla ? `Plantilla «${partner.plantilla.nombre}» (${partner.plantilla.aprobadaPor}).` : ""}
+          </p>
+        )}
       </div>
     </div>
   );

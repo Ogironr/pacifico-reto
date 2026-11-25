@@ -119,3 +119,19 @@ input.text, select.text { padding: 7px 10px; border: 1px solid var(--line); bord
   .noprint { display: none !important; }
   .wrap { padding: 0; max-width: none; }
 }
+
+/* Cinco pasos de la solución */
+.pasos { list-style: none; display: flex; gap: 6px; margin: 0 0 16px; padding: 0; flex-wrap: wrap; }
+.pasos li { flex: 1 1 160px; display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 13px; color: var(--muted); }
+.pasos li .pn { width: 22px; height: 22px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: #eef1f5; font-weight: 700; font-size: 12px; flex: none; }
+.pasos li.hecho { color: var(--ok); border-color: #bfe3cc; background: var(--ok-bg); }
+.pasos li.hecho .pn { background: var(--ok); color: #fff; }
+.pasos li.actual { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.pasos li.actual .pn { background: var(--accent); color: #fff; }
+.curacion.paso h2 { font-size: 16px; margin: 0 0 8px; }
+.obs-resumen { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--line); }
+.obs { border: 1px solid var(--line); border-left: 4px solid var(--warn); border-radius: 6px; padding: 8px 10px; margin-top: 8px; background: #fff; }
+.obs.lista { border-left-color: var(--ok); }
+.obs .cita { margin-top: 2px; }
+.chip.legal { background: #004C66; color: #fff; }
+.chip.socio { background: #E02667; color: #fff; }

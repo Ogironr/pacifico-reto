@@ -44,18 +44,18 @@ Medidas sobre el texto ya curado y anonimizado de las tres pólizas. Para reprod
 | Señal | Celu | Viajero | Tarjeta Plus | Por qué importa |
 |---|---|---|---|---|
 | Apariciones de «y/o» | 59 | 18 | 90 | Simplificarlo como «y» o como «o» cambia la cobertura. Su lectura la debe fijar Legal |
-| Remisiones a otros artículos («numeral», «artículo N») | 24 | 19 | 52 | Si el resumen se apoya en un artículo que no cita, pierde el sentido |
+| Menciones de «numeral» o «artículo N» (incluye títulos; el prototipo solo cuenta frases que remiten: 3 · 2 · 3) | 24 | 19 | 52 | Si el resumen se apoya en un artículo que no cita, pierde el sentido |
 | Remisiones a otros documentos (particulares, certificado, cláusulas adicionales, anexos) | 25 | 52 | 77 | El dato (monto, prima, vigencia) no está en el documento: hay que pedirlo o decir dónde está |
 | Oraciones de más de 40 palabras | 29 % | 18 % | 32 % | Son las que más cuesta entender; se priorizan al simplificar |
 | Promedio de palabras por oración | 34,8 | 25,1 | 34,9 | Referencia de legibilidad |
 | Términos distintos en MAYÚSCULAS (definidos o enfatizados) | 105 | 58 | 141 | Candidatos al glosario |
 | «Página N de M» intercalado | 17 | 13 | 0 | Rompe la cita literal si no se limpia |
-| Plazos en blanco («XX horas», «XX días») | 0 | 0 | 9 | El número lo fija cada socio en las condiciones particulares |
+| Plazos en blanco («XX horas», «XX días») | 0 | 0 | 10 | El número lo fija cada socio en las condiciones particulares |
 | Montos (S/ o US$) en el texto | 6 | 1 | 0 | Tarjeta Plus no trae montos: dependen de las particulares |
 | INFLESZ de la póliza | 42 | 43 | 41 | «Algo difícil» en los tres casos |
 
 Validaciones de curación que se derivan de estas señales (detalle y estado en la lámina 3 de la presentación):
 
 - **En el prototipo:** limpieza de la maquetación al validar; legibilidad medida antes y después; glosario con cita.
-- **Parcial:** citas por cláusula, todavía sin un índice de cláusulas con ID.
-- **Propuesta:** marcar los «y/o» y las remisiones citadas para Legal; marcar los datos que completa el socio (plazos «XX», montos, entidad y canal de aviso, cobro y cancelación).
+- **En el prototipo (25-nov):** observaciones sin IA para Legal («y/o», remisiones, tensiones) y para el socio (plazos «XX», montos, entidad y canal). Se resuelven y se firman como «anexo de curación».
+- **Pendiente:** cobro y cancelación en el canal del socio; índice de cláusulas con ID.

@@ -9,16 +9,19 @@ import { indexSource, validateItem, findClauses, readability, anchorToSource } f
 import { clasificarDocumento, detectarTensiones, checklistSecciones } from "@/lib/curate";
 import { anonimizar, ETIQUETA_DATO, type Anonimizacion, type TipoDato } from "@/lib/anonimizar";
 import { isBlocking, type Meta, type ReviewItem } from "@/lib/types";
+import { detectarObservaciones, faltantes, resolucionesDemo, type Observacion, type Resoluciones } from "@/lib/observaciones";
+import { GUIAS, guiaPorId } from "@/lib/guia";
+import { PLANTILLAS, plantillaPorId } from "@/lib/plantillas";
 
 const MAX_CHARS = 150_000;
 
 // Pólizas públicas, ya curadas y anonimizadas (los PDF originales no se publican).
 // "pre": tiene resultado precalculado (primera corrida de la prueba de corte, sin seleccionar).
 const SAMPLES = [
-  { id: "celu", label: "Celu Seguro · paquete contractual", partner: { nombre: "Tienda de celulares", color: "#0080AA" }, pre: true },
-  { id: "viajero", label: "Viajero Seguro · condicionado", partner: { nombre: "Aerolínea", color: "#004C66" }, pre: true },
-  { id: "tarjeta-plus", label: "Protección de Tarjeta Plus · condicionado", partner: { nombre: "Banco", color: "#0099CC" }, pre: true },
-  { id: "tarjeta-ficha", label: "Ficha comercial de tarjeta · se rechaza", partner: { nombre: "Banco", color: "#0099CC" }, pre: false },
+  { id: "celu", label: "Celu Seguro · paquete contractual", plantilla: "tienda", pre: true },
+  { id: "viajero", label: "Viajero Seguro · condicionado", plantilla: "aerolinea", pre: true },
+  { id: "tarjeta-plus", label: "Protección de Tarjeta Plus · condicionado", plantilla: "banco", pre: true },
+  { id: "tarjeta-ficha", label: "Ficha comercial de tarjeta · se rechaza", plantilla: "banco", pre: false },
 ];
 
 type Step = "input" | "loading" | "result";
@@ -44,8 +47,20 @@ export default function Home() {
   const [step, setStep] = useState<Step>("input");
   const [source, setSource] = useState("");
   const [sampleId, setSampleId] = useState<string | null>(null);
-  const [tono, setTono] = useState<"tu" | "usted">("tu");
+  // Paso 3: guía de tono de Marketing (solo guías aprobadas, por id)
+  const [guiaId, setGuiaId] = useState(GUIAS[0].id);
+  const guia = guiaPorId(guiaId);
+  // Paso 5: plantilla del socio (Diseño) o personalizada
+  const [plantillaId, setPlantillaId] = useState<string>("personalizada");
   const [partner, setPartner] = useState<Partner>({ nombre: "", color: "#0b5cad", logo: null });
+  function aplicarPlantilla(id: string) {
+    setPlantillaId(id);
+    const p = plantillaPorId(id);
+    if (p) setPartner((x) => ({ ...x, nombre: p.socio, color: p.color, fuente: p.fuente, radio: p.radio, cabecera: p.cabecera, plantilla: { nombre: p.socio, aprobadaPor: p.aprobadaPor } }));
+    else setPartner((x) => ({ nombre: x.nombre, color: x.color, logo: x.logo }));
+  }
+  // Paso 2: respuestas de Legal y del socio a las observaciones
+  const [resol, setResol] = useState<Resoluciones>({});
   const [error, setError] = useState<string | null>(null);
   const [progress, setProgress] = useState(0);
   const [elapsed, setElapsed] = useState(0);
@@ -88,7 +103,7 @@ export default function Home() {
       const r = await fetch("/api/validate-source", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: source, revisor: revisorFuente, confirmaFaltantes }),
+        body: JSON.stringify({ text: source, revisor: revisorFuente, confirmaFaltantes, resoluciones: resol }),
       });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? `Error ${r.status}`);
@@ -105,12 +120,20 @@ export default function Home() {
     const a = anonimizar(raw);
     setSource(a.texto);
     setAnon({ total: a.total, reemplazos: a.reemplazos });
+    setResol({});
+    setValidacion(null);
+    setConfirmaFaltantes(false);
   }
 
   // Candado 1: curación de la fuente (determinística, se recalcula al cambiar el texto)
   const curacion = useMemo(() => {
     if (source.trim().length < 500) return null;
-    return { clasif: clasificarDocumento(source), tensiones: detectarTensiones(source), checklist: checklistSecciones(source) };
+    return {
+      clasif: clasificarDocumento(source),
+      tensiones: detectarTensiones(source),
+      checklist: checklistSecciones(source),
+      observaciones: detectarObservaciones(source),
+    };
   }, [source]);
   // Candado 4: si faltan secciones críticas, Legal debe confirmarlo explícitamente
   const [confirmaFaltantes, setConfirmaFaltantes] = useState(false);
@@ -124,7 +147,7 @@ export default function Home() {
     cargarTexto(await r.text());
     setSampleId(id);
     setPdfInfo(null);
-    setPartner((p) => ({ ...p, ...s.partner }));
+    aplicarPlantilla(s.plantilla);
   }
 
   async function onPdf(file: File) {
@@ -225,7 +248,7 @@ export default function Home() {
         headers: { "Content-Type": "application/json", "x-access-code": accessCode },
         body: JSON.stringify({
           text: texto,
-          tono,
+          guia: guiaId,
           validacion: validacion && {
             huella: validacion.huella,
             revisor: validacion.revisor,
@@ -280,7 +303,8 @@ export default function Home() {
     const r = await fetch(`/samples/${sampleId}.json`);
     if (!r.ok) return setError("No hay resultado precalculado para esta póliza.");
     const j = await r.json();
-    await accept(j.resumen, { ...j.meta, precalculado: true }, source);
+    // El resultado precalculado se generó antes; la constancia que se muestra es la de esta certificación.
+    await accept(j.resumen, { ...j.meta, precalculado: true, ...(fuenteValida ? { fuente: { revisor: validacion!.revisor, fecha: validacion!.fecha, huella: validacion!.huella, observacion: validacion!.observacion } } : {}) }, source);
   }
 
   // ---------- Revisión ----------
@@ -346,7 +370,7 @@ export default function Home() {
   function exportHtml() {
     if (!resumen || !meta) return;
     const body = renderToStaticMarkup(
-      <ClientDoc resumen={resumen} items={items} partner={partner} approval={approval} sourceHash={hash} modelo={meta.modelo} fuente={meta.fuente} showBadges={false} />,
+      <ClientDoc resumen={resumen} items={items} partner={partner} approval={approval} sourceHash={hash} modelo={meta.modelo} fuente={meta.fuente} guia={meta.guia} showBadges={false} />,
     );
     const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${resumen.producto.nombre} – Resumen claro</title><style>body{margin:0;padding:16px;background:#f6f7f9}${DOC_CSS}</style></head><body>${body}</body></html>`;
     const a = document.createElement("a");
@@ -400,6 +424,17 @@ export default function Home() {
       </div>
 
       <div className="wrap">
+        {(() => {
+          const hechos = [
+            !!curacion && !curacion.clasif.bloquea,
+            fuenteValida || step === "result",
+            step === "result",
+            !!approval,
+            !!approval && step === "result" && !!plantillaPorId(plantillaId),
+          ];
+          const actual = hechos.findIndex((h) => !h);
+          return <Pasos hechos={hechos} actual={actual < 0 ? 5 : actual} />;
+        })()}
         {step !== "result" && (
           <div className="stack">
             <div>
@@ -434,9 +469,9 @@ export default function Home() {
             ) : (
               <div className="grid2">
                 <div className="card stack">
-                  <h2>1. Carga la póliza</h2>
+                  <h2>Carga la póliza</h2>
                   <div>
-                    <label className="small muted">Póliza de ejemplo (ficticia)</label>
+                    <label className="small muted">Pólizas públicas de Pacífico Seguros (curadas y anonimizadas)</label>
                     <div className="row" style={{ marginTop: 6 }}>
                       {SAMPLES.map((s) => (
                         <button key={s.id} className={"btn sm" + (sampleId === s.id ? " primary" : "")} onClick={() => loadSample(s.id)}>
@@ -473,23 +508,8 @@ export default function Home() {
                 </div>
 
                 <div className="card stack">
-                  <h2>2. Ajusta y genera</h2>
-                  <div className="row">
-                    <label className="small muted" style={{ width: 120 }}>Trato al cliente</label>
-                    <select className="text" value={tono} onChange={(e) => setTono(e.target.value as "tu" | "usted")}>
-                      <option value="tu">Cercano (tú)</option>
-                      <option value="usted">Formal (usted)</option>
-                    </select>
-                  </div>
-                  <div className="row">
-                    <label className="small muted" style={{ width: 120 }}>Socio comercial</label>
-                    <input className="text" value={partner.nombre} placeholder="Nombre del socio" onChange={(e) => setPartner({ ...partner, nombre: e.target.value })} />
-                    <input type="color" value={partner.color} onChange={(e) => setPartner({ ...partner, color: e.target.value })} title="Color de marca" />
-                  </div>
-                  <div className="row">
-                    <label className="small muted" style={{ width: 120 }}>Logo (opcional)</label>
-                    <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && onLogo(e.target.files[0])} />
-                  </div>
+                  <h2>1 · Curación y análisis <span className="small muted">· IA + código</span></h2>
+                  {!curacion && <p className="small muted" style={{ margin: 0 }}>Carga una póliza para ver su curación.</p>}
                   {needCode && (
                     <div className="row">
                       <label className="small muted" style={{ width: 120 }}>Código de acceso</label>
@@ -541,9 +561,34 @@ export default function Home() {
                           </ul>
                         </div>
                       )}
-                      {!curacion.clasif.bloquea && (
-                        <div className="validacion">
-                          <b className="small">Validación de la fuente · Legal</b>
+                      {!curacion.clasif.bloquea && curacion.observaciones.length > 0 && (
+                        <div className="obs-resumen small">
+                          <b>Observaciones para certificar ({curacion.observaciones.length}):</b>{" "}
+                          {curacion.observaciones.filter((o) => o.responsable === "Legal").length} de Legal ·{" "}
+                          {curacion.observaciones.filter((o) => o.responsable === "Socio").length} con datos del socio
+                        </div>
+                      )}
+                    </div>
+                  )}
+                  {curacion && !curacion.clasif.bloquea && (
+                    <div className="curacion paso">
+                      <h2>2 · Certificación <span className="small muted">· Legal + socio</span></h2>
+                      {!fuenteValida && curacion.observaciones.length > 0 && (
+                        <>
+                          <div className="row small" style={{ gap: 8 }}>
+                            <span className="muted">La IA marca, no decide: cada observación la resuelve una persona y su respuesta se firma con la fuente.</span>
+                            <span className="spacer" />
+                            <button className="btn sm ghost" onClick={() => setResol(resolucionesDemo(curacion.observaciones))} title="Solo para la demo">
+                              Completar con respuestas de ejemplo
+                            </button>
+                          </div>
+                          {curacion.observaciones.map((o) => (
+                            <ObsCard key={o.id} o={o} r={resol[o.id]} onChange={(r) => setResol((x) => ({ ...x, [o.id]: r }))} />
+                          ))}
+                        </>
+                      )}
+                      <div className="validacion">
+                          <b className="small">Firma de Legal sobre la fuente</b>
                           {fuenteValida ? (
                             <div className="row small" style={{ gap: 6, marginTop: 4 }}>
                               <span className="chip ok">🔒 Fuente validada por {validacion!.revisor}</span>
@@ -565,19 +610,31 @@ export default function Home() {
                                 <input className="text" placeholder="Nombre del revisor de Legal" value={revisorFuente} onChange={(e) => setRevisorFuente(e.target.value)} />
                                 <button
                                   className="btn sm"
-                                  disabled={validando || revisorFuente.trim().length < 3 || (curacion.checklist.faltanCriticas.length > 0 && !confirmaFaltantes)}
+                                  disabled={
+                                    validando ||
+                                    revisorFuente.trim().length < 3 ||
+                                    (curacion.checklist.faltanCriticas.length > 0 && !confirmaFaltantes) ||
+                                    faltantes(curacion.observaciones, resol).length > 0
+                                  }
                                   onClick={validarFuente}
                                 >
-                                  {validando ? "Validando…" : "Validar fuente"}
+                                  {validando ? "Certificando…" : "Certificar fuente"}
                                 </button>
                               </div>
                               <p className="small muted" style={{ margin: "6px 0 0" }}>
-                                Confirma que es la versión vigente del condicionado. Sin esta validación no se genera nada. (Prototipo: en producción, inicio de sesión con rol de Legal).
+                                {faltantes(curacion.observaciones, resol).length > 0
+                                  ? `Faltan ${faltantes(curacion.observaciones, resol).length} observaciones por resolver. `
+                                  : ""}
+                                Confirma que es la versión vigente; las respuestas se agregan como «Anexo de curación» y se firman con el texto. Sin esta firma no se genera nada.
+                                (Prototipo: en producción, inicio de sesión con rol de Legal y del socio).
                               </p>
                             </>
                           )}
-                        </div>
-                      )}
+                      </div>
+                    </div>
+                  )}
+                  {curacion && (
+                    <div className="curacion" style={{ display: curacion.clasif.bloquea ? undefined : "none" }}>
                       {curacion.clasif.bloquea && (
                         <div className="alert bad small" style={{ marginTop: 8 }}>
                           Generación bloqueada: solo se resumen pólizas (condiciones generales y particulares). Carga el documento contractual.
@@ -595,7 +652,7 @@ export default function Home() {
                           ))}
                         </ul>
                       </details>
-                      {curacion.tensiones.length > 0 && (
+                      {curacion.clasif.bloquea && curacion.tensiones.length > 0 && (
                         <div className="alert warn small" style={{ marginTop: 8 }}>
                           <b>Tensión a revisar por Legal ({curacion.tensiones.length}):</b>
                           {curacion.tensiones.map((t, k) => (
@@ -609,6 +666,24 @@ export default function Home() {
                       )}
                     </div>
                   )}
+                  <div className="curacion paso">
+                    <h2>3 · Generación simple <span className="small muted">· IA + Marketing</span></h2>
+                    <div className="row small" style={{ gap: 8 }}>
+                      <b>Guía de tono</b>
+                      <select className="text" value={guiaId} onChange={(e) => setGuiaId(e.target.value)}>
+                        {GUIAS.map((g) => (
+                          <option key={g.id} value={g.id}>{g.nombre} ({g.trato === "tu" ? "tú" : "usted"})</option>
+                        ))}
+                      </select>
+                      <span className="chip ok">✓ {guia.aprobadaPor}</span>
+                    </div>
+                    <ul className="small muted" style={{ margin: "6px 0 0", paddingLeft: 18 }}>
+                      {guia.reglas.map((r) => <li key={r}>{r}</li>)}
+                    </ul>
+                    <p className="small muted" style={{ margin: "6px 0 0" }}>
+                      La guía cambia solo el estilo. Cada frase debe citar su cláusula (o el anexo) y un validador sin IA lo comprueba.
+                    </p>
+                  </div>
                   <div className="row">
                     <button className="btn primary" onClick={generate} disabled={!source.trim() || !!curacion?.clasif.bloquea || !fuenteValida} title={fuenteValida ? "" : "Primero Legal debe validar la fuente"}>
                       Generar resumen claro
@@ -641,21 +716,47 @@ export default function Home() {
 
             <div className="tabs noprint">
               <button className={"tab" + (tab === "legal" ? " active" : "")} onClick={() => setTab("legal")}>
-                Revisión de Legal {stats.blocking > 0 && <span className="chip bad">{stats.blocking} por resolver</span>}
+                4 · Aprobación de Legal {stats.blocking > 0 && <span className="chip bad">{stats.blocking} por resolver</span>}
               </button>
               <button className={"tab" + (tab === "cliente" ? " active" : "")} onClick={() => setTab("cliente")}>
-                Vista del cliente {approval ? <span className="chip ok">Aprobado</span> : <span className="chip neutral">Borrador</span>}
+                5 · Plantilla del socio {approval ? <span className="chip ok">Aprobado</span> : <span className="chip neutral">Borrador</span>}
               </button>
             </div>
 
             {tab === "cliente" && (
               <div className="stack">
+                <div className="card noprint">
+                  <div className="row" style={{ gap: 8 }}>
+                    <b>Plantilla del socio · Diseño</b>
+                    <select className="text" value={plantillaId} onChange={(e) => aplicarPlantilla(e.target.value)}>
+                      {PLANTILLAS.map((p) => (
+                        <option key={p.id} value={p.id}>{p.socio}</option>
+                      ))}
+                      <option value="personalizada">Personalizada (sin aprobar)</option>
+                    </select>
+                    {plantillaPorId(plantillaId) ? (
+                      <span className="chip ok">✓ {plantillaPorId(plantillaId)!.aprobadaPor}</span>
+                    ) : (
+                      <span className="chip warn">Plantilla sin aprobación de Diseño</span>
+                    )}
+                  </div>
+                  {plantillaId === "personalizada" && (
+                    <div className="row small" style={{ gap: 8, marginTop: 8 }}>
+                      <input className="text" value={partner.nombre} placeholder="Nombre del socio" onChange={(e) => setPartner({ ...partner, nombre: e.target.value })} />
+                      <input type="color" value={partner.color} onChange={(e) => setPartner({ ...partner, color: e.target.value })} title="Color de marca" />
+                      <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && onLogo(e.target.files[0])} />
+                    </div>
+                  )}
+                  <p className="small muted" style={{ margin: "6px 0 0" }}>
+                    Diseño aprueba la plantilla una vez por socio; el contenido aprobado por Legal se acopla sin cambiar el texto. La difusión por canal (web, correo, WhatsApp) queda fuera de esta demo.
+                  </p>
+                </div>
                 <div className="row noprint">
                   <button className="btn" onClick={exportHtml}>Descargar HTML{approval ? "" : " (borrador)"}</button>
                   <button className="btn" onClick={() => window.print()}>Imprimir / Guardar PDF</button>
                   {!approval && <span className="small muted">Mientras Legal no apruebe, todo lo que exportes lleva la marca «BORRADOR – NO PUBLICAR».</span>}
                 </div>
-                <ClientDoc resumen={resumen} items={items} partner={partner} approval={approval} sourceHash={hash} modelo={meta.modelo} fuente={meta.fuente} />
+                <ClientDoc resumen={resumen} items={items} partner={partner} approval={approval} sourceHash={hash} modelo={meta.modelo} fuente={meta.fuente} guia={meta.guia} />
                 <style>{DOC_CSS}</style>
               </div>
             )}
@@ -812,5 +913,64 @@ function ItemCard({
         <span className="small muted">Importancia {i.importancia}</span>
       </div>
     </div>
+  );
+}
+
+// Paso 2: una observación de la curación. Legal elige un criterio o el socio completa datos.
+function ObsCard({ o, r, onChange }: { o: Observacion; r?: { opcion?: string; valores?: Record<string, string> }; onChange: (r: { opcion?: string; valores?: Record<string, string> }) => void }) {
+  const lista = faltantes([o], r ? { [o.id]: r } : {}).length === 0;
+  return (
+    <div className={"obs" + (lista ? " lista" : "")}>
+      <div className="row" style={{ gap: 6 }}>
+        <span className={"chip " + (o.responsable === "Legal" ? "legal" : "socio")}>{o.responsable === "Legal" ? "Legal" : "Socio"}</span>
+        <b className="small">{o.titulo}</b>
+        <span className="spacer" />
+        {o.conteo > 1 && <span className="small muted">{o.conteo} veces</span>}
+        {lista && <span className="chip ok">✓ Resuelta</span>}
+      </div>
+      <p className="small muted" style={{ margin: "4px 0" }}>{o.detalle}</p>
+      {o.ejemplos[0] && <div className="cita small">«{o.ejemplos[0].slice(0, 200)}{o.ejemplos[0].length > 200 ? "…" : ""}»</div>}
+      <div className="small" style={{ marginTop: 6 }}><b>{o.pregunta}</b></div>
+      {o.opciones && (
+        <div className="stack" style={{ gap: 2, marginTop: 4 }}>
+          {o.opciones.map((op) => (
+            <label key={op} className="small">
+              <input type="radio" name={o.id} checked={r?.opcion === op} onChange={() => onChange({ opcion: op })} /> {op}
+            </label>
+          ))}
+        </div>
+      )}
+      {o.campos && (
+        <div className="row" style={{ gap: 8, marginTop: 4, flexWrap: "wrap" }}>
+          {o.campos.map((c) => (
+            <label key={c.clave} className="small" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
+              <span className="muted">{c.etiqueta}</span>
+              <input
+                className="text"
+                inputMode={c.numerico ? "numeric" : undefined}
+                placeholder={`Ej.: ${c.placeholder}`}
+                value={r?.valores?.[c.clave] ?? ""}
+                onChange={(e) => onChange({ valores: { ...(r?.valores ?? {}), [c.clave]: e.target.value } })}
+              />
+            </label>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// Los cinco pasos de la solución, con su estado.
+function Pasos({ hechos, actual }: { hechos: boolean[]; actual: number }) {
+  const nombres = ["Curación y análisis", "Certificación · Legal + socio", "Generación · IA + Marketing", "Aprobación · Legal", "Plantilla del socio · Diseño"];
+  return (
+    <ol className="pasos noprint">
+      {nombres.map((n, k) => (
+        <li key={n} className={hechos[k] ? "hecho" : k === actual ? "actual" : ""}>
+          <span className="pn">{hechos[k] ? "✓" : k + 1}</span>
+          {n}
+        </li>
+      ))}
+    </ol>
   );
 }

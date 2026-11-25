@@ -35,7 +35,14 @@ for (const f of readdirSync(dir).filter((x) => x.toLowerCase().endsWith(".pdf"))
     // Candado 3 (sin llamar al modelo): sin validación → 428; texto alterado → 409; firma falsa → 403.
     const post = (url, b) => fetch(`${base}${url}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
     const sinVal = await post("/api/simplify", { text: cur.texto });
-    const val = await (await post("/api/validate-source", { text: ex.text, revisor: "Prueba e2e" })).json();
+    // Paso 2: sin resolver las observaciones no se certifica (422); con respuestas, sí.
+    const sinResolver = await post("/api/validate-source", { text: ex.text, revisor: "Prueba e2e" });
+    const resoluciones = Object.fromEntries(cur.observaciones.map((o) => [o.id, o.demo]));
+    const val = await (await post("/api/validate-source", { text: ex.text, revisor: "Prueba e2e", resoluciones })).json();
+    const okObs = cur.observaciones.length === 0 ? sinResolver.status === 200 : sinResolver.status === 422 && /ANEXO DE CURACIÓN/.test(val.texto ?? "");
+    linea += `
+  observaciones: ${cur.observaciones.length} (${cur.observaciones.map((o) => o.id).join(", ")}) · sin resolver → ${sinResolver.status} · con anexo firmado ${okObs ? "✓" : "(¡falla!)"}`;
+    if (!okObs) fallas++;
     const alterado = await post("/api/simplify", { text: val.texto + "\nCLÁUSULA AÑADIDA DESPUÉS DE VALIDAR.", validacion: val.validacion });
     const falsa = await post("/api/simplify", { text: val.texto, validacion: { ...val.validacion, revisor: "Otra persona" } });
     const ok = sinVal.status === 428 && alterado.status === 409 && falsa.status === 403 && val.validacion?.huella;

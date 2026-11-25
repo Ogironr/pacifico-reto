@@ -32,7 +32,10 @@ for (const f of readdirSync(dir).filter((x) => x.toLowerCase().endsWith(".pdf"))
   const fd = new FormData();
   fd.append("file", new Blob([readFileSync(`${dir}/${f}`)], { type: "application/pdf" }), f);
   const ex = await (await fetch(`${base}/api/extract`, { method: "POST", body: fd })).json();
-  const val = await (await post("/api/validate-source", { text: ex.text, revisor: "Corte del consejo" })).json();
+  // Paso 2: las observaciones se resuelven con las respuestas de ejemplo (en la app las da Legal o el socio).
+  const cur = await (await post("/api/curate", { text: ex.text })).json();
+  const resoluciones = Object.fromEntries((cur.observaciones ?? []).map((o: { id: string; demo: unknown }) => [o.id, o.demo]));
+  const val = await (await post("/api/validate-source", { text: ex.text, revisor: "Prueba de corte", resoluciones })).json();
   if (val.error) {
     console.log(`${f}: no pasa los candados (esperado si es material comercial): ${val.error.slice(0, 90)}`);
     continue;

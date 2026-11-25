@@ -21,11 +21,11 @@ export default function Acerca() {
           <div className="card stack">
             <h2>El flujo</h2>
             <ol>
-              <li><b>Entrada.</b> Póliza de ejemplo, PDF con texto o texto pegado. El PDF se convierte a texto en el servidor.</li>
-              <li><b>Redacción con IA.</b> Claude lee la póliza completa y devuelve un JSON con un esquema fijo: qué cubre, qué no cubre, montos, cómo reclamar, plazos, pagos, contactos y glosario. Cada ítem trae su <i>cita literal</i> y la referencia del artículo.</li>
-              <li><b>Validación sin IA.</b> Un código determinístico busca cada cita en la póliza (tolera solo saltos de línea, mayúsculas, tildes y comillas) y comprueba que cada cifra del texto claro esté en su cita. También mide cuántos artículos quedaron reflejados y la legibilidad (INFLESZ).</li>
-              <li><b>Revisión humana.</b> Legal ve el resumen al lado de la póliza con la cita resaltada. Puede editar, descartar o confirmar manualmente. Mientras haya ítems sin verificar, no puede aprobar.</li>
-              <li><b>Publicación.</b> Se genera un HTML autocontenido con la marca del socio, imprimible a PDF. Lleva el nombre del revisor, la fecha y la huella SHA-256 de la póliza fuente. Sin aprobación, todo lo exportado sale como «BORRADOR».</li>
+              <li><b>Curación y análisis (código, sin IA).</b> Póliza pública, PDF con texto o texto pegado. Se clasifica el documento (el material comercial se rechaza), se anonimizan los datos personales, se revisan las secciones mínimas y se listan las <i>observaciones</i>: ambigüedades para Legal («y/o», remisiones, beneficios que chocan con una exclusión) y datos que faltan para el socio (plazos «XX», montos, entidad y canal).</li>
+              <li><b>Certificación (Legal con el socio).</b> Cada observación se resuelve: Legal elige un criterio y el socio completa sus datos. Las respuestas se agregan como «anexo de curación» y Legal firma el texto completo (registro HMAC con la huella SHA-256). Sin firma no se genera nada.</li>
+              <li><b>Generación simple (IA con la guía de Marketing).</b> El modelo configurado devuelve un JSON con un esquema fijo (qué cubre, qué no, montos, cómo reclamar, plazos, pagos, contactos y glosario), con la guía de tono aprobada. Cada ítem trae su <i>cita literal</i>, de la póliza o del anexo. Un validador sin IA busca cada cita y comprueba que cada cifra esté en ella.</li>
+              <li><b>Aprobación (Legal, revisión humana).</b> Legal ve el resumen al lado de la póliza con la cita resaltada. Puede editar, descartar o confirmar manualmente. Mientras haya ítems sin verificar, no puede aprobar.</li>
+              <li><b>Plantilla del socio (Diseño).</b> El contenido aprobado se acopla a la plantilla del socio y se exporta como HTML autocontenido, imprimible a PDF, con el revisor, la fecha, la guía, la plantilla y la huella de la fuente. Sin aprobación, todo sale como «BORRADOR». La difusión por canal (web, correo, WhatsApp) queda fuera de la demo.</li>
             </ol>
           </div>
 
@@ -36,7 +36,7 @@ export default function Acerca() {
               <li><b>Agnóstico al proveedor:</b> la misma app funciona con Azure OpenAI, OpenAI o Anthropic Claude, y se cambia con una variable de entorno. El rigor no depende del modelo: lo pone el validador.</li>
               <li><b>Validador:</b> TypeScript propio, sin IA, con pruebas automáticas que garantizan que una cita inventada nunca sale como verificada.</li>
               <li><b>App:</b> Next.js 15 (React 19), desplegable en Vercel o como contenedor Docker. Lectura de PDF con <code>unpdf</code>. Validación del JSON con <code>zod</code>.</li>
-              <li><b>Construcción:</b> Claude Code como asistente de programación y equipo de agentes: un agente Product Owner para el brief y el backlog, otro para las pólizas de ejemplo ficticias y otro de QA para verificar los criterios de aceptación.</li>
+              <li><b>Construcción:</b> Claude Code como asistente de programación y equipo de agentes: un agente Product Owner para el brief y el backlog y otro de QA para verificar los criterios de aceptación.</li>
             </ul>
           </div>
 
@@ -45,7 +45,7 @@ export default function Acerca() {
             <ul>
               <li>La llave de API está solo en una variable de entorno del servidor: nunca llega al navegador.</li>
               <li>Hay un límite de solicitudes por IP y un código de acceso opcional para la URL pública.</li>
-              <li>No se guarda nada: ni la póliza ni el resumen se almacenan en el servidor. Las pólizas de ejemplo son ficticias.</li>
+              <li>No se guarda nada: ni la póliza ni el resumen se almacenan en el servidor. Las pólizas de ejemplo son públicas, y los datos personales se reemplazan antes de llamar al modelo. Las guías de tono y las plantillas de socio son listas cerradas: el servidor solo acepta una guía por su identificador.</li>
             </ul>
           </div>
 

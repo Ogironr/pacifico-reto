@@ -22,6 +22,8 @@ export interface Meta {
   precalculado: boolean;
   /** candado 3: quién validó la fuente, cuándo y la huella del texto validado */
   fuente?: { revisor: string; fecha: string; huella: string; observacion?: string };
+  /** paso 3: guía de tono de Marketing aplicada */
+  guia?: { id: string; nombre: string; aprobadaPor: string };
 }
 
 export function isBlocking(i: ReviewItem): boolean {

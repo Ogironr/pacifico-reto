@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import { clasificarDocumento, detectarTensiones } from "@/lib/curate";
 import { anonimizar } from "@/lib/anonimizar";
+import { detectarObservaciones } from "@/lib/observaciones";
 import { MAX_CHARS } from "@/lib/guard";
 
 export const runtime = "nodejs";
@@ -23,6 +24,7 @@ export async function POST(req: Request) {
   return Response.json({
     clasificacion: clasificarDocumento(text),
     tensiones: detectarTensiones(text),
+    observaciones: detectarObservaciones(text),
     anonimizacion: { total: anon.total, reemplazos: anon.reemplazos },
     texto: text,
     huella: createHash("sha256").update(text).digest("hex"),

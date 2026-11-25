@@ -17,7 +17,7 @@ Desde `app/`, con la app corriendo en Docker:
 node --experimental-strip-types scripts/metrics.ts                     # métricas de los ejemplos publicados (public/samples)
 node --experimental-strip-types scripts/corte.ts ../docs/polizas <salida> 3   # prueba de corte: 3 rondas por póliza (llama al modelo)
 node --experimental-strip-types scripts/rescore.ts <salida>            # re-puntúa resultados ya generados, sin llamar al modelo
-node --experimental-strip-types --test lib/*.test.ts                   # 29 pruebas
+node --experimental-strip-types --test lib/*.test.ts                   # 34 pruebas
 node scripts/e2e-curacion.mjs                                          # candados de punta a punta, sin llamar al modelo
 ```
 
@@ -67,7 +67,7 @@ Los ajustes del validador conservan la regla central: **una cita inventada nunca
 | **−91 %** de palabras | (7.355 + 4.851 + 8.414) = 20.620 → (462 + 659 + 811) = 1.932; reducción del 90,6 % | Ejemplos publicados |
 | **~6.900 → 460–810** palabras | Promedio de las pólizas: 6.873; rango de los resúmenes: 462–811 | Ejemplos publicados |
 | **91–100 %** de citas verificadas | Mínimo y máximo de las 9 corridas; el resto se bloquea para Legal | Prueba de corte |
-| **0** citas inventadas aceptadas | 5 citas inventadas, mezclas de fragmentos no contiguos, fragmentos fuera de orden o inventados: ninguna sale como verificada | `app/lib/validate.test.ts` (29 de 29 pruebas pasan) |
+| **0** citas inventadas aceptadas | 5 citas inventadas, mezclas de fragmentos no contiguos, fragmentos fuera de orden o inventados: ninguna sale como verificada | `app/lib/validate.test.ts` (34 de 34 pruebas pasan en total) |
 | **INFLESZ 41–43 → 57–65** | Escala Szigriszt-Pazos / INFLESZ para español | Ejemplos publicados |
 
 ## Candados (pruebas de punta a punta, sin llamar al modelo)
@@ -78,6 +78,28 @@ Los ajustes del validador conservan la regla central: **una cita inventada nunca
 | 2 · Anonimización | Celu: 13 datos reemplazados; el nombre del asegurado no aparece en el texto curado |
 | 3 · Fuente validada | Sin validar → 428 · texto alterado → 409 · firma falsa → 403 |
 | 4 · Secciones mínimas | Póliza incompleta: sin confirmar → 422; confirmada → 200, con la constancia firmada |
+
+## Flujo de cinco pasos: observaciones y anexo de curación (25-nov, prompt v1.4)
+
+**Observaciones detectadas sin IA** (prueba de punta a punta `scripts/e2e-curacion.mjs`):
+
+| Póliza | Observaciones | Para Legal | Para el socio |
+|---|---|---|---|
+| Tarjeta Plus | 7 | «y/o» (90), remisiones (3) | 3 grupos de plazos «XX» (10 en total), montos, entidad y canal |
+| Celu Seguro | 2 | «y/o» (59), remisiones (3) | — (el paquete trae sus particulares) |
+| Viajero Seguro | 3 | «y/o» (18), remisiones (2) | montos |
+
+- Sin resolver las observaciones, la certificación responde **422**. Con respuestas, el anexo queda dentro del texto firmado y los candados 1 a 4 siguen pasando.
+- Las remisiones se cuentan como frases que mandan a otra parte («en los numerales A, B…»), no como títulos de artículo. Por eso el prototipo cuenta 2 o 3 por póliza, y el análisis amplio de `docs/analisis-polizas.md` cuenta más.
+
+**Generación con anexo** (Tarjeta Plus, guía «Cercana», respuestas de ejemplo del socio):
+
+| Corrida | Tiempo | Citas verificadas | Ítems que citan el anexo |
+|---|---|---|---|
+| Prompt v1.4 sin ejemplo en la regla 11 | 34 s | 86 % | 0: el modelo usó las cifras del anexo pero citó la cláusula con «XX»; el validador las bloqueó como cifras sin respaldo |
+| Prompt v1.4 con ejemplo en la regla 11 | 31 s | 95 % (35 de 37) | 5, todos verificados: plazos de 24 h, 72 h y 30 días, suma S/ 3000, prima S/ 9.90 y canal del socio |
+
+La segunda corrida reemplaza al ejemplo publicado de Tarjeta Plus (`public/samples/tarjeta-plus.json`). Los ejemplos de Celu y Viajero siguen siendo la primera corrida de la prueba de corte (v1.3).
 
 ## Historial: pólizas de ejemplo ficticias (24-nov, prompt v1.2)
 
