@@ -129,28 +129,36 @@ Los dos dolores están conectados por el socio. Cuando hay un siniestro, el clie
 | Viajero Seguro · 13 págs. | **Condicionado «para landing»**: generales y particulares en una versión para la web del canal | ⚠ ¿Versión vigente? Nadie lo garantiza |
 | Tarjeta Plus · 18 págs. | **Solo condiciones generales**: 3 capítulos y artículos numerados; remite a las «Condiciones Particulares» | ⚠ Sin montos: van en las particulares |
 
-**Validaciones de curación · sin ellas, la IA resume rápido un documento equivocado o ambiguo:**
+**Oportunidades de mejora en la curación** (dos columnas, cada una con un ejemplo literal de las pólizas):
 
-| Señal medida | Celu · Viajero · Tarjeta | Validación en la curación | Estado |
-|---|---|---|---|
-| «y/o»: ¿uno, otro o ambos? | 59 · 18 · 90 | Se marca cada «y/o» y Legal define cómo leerlo | Propuesta |
-| Remisiones a otros artículos | 24 · 19 · 52 | Cláusulas con ID; el resumen no depende de un artículo no citado | Parcial |
-| Datos en otro documento | 25 · 52 · 77 | Se marca el dato faltante (monto, prima) y se pide al socio | Propuesta |
-| Oraciones de más de 40 palabras | 29 · 18 · 32 % | Se priorizan al simplificar y se mide la legibilidad antes y después | En prototipo |
-| Términos definidos en MAYÚSCULAS | 105 · 58 · 141 | Glosario en lenguaje simple, cada término con su definición citada | En prototipo |
-| «Página N de M» en una cláusula | 17 · 13 · 0 | Se limpia la maquetación antes de citar y validar | En prototipo |
+**Ambigüedades del texto → las decide Legal**
+
+| Oportunidad | Ejemplo real | Estado |
+|---|---|---|
+| «y/o»: ¿uno, otro o ambos? | «Tarjetas de Débito y/o Crédito»: resumirlo con «y» o con «o» cambia la cobertura | Propuesta |
+| Remisiones a otros artículos | «las coberturas antes citadas en los numerales A, B, C, D y E»: el resumen no puede depender de lo que no cita | Propuesta |
+| Un beneficio que choca con una exclusión | «cambiazo» cubierto frente a «fraude o estafa de cualquier tipo» excluido | En prototipo |
+| Palabras con significado legal propio | DINERO, TITULAR, ASEGURADO: van al glosario con su definición citada | En prototipo |
+
+**Datos que no están en la póliza → los completa el socio**
+
+| Oportunidad | Ejemplo real | Estado |
+|---|---|---|
+| Plazos en blanco | «hasta XX horas previas al bloqueo»: 9 veces en Tarjeta Plus; el número lo fija cada socio | Propuesta |
+| Montos del plan: suma asegurada, prima y deducible | «hasta por el monto de la suma asegurada», sin la cifra | Propuesta |
+| Quién es el socio y por dónde se avisa | «la ENTIDAD DEL SISTEMA FINANCIERO indicada en las Condiciones Particulares»: nombre, app o tienda, teléfono | Propuesta |
+| Cómo se cobra y cómo se cancela en su canal | Cargo en la tarjeta, en el recibo del celular o en el pasaje | Propuesta |
 
 **Qué significa cada estado:**
-- **En prototipo:** funciona hoy. El validador ignora la maquetación del PDF; la legibilidad (INFLESZ) se mide antes y después; el glosario es una sección del resumen y cada término trae su cita.
-- **Parcial:** cada ítem cita su cláusula y su referencia, pero todavía no hay un índice de cláusulas con ID que resuelva remisiones como «conforme al numeral 4.3».
-- **Propuesta:** se diseñó y está medido, pero no está construido: marcar los «y/o» citados para Legal y marcar los datos que viven en las condiciones particulares.
+- **En prototipo:** funciona hoy. El control de tipo de documento detecta la tensión beneficio-exclusión, y el glosario es una sección del resumen donde cada término trae su cita.
+- **Propuesta:** diseñada y con ejemplos reales, pero sin construir. La curación marca el caso y lo envía a Legal o al socio.
 
-**Afirmación:** **Curar primero:** el modelo solo recibe una fuente vigente, completa, sin datos personales y con sus ambigüedades señaladas para Legal.
+**Afirmación:** **La IA marca, no decide:** si la curación encuentra una ambigüedad o un dato faltante, lo consulta con Legal o con el socio. La respuesta se fija una vez en la plantilla del producto.
 
 **Notas del orador (2 min):**
-Pedí tres pólizas y recibí tres formas distintas de documento: un paquete contractual con datos personales de un asegurado, un condicionado armado para la web de un canal y unas condiciones generales que no traen montos porque los deja a las condiciones particulares de cada socio. Además medí qué las hace difíciles de leer o ambiguas. El «y/o» aparece 90 veces en Tarjeta Plus: si la IA lo simplifica como «y» o como «o», cambia la cobertura, así que su lectura la fija Legal una vez en el contrato de simplificación. Un tercio de las oraciones pasa de 40 palabras, y 77 veces el documento remite a otro donde están los montos. La tabla dice con honestidad qué validación ya funciona en el prototipo y cuál es propuesta. Si preguntan por la ficha comercial: es el resumen de marketing del seguro de tarjeta; el control de tipo de documento la rechaza porque ella misma dice que priman los términos de la póliza.
+Pedí tres pólizas y recibí tres formas distintas de documento: un paquete contractual con datos personales de un asegurado, un condicionado armado para la web de un canal y unas condiciones generales que no traen montos. Al leerlas aparecen dos tipos de problema. El primero son ambigüedades que la IA no debe resolver sola. Por ejemplo, «Tarjetas de Débito y/o Crédito»: si lo resume como «y» o como «o», cambia la cobertura; eso lo decide Legal. El segundo son datos que simplemente no están en la póliza: Tarjeta Plus dice nueve veces «hasta XX horas», y ese número lo pone cada socio. Por eso la curación marca, Legal o el socio responden, y la respuesta queda fijada una vez por producto, no por documento. Si preguntan por la ficha comercial: es el resumen de marketing del seguro de tarjeta; el control de tipo de documento la rechaza porque ella misma dice que priman los términos de la póliza.
 
-**Fuentes:** [`docs/analisis-polizas.md`](../analisis-polizas.md) y el script `app/scripts/analisis-claridad.ts`, que mide estas señales sin IA y se puede volver a correr.
+**Fuentes:** citas literales de `app/public/samples/tarjeta-plus.txt` y del análisis de la ficha comercial; conteos en [`docs/analisis-polizas.md`](../analisis-polizas.md) (script `app/scripts/analisis-claridad.ts`, sin IA).
 
 ---
 
@@ -380,3 +388,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 ## Registro de cambios
 
 - 2026-11-25: creación. Contenido extraído de `poliza-clara.html` (versión con diagramas de carriles y línea de tiempo), con las fuentes de cada cifra y las notas del orador.
+- 2026-11-25: lámina 3. La tabla de conteos se reemplaza por oportunidades de curación en dos columnas: ambigüedades que decide Legal y datos que completa el socio.

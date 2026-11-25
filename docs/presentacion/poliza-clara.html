@@ -160,7 +160,20 @@ b{font-weight:600;color:var(--ink)}
 .jdash{stroke-dashoffset:300;transition:stroke-dashoffset 1.6s .5s linear}
 .slide.visible .jdash{stroke-dashoffset:0}
 
-/* Tabla de validaciones de claridad (lámina 3) */
+/* Oportunidades de curación (lámina 3) */
+.opps{gap:28px}
+.opp-col{background:rgba(255,255,255,.78);border:1.5px solid var(--line);padding:18px 26px 8px}
+.opp-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.opp-head .label{font-size:18px}
+.who{font:600 16px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:4px;white-space:nowrap}
+.who.legal{background:var(--deep);color:#fff}
+.who.socio{background:#E02667;color:#fff}
+.opp-col ul{list-style:none;margin:0;padding:0}
+.opp-col li{padding:10px 0;border-bottom:1px solid var(--line);font-size:22px;line-height:1.3;color:var(--ink)}
+.opp-col li:last-child{border-bottom:0}
+.opp-col li .est{font-size:12px;padding:2px 6px;margin-left:6px;vertical-align:3px}
+.opp-col li small{display:block;font-size:18px;color:var(--ink-2);margin-top:3px;line-height:1.35}
+/* Tabla de validaciones de claridad (ya no se usa en la lámina 3) */
 .tbl.claridad{font-size:21px;margin-top:6px}
 .tbl.claridad th{font-size:15px;padding-bottom:10px;white-space:nowrap}
 .tbl.claridad td{padding:9px 14px 9px 0;line-height:1.3}
@@ -370,21 +383,29 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
       <div class="soft"><span class="label">Viajero Seguro · 13 págs.</span><h3>Condicionado «para landing»</h3><p style="color:var(--warn);font-weight:500">⚠ ¿Versión vigente? Nadie lo garantiza.</p></div>
       <div class="soft"><span class="label">Tarjeta Plus · 18 págs.</span><h3>Solo condiciones generales</h3><p style="color:var(--warn);font-weight:500">⚠ Sin montos: van en las particulares.</p></div>
     </div>
-    <!-- Señales de ambigüedad y baja legibilidad medidas en los 3 documentos (app/scripts/analisis-claridad.ts)
-         y la validación de curación que corresponde a cada una -->
-    <div class="note reveal" style="--i:2;padding:20px 28px">
-      <span class="label">Validaciones de curación · sin ellas, la IA resume rápido un documento equivocado o ambiguo</span>
-      <table class="tbl claridad">
-        <tr><th style="width:26%">Señal medida</th><th style="width:15%">Celu · Viajero · Tarjeta</th><th style="width:45%">Validación en la curación</th><th style="width:14%">Estado</th></tr>
-        <tr><td>«y/o»: ¿uno, otro o ambos?</td><td class="num">59 · 18 · 90</td><td>Se marca cada «y/o» y Legal define cómo leerlo</td><td><span class="est pro">Propuesta</span></td></tr>
-        <tr><td>Remisiones a otros artículos</td><td class="num">24 · 19 · 52</td><td>Cláusulas con ID; el resumen no depende de un artículo no citado</td><td><span class="est par">Parcial</span></td></tr>
-        <tr><td>Datos en otro documento</td><td class="num">25 · 52 · 77</td><td>Se marca el dato faltante (monto, prima) y se pide al socio</td><td><span class="est pro">Propuesta</span></td></tr>
-        <tr><td>Oraciones de más de 40 palabras</td><td class="num">29 · 18 · 32 %</td><td>Se priorizan al simplificar y se mide la legibilidad antes y después</td><td><span class="est ok">En prototipo</span></td></tr>
-        <tr><td>Términos definidos en MAYÚSCULAS</td><td class="num">105 · 58 · 141</td><td>Glosario en lenguaje simple, cada término con su definición citada</td><td><span class="est ok">En prototipo</span></td></tr>
-        <tr><td>«Página N de M» en una cláusula</td><td class="num">17 · 13 · 0</td><td>Se limpia la maquetación antes de citar y validar</td><td><span class="est ok">En prototipo</span></td></tr>
-      </table>
+    <!-- Oportunidades de mejora en la curación, con ejemplos literales de las tres pólizas
+         (detalle y conteos en docs/analisis-polizas.md · app/scripts/analisis-claridad.ts) -->
+    <div class="grid2 opps reveal" style="--i:2">
+      <div class="opp-col">
+        <div class="opp-head"><span class="label">Ambigüedades del texto</span><span class="who legal">Las decide Legal</span></div>
+        <ul>
+          <li><b>«y/o»: ¿uno, otro o ambos?</b> <span class="est pro">Propuesta</span><small>«Tarjetas de Débito y/o Crédito»: resumirlo con «y» o con «o» cambia la cobertura.</small></li>
+          <li><b>Remisiones a otros artículos</b> <span class="est pro">Propuesta</span><small>«las coberturas antes citadas en los numerales A, B, C, D y E»: el resumen no puede depender de lo que no cita.</small></li>
+          <li><b>Un beneficio que choca con una exclusión</b> <span class="est ok">En prototipo</span><small>«cambiazo» cubierto frente a «fraude o estafa de cualquier tipo» excluido.</small></li>
+          <li><b>Palabras con significado legal propio</b> <span class="est ok">En prototipo</span><small>DINERO, TITULAR, ASEGURADO: van al glosario con su definición citada.</small></li>
+        </ul>
+      </div>
+      <div class="opp-col">
+        <div class="opp-head"><span class="label">Datos que no están en la póliza</span><span class="who socio">Los completa el socio</span></div>
+        <ul>
+          <li><b>Plazos en blanco</b> <span class="est pro">Propuesta</span><small>«hasta XX horas previas al bloqueo»: 9 veces en Tarjeta Plus; el número lo fija cada socio.</small></li>
+          <li><b>Montos del plan: suma asegurada, prima y deducible</b> <span class="est pro">Propuesta</span><small>«hasta por el monto de la suma asegurada», sin la cifra.</small></li>
+          <li><b>Quién es el socio y por dónde se avisa</b> <span class="est pro">Propuesta</span><small>«la ENTIDAD DEL SISTEMA FINANCIERO indicada en las Condiciones Particulares»: nombre, app o tienda, teléfono.</small></li>
+          <li><b>Cómo se cobra y cómo se cancela en su canal</b> <span class="est pro">Propuesta</span><small>Cargo en la tarjeta, en el recibo del celular o en el pasaje.</small></li>
+        </ul>
+      </div>
     </div>
-    <div class="statement reveal" style="--i:3;padding:18px 34px"><p><b>Curar primero:</b> el modelo solo recibe una fuente vigente, completa, sin datos personales y con sus ambigüedades señaladas para Legal.</p></div>
+    <div class="statement reveal" style="--i:3;padding:16px 34px"><p><b>La IA marca, no decide:</b> si la curación encuentra una ambigüedad o un dato faltante, lo consulta con Legal o con el socio. La respuesta se fija una vez en la plantilla del producto.</p></div>
   </div>
   <div class="chrome bot"><span></span><span>03 / 10</span></div>
 </section>

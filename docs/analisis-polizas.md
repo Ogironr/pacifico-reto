@@ -50,6 +50,7 @@ Medidas sobre el texto ya curado y anonimizado de las tres pólizas. Para reprod
 | Promedio de palabras por oración | 34,8 | 25,1 | 34,9 | Referencia de legibilidad |
 | Términos distintos en MAYÚSCULAS (definidos o enfatizados) | 105 | 58 | 141 | Candidatos al glosario |
 | «Página N de M» intercalado | 17 | 13 | 0 | Rompe la cita literal si no se limpia |
+| Plazos en blanco («XX horas», «XX días») | 0 | 0 | 9 | El número lo fija cada socio en las condiciones particulares |
 | Montos (S/ o US$) en el texto | 6 | 1 | 0 | Tarjeta Plus no trae montos: dependen de las particulares |
 | INFLESZ de la póliza | 42 | 43 | 41 | «Algo difícil» en los tres casos |
 
@@ -57,4 +58,4 @@ Validaciones de curación que se derivan de estas señales (detalle y estado en 
 
 - **En el prototipo:** limpieza de la maquetación al validar; legibilidad medida antes y después; glosario con cita.
 - **Parcial:** citas por cláusula, todavía sin un índice de cláusulas con ID.
-- **Propuesta:** marcar los «y/o» citados para Legal y marcar los datos que viven en las condiciones particulares.
+- **Propuesta:** marcar los «y/o» y las remisiones citadas para Legal; marcar los datos que completa el socio (plazos «XX», montos, entidad y canal de aviso, cobro y cancelación).
