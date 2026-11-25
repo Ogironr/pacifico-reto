@@ -49,4 +49,15 @@ for (const f of readdirSync(dir).filter((x) => x.toLowerCase().endsWith(".pdf"))
   }
   console.log(linea);
 }
+// Candado 4 con una póliza sintética sin exclusiones ni procedimiento de siniestro.
+{
+  const sintetica = ("CONDICIONES GENERALES\nCONDICIONES PARTICULARES\nCAPÍTULO I: COBERTURAS\nSe cubre el robo con violencia del equipo asegurado. La prima se paga mensualmente. Defensoría del Asegurado.\n").repeat(8);
+  const post = (b) => fetch(`${base}/api/validate-source`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
+  const sin = await post({ text: sintetica, revisor: "Prueba e2e" });
+  const con = await post({ text: sintetica, revisor: "Prueba e2e", confirmaFaltantes: true });
+  const jc = await con.json();
+  const ok = sin.status === 422 && con.status === 200 && /exclusiones/.test(jc.validacion?.observacion ?? "");
+  console.log(`póliza sintética sin exclusiones ni siniestro\n  candado 4: sin confirmar → ${sin.status} · confirmado por Legal → ${con.status} · constancia firmada: «${jc.validacion?.observacion}» ${ok ? "✓" : "(¡falla!)"}`);
+  if (!ok) fallas++;
+}
 process.exit(fallas ? 1 : 0);

@@ -21,7 +21,7 @@ export interface Meta {
   tokens_salida: number;
   precalculado: boolean;
   /** candado 3: quién validó la fuente, cuándo y la huella del texto validado */
-  fuente?: { revisor: string; fecha: string; huella: string };
+  fuente?: { revisor: string; fecha: string; huella: string; observacion?: string };
 }
 
 export function isBlocking(i: ReviewItem): boolean {

@@ -71,7 +71,7 @@ export function ClientDoc({
   sourceHash: string;
   modelo: string;
   /** candado 3: validación de la fuente por Legal */
-  fuente?: { revisor: string; fecha: string; huella: string };
+  fuente?: { revisor: string; fecha: string; huella: string; observacion?: string };
   showBadges?: boolean;
 }) {
   const visibles = items.filter((i) => i.estado !== "descartado");

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
-import { clasificarDocumento, detectarTensiones } from "./curate.ts";
+import { clasificarDocumento, detectarTensiones, checklistSecciones } from "./curate.ts";
 
 const FICTICIAS = ["celular", "viaje", "tarjeta"].map((n) => readFileSync(`public/samples/${n}.txt`, "utf8"));
 
@@ -44,6 +44,21 @@ test("detecta la tensión cubre-fraude / excluye-fraude de cualquier tipo", () =
 
 test("las exclusiones condicionadas no se reportan como tensión", () => {
   for (const t of FICTICIAS) assert.deepEqual(detectarTensiones(t), []);
+});
+
+test("candado 4: las pólizas completas traen las secciones críticas", () => {
+  for (const t of FICTICIAS) {
+    const c = checklistSecciones(t);
+    assert.deepEqual(c.faltanCriticas, []);
+    for (const i of c.items.filter((x) => x.critica)) assert.ok(i.cita && t.includes(i.cita.slice(0, 20)), `cita no literal: ${i.cita}`);
+  }
+});
+
+test("candado 4: detecta secciones críticas faltantes y prefiere títulos", () => {
+  const t = "CONDICIONES GENERALES\nCAPÍTULO I: COBERTURAS\nSe cubre el robo con violencia.\nLa prima se paga mensualmente.";
+  const c = checklistSecciones(t);
+  assert.deepEqual(c.faltanCriticas, ["Qué no cubre (exclusiones)", "Qué hacer ante un siniestro"]);
+  assert.equal(c.items.find((i) => i.clave === "cobertura")!.cita, "CAPÍTULO I: COBERTURAS");
 });
 
 // Pólizas públicas reales: solo si están en la máquina (no se publican en el repo).

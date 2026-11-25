@@ -6,7 +6,7 @@ import Link from "next/link";
 import { ClientDoc, DOC_CSS, type Approval, type Partner } from "@/components/ClientDoc";
 import { SECCIONES, SECCION_TITULO, type Resumen } from "@/lib/schema";
 import { indexSource, validateItem, findClauses, readability, anchorToSource } from "@/lib/validate";
-import { clasificarDocumento, detectarTensiones } from "@/lib/curate";
+import { clasificarDocumento, detectarTensiones, checklistSecciones } from "@/lib/curate";
 import { anonimizar, ETIQUETA_DATO, type Anonimizacion, type TipoDato } from "@/lib/anonimizar";
 import { isBlocking, type Meta, type ReviewItem } from "@/lib/types";
 
@@ -73,7 +73,7 @@ export default function Home() {
   const [anon, setAnon] = useState<Pick<Anonimizacion, "total" | "reemplazos"> | null>(null);
   // Candado 3: validación de la fuente por Legal (registro firmado por el servidor)
   const [revisorFuente, setRevisorFuente] = useState("");
-  const [validacion, setValidacion] = useState<{ huella: string; revisor: string; fecha: string; firma: string; texto: string } | null>(null);
+  const [validacion, setValidacion] = useState<{ huella: string; revisor: string; fecha: string; observacion: string; firma: string; texto: string } | null>(null);
   const [validando, setValidando] = useState(false);
   const fuenteValida = !!validacion && validacion.texto === source;
 
@@ -84,7 +84,7 @@ export default function Home() {
       const r = await fetch("/api/validate-source", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: source, revisor: revisorFuente }),
+        body: JSON.stringify({ text: source, revisor: revisorFuente, confirmaFaltantes }),
       });
       const j = await r.json();
       if (!r.ok) throw new Error(j.error ?? `Error ${r.status}`);
@@ -106,8 +106,10 @@ export default function Home() {
   // Candado 1: curación de la fuente (determinística, se recalcula al cambiar el texto)
   const curacion = useMemo(() => {
     if (source.trim().length < 500) return null;
-    return { clasif: clasificarDocumento(source), tensiones: detectarTensiones(source) };
+    return { clasif: clasificarDocumento(source), tensiones: detectarTensiones(source), checklist: checklistSecciones(source) };
   }, [source]);
+  // Candado 4: si faltan secciones críticas, Legal debe confirmarlo explícitamente
+  const [confirmaFaltantes, setConfirmaFaltantes] = useState(false);
 
   // ---------- Entrada ----------
   async function loadSample(id: string) {
@@ -220,7 +222,13 @@ export default function Home() {
         body: JSON.stringify({
           text: texto,
           tono,
-          validacion: validacion && { huella: validacion.huella, revisor: validacion.revisor, fecha: validacion.fecha, firma: validacion.firma },
+          validacion: validacion && {
+            huella: validacion.huella,
+            revisor: validacion.revisor,
+            fecha: validacion.fecha,
+            observacion: validacion.observacion,
+            firma: validacion.firma,
+          },
         }),
       });
       if (!res.ok || !res.body) {
@@ -516,6 +524,20 @@ export default function Home() {
                         )}
                       </div>
                       {!curacion.clasif.bloquea && (
+                        <div className="checklist">
+                          <b className="small">Secciones mínimas</b>
+                          <ul>
+                            {curacion.checklist.items.map((i) => (
+                              <li key={i.clave} className={i.encontrada ? "ok" : i.critica ? "bad" : "warn"} title={i.cita ?? "No encontrada"}>
+                                {i.encontrada ? "✓" : "✗"} {i.nombre}
+                                {i.critica && <span className="muted"> · crítica</span>}
+                                {i.cita && <span className="muted"> — «{i.cita.slice(0, 60)}{i.cita.length > 60 ? "…" : ""}»</span>}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+                      {!curacion.clasif.bloquea && (
                         <div className="validacion">
                           <b className="small">Validación de la fuente · Legal</b>
                           {fuenteValida ? (
@@ -524,13 +546,24 @@ export default function Home() {
                               <span className="muted">
                                 {new Date(validacion!.fecha).toLocaleString("es-PE", { dateStyle: "medium", timeStyle: "short" })} · huella {validacion!.huella.slice(0, 12)}…
                               </span>
+                              {validacion!.observacion && <span className="chip warn">{validacion!.observacion}</span>}
                             </div>
                           ) : (
                             <>
                               {validacion && <div className="alert warn small" style={{ marginTop: 4 }}>El texto cambió después de la validación: hay que validarlo de nuevo.</div>}
+                              {curacion.checklist.faltanCriticas.length > 0 && (
+                                <label className="small alert bad" style={{ display: "block", marginTop: 6 }}>
+                                  <input type="checkbox" checked={confirmaFaltantes} onChange={(e) => setConfirmaFaltantes(e.target.checked)} /> Confirmo que la póliza
+                                  no trae: <b>{curacion.checklist.faltanCriticas.join(", ")}</b>. Lo revisé y aun así la valido (queda registrado).
+                                </label>
+                              )}
                               <div className="row" style={{ marginTop: 6, gap: 8 }}>
                                 <input className="text" placeholder="Nombre del revisor de Legal" value={revisorFuente} onChange={(e) => setRevisorFuente(e.target.value)} />
-                                <button className="btn sm" disabled={validando || revisorFuente.trim().length < 3} onClick={validarFuente}>
+                                <button
+                                  className="btn sm"
+                                  disabled={validando || revisorFuente.trim().length < 3 || (curacion.checklist.faltanCriticas.length > 0 && !confirmaFaltantes)}
+                                  onClick={validarFuente}
+                                >
                                   {validando ? "Validando…" : "Validar fuente"}
                                 </button>
                               </div>

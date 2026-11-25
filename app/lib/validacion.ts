@@ -9,6 +9,8 @@ export interface ValidacionFuente {
   huella: string;
   revisor: string;
   fecha: string;
+  /** candado 4: constancia firmada si Legal validó con secciones críticas ausentes */
+  observacion: string;
   firma: string;
 }
 
@@ -29,14 +31,14 @@ export function huellaDe(texto: string): string {
   return createHash("sha256").update(texto).digest("hex");
 }
 
-function calcularFirma(huella: string, revisor: string, fecha: string): string {
-  return createHmac("sha256", secreto()).update(`${huella}|${revisor}|${fecha}`).digest("hex");
+function calcularFirma(huella: string, revisor: string, fecha: string, observacion: string): string {
+  return createHmac("sha256", secreto()).update(`${huella}|${revisor}|${fecha}|${observacion}`).digest("hex");
 }
 
-export function firmarValidacion(texto: string, revisor: string): ValidacionFuente {
+export function firmarValidacion(texto: string, revisor: string, observacion = ""): ValidacionFuente {
   const huella = huellaDe(texto);
   const fecha = new Date().toISOString();
-  return { huella, revisor, fecha, firma: calcularFirma(huella, revisor, fecha) };
+  return { huella, revisor, fecha, observacion, firma: calcularFirma(huella, revisor, fecha, observacion) };
 }
 
 export type ResultadoVerificacion = { ok: true } | { ok: false; status: 428 | 409 | 403; error: string };
@@ -48,7 +50,7 @@ export function verificarValidacion(texto: string, v: Partial<ValidacionFuente> 
   if (v.huella !== huellaDe(texto)) {
     return { ok: false, status: 409, error: "El texto cambió después de que Legal lo validó. Vuelve a validar la fuente." };
   }
-  const esperada = Buffer.from(calcularFirma(v.huella, v.revisor, v.fecha), "hex");
+  const esperada = Buffer.from(calcularFirma(v.huella, v.revisor, v.fecha, v.observacion ?? ""), "hex");
   const recibida = Buffer.from(v.firma, "hex");
   if (esperada.length !== recibida.length || !timingSafeEqual(esperada, recibida)) {
     return { ok: false, status: 403, error: "La validación de la fuente no es auténtica." };

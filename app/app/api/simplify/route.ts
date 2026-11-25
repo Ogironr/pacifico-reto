@@ -38,7 +38,12 @@ export async function POST(req: Request) {
   // Candado 3: solo se genera sobre una fuente que Legal validó, y con el texto exacto validado.
   const ver = verificarValidacion(text, body.validacion);
   if (!ver.ok) return Response.json({ error: ver.error, requiereValidacion: true }, { status: ver.status });
-  const fuente = { revisor: body.validacion!.revisor!, fecha: body.validacion!.fecha!, huella: body.validacion!.huella! };
+  const fuente = {
+    revisor: body.validacion!.revisor!,
+    fecha: body.validacion!.fecha!,
+    huella: body.validacion!.huella!,
+    observacion: body.validacion!.observacion ?? "",
+  };
   if (!isConfigured()) {
     return Response.json({ error: "El servidor no tiene configurado el proveedor de IA." }, { status: 500 });
   }
