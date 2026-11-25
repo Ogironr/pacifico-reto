@@ -11,7 +11,7 @@
 
 | Dónde | Qué falta |
 |---|---|
-| Lámina 1 | Tu apellido: `Omar [Apellido]` |
+| Lámina 1 | Tu apellido: `Omar Giron` |
 | Lámina 7 | Video o enlace de la demo; nombre del `[Socio]` en la maqueta del cliente |
 | Lámina 8 | Metas `[__]`: días de ciclo, horas por versión, mejora en comprensión y socios por versión |
 | Lámina 9 | Meta `[__]` de socios por versión curada |
@@ -81,16 +81,36 @@ Abrir con la tesis en una frase. La lámina ya muestra la idea completa: a la iz
 | *Nadie lee las 40 páginas · meses después* | | |
 | + meses | **El siniestro** | «¿Esto me cubre? ¿Qué hago?» |
 
-**Dolor 1 · El cliente:** No sabe qué le cubre, qué no ni qué hacer. Se entera tarde: reclamos, desconfianza y un seguro que no cumple su propósito. El socio también paga, en reputación.
+**Dolor 1 · El cliente (y el socio que se lo vendió):** No sabe qué le cubre, qué no ni qué hacer. Se entera el día del siniestro y reclama a la aseguradora, pero también al socio: la tienda, la aerolínea o el banco. El socio paga en reputación y en ventas que se caen.
 
-**Dolor 2 · El equipo interno:** Semanas por cada versión clara. Idas y vueltas entre Legal, Marketing y Diseño, repetidas por producto y por socio. La SBS exige claridad; Legal no puede ceder precisión.
+**Dolor 2 · El equipo interno (y el socio que espera):** Cada socio multiplica el trabajo.
 
-**Afirmación:** **¿A quién le duele más?** Al cliente, primero. Pero el dolor que **limita la escala** es el interno: mientras cada versión clara cueste semanas, nunca habrá una para cada producto y socio. La causa común: **no existe una fuente única, vigente y validada de cada póliza.**
+Cadena causal: **Socio** (su marca y su canal) → **Marketing** (adapta el tono) → **Diseño** (maqueta el formato) → **Legal** (revisa otra vez ↺).
+
+Ejemplo: 10 productos × 15 socios = 150 documentos; cada cambio del condicionado los reabre y el socio no lanza hasta tenerlos.
+
+**Afirmación:** **¿A quién le duele más?** Al cliente, primero. Pero lo que **limita la escala** es el dolor 2, que nace de multiplicar productos por socios. La causa común: **no existe una fuente única, vigente y validada de cada póliza.**
+
+**Quiénes son los socios (para responder si preguntan):** son las empresas que venden el seguro dentro de su propio canal. Son tipos de socio, no socios reales de la aseguradora verificados.
+
+| Tipo de socio | Seguro embebido típico | Momento de la venta |
+|---|---|---|
+| Tiendas de electro y retail | Protección del equipo, garantía extendida | Al pagar, en tienda o en el e-commerce |
+| Operadores de telefonía | Protección del celular | Al contratar el plan o renovar el equipo |
+| Aerolíneas, agencias y OTAs | Asistencia en viaje, cancelación, equipaje | En el checkout del pasaje |
+| Bancos y emisores de tarjetas | Protección de tarjeta, fraude, retiro forzado | Al abrir la cuenta o recibir la tarjeta |
+| Fintech y billeteras digitales | Protección de saldo, desgravamen | Dentro de la app |
+| Marketplaces y e-commerce | Protección de compra | En el carrito |
+| Concesionarios y movilidad | Vehicular, accidentes del conductor | Al comprar o financiar |
+
+Correspondencia con las pólizas analizadas: Celu Seguro → tienda u operador; Viajero Seguro → aerolínea o agencia (su PDF dice «para landing»); Protección de Tarjeta → banco emisor.
 
 **Notas del orador (2 min):**
-En embebidos el cliente no fue a buscar un seguro: lo aceptó en tres segundos dentro de otra compra. El tramo punteado es el problema: entre que recibe la póliza y el día del siniestro pasan meses sin que nadie la lea. El cliente sufre el síntoma, pero la organización tiene la causa. Si solo arreglo el documento de un cliente, mañana hay que repetirlo para el siguiente socio. Por eso la propuesta ataca los dos dolores con piezas distintas.
+En embebidos el cliente no fue a buscar un seguro: lo aceptó en tres segundos dentro de otra compra. El tramo punteado es el problema: entre que recibe la póliza y el día del siniestro pasan meses sin que nadie la lea.
 
-**Fuente:** el correo del reto (contexto y problema).
+Los dos dolores están conectados por el socio. Cuando hay un siniestro, el cliente reclama también en la tienda o en la aerolínea, así que al socio le importa que el documento sea claro. Y el socio pone las condiciones del retrabajo interno: su marca, su tono y su canal obligan a Marketing a adaptar el texto y a Diseño a maquetarlo de nuevo, y cualquier cambio de palabra o de jerarquía puede alterar el sentido de una cobertura, así que vuelve a Legal. Multiplicado por productos y por socios, eso son las semanas. Por eso la propuesta separa lo que cambia por socio (tono y plantilla, que se aprueban una vez) de lo que no cambia (la cláusula aprobada).
+
+**Fuente:** el correo del reto (contexto y problema). El ejemplo 10 × 15 es ilustrativo; no es un dato de la aseguradora.
 
 ---
 

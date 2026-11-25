@@ -147,7 +147,7 @@ b{font-weight:600;color:var(--ink)}
 /* ===========================================
    LÍNEA DE TIEMPO DEL CLIENTE (lámina 2)
    =========================================== */
-.journey{position:relative;width:1610px;height:220px;flex:0 0 auto}
+.journey{position:relative;width:1610px;height:200px;flex:0 0 auto}
 .jtrack{position:absolute;left:0;top:0}
 .jt{position:absolute;top:8px;font:600 20px var(--font-mono);color:var(--blue);letter-spacing:1px}
 .jt.mag{color:var(--magenta)}
@@ -158,6 +158,14 @@ b{font-weight:600;color:var(--ink)}
 .jc.right{text-align:right;width:330px}
 .jdash{stroke-dashoffset:300;transition:stroke-dashoffset 1.6s .5s linear}
 .slide.visible .jdash{stroke-dashoffset:0}
+
+/* Cadena causal del dolor 2 (lámina 2) */
+.chain{display:flex;align-items:stretch;gap:6px;margin:2px 0 4px}
+.chain span{flex:1;display:flex;flex-direction:column;gap:2px;font:500 18px/1.25 var(--font-body);color:var(--ink);background:var(--cyan-light);border:1px solid var(--marker);padding:8px 10px}
+.chain span i{font:600 14px var(--font-mono);font-style:normal;letter-spacing:1.5px;text-transform:uppercase;color:var(--blue)}
+.chain span.loop{background:#FEF5EE;border-color:var(--warn)}
+.chain span.loop i{color:var(--warn)}
+.chain b{align-self:center;font:500 22px var(--font-mono);color:var(--cyan)}
 
 /* ===========================================
    DIAGRAMA DE CARRILES (lámina 5)
@@ -306,11 +314,26 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
       <div class="jc right" style="right:0"><b style="color:var(--magenta)">El siniestro</b><span>«¿Esto me cubre? ¿Qué hago?»</span></div>
     </div>
     <div class="grid2 reveal" style="--i:2">
-      <div class="soft"><span class="label">Dolor 1 · El cliente</span><h3>No sabe qué le cubre, qué no ni qué hacer</h3><p>Se entera tarde: reclamos, desconfianza y un seguro que no cumple su propósito. El socio también paga, en reputación.</p></div>
-      <div class="soft"><span class="label">Dolor 2 · El equipo interno</span><h3>Semanas por cada versión clara</h3><p>Idas y vueltas entre Legal, Marketing y Diseño, repetidas por producto y por socio. La SBS exige claridad; Legal no puede ceder precisión.</p></div>
+      <div class="soft">
+        <span class="label">Dolor 1 · El cliente (y el socio que se lo vendió)</span>
+        <h3>No sabe qué le cubre, qué no ni qué hacer</h3>
+        <p>Se entera el día del siniestro y reclama a la aseguradora, pero también al socio: la tienda, la aerolínea o el banco. El socio paga en reputación y en ventas que se caen.</p>
+      </div>
+      <div class="soft">
+        <span class="label">Dolor 2 · El equipo interno (y el socio que espera)</span>
+        <h3>Cada socio multiplica el trabajo</h3>
+        <!-- Cadena causal: la marca y el canal del socio generan el retrabajo de Marketing y Diseño, que vuelve a Legal -->
+        <div class="chain">
+          <span><i>Socio</i>Su marca y su canal</span><b>→</b>
+          <span><i>Marketing</i>Adapta el tono</span><b>→</b>
+          <span><i>Diseño</i>Maqueta el formato</span><b>→</b>
+          <span class="loop"><i>Legal</i>Revisa otra vez ↺</span>
+        </div>
+        <p class="small">Ejemplo: 10 productos × 15 socios = 150 documentos; cada cambio del condicionado los reabre y el socio no lanza hasta tenerlos.</p>
+      </div>
     </div>
     <div class="statement reveal" style="--i:3">
-      <p><b>¿A quién le duele más?</b> Al cliente, primero. Pero el dolor que <b>limita la escala</b> es el interno: mientras cada versión clara cueste semanas, nunca habrá una para cada producto y socio. La causa común: <b>no existe una fuente única, vigente y validada de cada póliza.</b></p>
+      <p><b>¿A quién le duele más?</b> Al cliente, primero. Pero lo que <b>limita la escala</b> es el dolor 2, que nace de multiplicar productos por socios. La causa común: <b>no existe una fuente única, vigente y validada de cada póliza.</b></p>
     </div>
   </div>
   <div class="chrome bot"><span>Planteamiento · Póliza Clara</span><span>02 / 10</span></div>
