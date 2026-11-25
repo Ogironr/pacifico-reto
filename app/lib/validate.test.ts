@@ -90,6 +90,48 @@ test("extractNumbers normaliza separadores y decimales .00", () => {
   assert.deepEqual(extractNumbers("S/ 29.90 mensuales"), ["2990"]);
 });
 
+test("formato de PDF real: viñetas y 'Página N de M' no rompen una cita literal", () => {
+  const src = "No se pagará indemnización en los siguientes casos:\n• Equipaje dañado pero no robado o perdido.\n• Robo cometido por el ASEGURADO.\n" +
+    "El ASEGURADO puede anular la póliza sin penalidad, siempre que:\n\nPágina 11 de 13\n• Lo haga dentro de los 15 días calendario.";
+  const idx = indexSource(src);
+  assert.equal(validateItem(idx, "x", "No se pagará indemnización en los siguientes casos: Equipaje dañado pero no robado o perdido.").cita, "verificada");
+  assert.equal(validateItem(idx, "x", "puede anular la póliza sin penalidad, siempre que: Lo haga dentro de los 15 días calendario").cita, "verificada");
+});
+
+test("valores de tabla con cifras de 4+ palabras se verifican; 'LA COMPAÑÍA' no", () => {
+  const idx = indexSource("SUMA ASEGURADA S/ 3000\nMONTO DE INDEMNIZACIÓN* S/ 1950\nLA COMPAÑÍA pagará la indemnización.");
+  assert.equal(validateItem(idx, "x", "SUMA ASEGURADA S/ 3000").cita, "verificada");
+  assert.notEqual(validateItem(idx, "x", "LA COMPAÑÍA").cita, "verificada");
+});
+
+test("citas en fragmentos: válidas solo si cada fragmento existe literalmente y en orden", () => {
+  const src = "El ASEGURADO puede presentar reclamos a través de los canales de atención. También puede acudir a la Defensoría del Asegurado gratuitamente. Asimismo, puede acudir a la Superintendencia de Banca y Seguros.";
+  const idx = indexSource(src);
+  const ok = validateItem(idx, "x", "puede presentar reclamos a través de los canales... acudir a la Defensoría del Asegurado... acudir a la Superintendencia de Banca");
+  assert.equal(ok.cita, "verificada");
+  assert.equal(ok.fragmentos, 3);
+  // fuera de orden
+  assert.notEqual(validateItem(idx, "x", "acudir a la Superintendencia de Banca... puede presentar reclamos a través de los canales").cita, "verificada");
+  // un fragmento inventado
+  assert.notEqual(validateItem(idx, "x", "puede presentar reclamos a través de los canales... sin ningún plazo ni requisito adicional").cita, "verificada");
+});
+
+test("cita compuesta: ítems no consecutivos de una misma lista sí; secciones lejanas o inventados no", () => {
+  const lista = "EXCLUSIONES\n• Equipaje dañado pero no robado o perdido.\n• Robo cometido por el ASEGURADO o en complicidad.\n• Confiscación por autoridades aduaneras.\n";
+  const relleno = "Texto de otra sección que no tiene relación con las exclusiones anteriores. ".repeat(30);
+  const src = lista + relleno + "COBERTURAS\nSe cubre el robo del equipaje durante el viaje.";
+  const idx = indexSource(src);
+  const v = validateItem(idx, "x", "Equipaje dañado pero no robado o perdido. Confiscación por autoridades aduaneras.");
+  assert.equal(v.cita, "verificada");
+  assert.equal(v.fragmentos, 2);
+  // mezclar una exclusión con una cobertura de otra sección lejana: no
+  assert.notEqual(validateItem(idx, "x", "Equipaje dañado pero no robado o perdido. Se cubre el robo del equipaje durante el viaje.").cita, "verificada");
+  // un ítem inventado: no
+  assert.notEqual(validateItem(idx, "x", "Equipaje dañado pero no robado o perdido. Robo de joyas sin denuncia policial previa.").cita, "verificada");
+  // orden invertido: no
+  assert.notEqual(validateItem(idx, "x", "Confiscación por autoridades aduaneras. Equipaje dañado pero no robado o perdido.").cita, "verificada");
+});
+
 test("citas genéricas muy cortas no cuentan como respaldo", () => {
   const idx = indexSource(SAMPLES[0]);
   assert.notEqual(validateItem(idx, "x", "LA COMPAÑÍA").cita, "verificada");

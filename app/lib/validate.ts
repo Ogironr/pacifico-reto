@@ -11,6 +11,8 @@ export interface ItemValidacion {
   cifrasSinRespaldo: string[];
   /** posición [inicio, fin) en la fuente original, si se ubicó */
   rango: [number, number] | null;
+  /** si la cita venía en fragmentos ("…"), cuántos se verificaron literalmente y en orden */
+  fragmentos?: number;
 }
 
 const QUOTES = /[“”«»„‟"]/g;
@@ -32,12 +34,27 @@ function normChar(c: string): string {
  * Normaliza texto y devuelve también, por cada carácter normalizado,
  * el índice del carácter original (para resaltar la cita en la fuente).
  */
+const VINETA = /[•▪◦●■□➢►✓]/;
+/** distancia máxima (caracteres normalizados) entre fragmentos de una cita compuesta */
+const VENTANA_PASAJE = 1500;
+const PAGINA = /^p[aá]gina\s+\d+\s+de\s+\d+/i;
+
 export function normalizeWithMap(src: string): { text: string; map: number[] } {
   let out = "";
   const map: number[] = [];
   let lastWasSpace = true;
   for (let i = 0; i < src.length; i++) {
     const ch = src[i];
+    // Marcas de maquetación del PDF que no son contenido: viñetas y "Página N de M"
+    // (el PDF las intercala en medio de una cláusula que sigue en la página siguiente).
+    if (VINETA.test(ch)) continue;
+    if ((ch === "P" || ch === "p") && lastWasSpace) {
+      const m = PAGINA.exec(src.slice(i, i + 24));
+      if (m) {
+        i += m[0].length - 1;
+        continue;
+      }
+    }
     // guion de corte de línea: "pala-\nbra" -> "palabra"
     if (ch === "-" && /\r?\n/.test(src.slice(i + 1, i + 3)) && /\w/.test(src[i - 1] ?? "")) {
       i += src[i + 1] === "\r" ? 2 : 1;
@@ -131,7 +148,71 @@ export function validateItem(
   let rango: [number, number] | null = null;
 
   // Una cita muy corta ("LA COMPAÑÍA") existe en cualquier póliza y no respalda nada.
-  if (cita.length >= 25 && cita.split(" ").length >= 4) {
+  // Excepción: valores de tabla con cifras ("SUMA ASEGURADA S/ 3000") de 4+ palabras.
+  const palabras = cita.split(" ").length;
+  const suficiente = palabras >= 4 && (cita.length >= 25 || /\d/.test(cita));
+  // Cita en fragmentos unidos con "..." / "…" / "[...]": vale solo si CADA fragmento
+  // existe literalmente y en el mismo orden que en la póliza.
+  const frags = citaLiteral
+    .split(/\s*(?:\[\s*(?:\.\.\.|…)\s*\]|\.\.\.|…)\s*/)
+    .map((f) => trimEdges(normalize(f)))
+    .filter((f) => f.length > 0);
+  let fragmentos: number | undefined;
+  if (suficiente && frags.length > 1 && frags.every((f) => f.split(" ").length >= 3)) {
+    let desde = 0;
+    let inicio = -1;
+    let fin = -1;
+    let todos = true;
+    for (const f of frags) {
+      const p = fuente.norm.indexOf(f, desde);
+      if (p < 0) {
+        todos = false;
+        break;
+      }
+      if (inicio < 0) inicio = p;
+      fin = p + f.length;
+      desde = fin;
+    }
+    if (todos) {
+      estado = "verificada";
+      similitud = 1;
+      fragmentos = frags.length;
+      rango = [fuente.map[inicio], fuente.map[fin - 1] + 1];
+    }
+  }
+  // Cita compuesta sin "…": oraciones o ítems de lista que existen literalmente, en el mismo
+  // orden y dentro del mismo pasaje (ventana acotada), p. ej. dos exclusiones de una misma lista.
+  // No vale combinar texto de secciones lejanas: eso podría tergiversar la póliza.
+  if (suficiente && !fragmentos && fuente.norm.indexOf(cita) < 0) {
+    const piezas = citaLiteral
+      .split(/(?<=[.;:])\s+|\n+/)
+      .map((p) => trimEdges(normalize(p)))
+      .filter((p) => p.length > 0);
+    if (piezas.length > 1) {
+      let desde = 0;
+      let inicio = -1;
+      let fin = -1;
+      let ok = true;
+      for (const p of piezas) {
+        const pos = fuente.norm.indexOf(p, desde);
+        const lejos = fin >= 0 && pos - fin > VENTANA_PASAJE;
+        if (pos < 0 || lejos || (p.split(" ").length < 3 && fin >= 0 && pos - fin > 200)) {
+          ok = false;
+          break;
+        }
+        if (inicio < 0) inicio = pos;
+        fin = pos + p.length;
+        desde = fin;
+      }
+      if (ok) {
+        estado = "verificada";
+        similitud = 1;
+        fragmentos = piezas.length;
+        rango = [fuente.map[inicio], fuente.map[fin - 1] + 1];
+      }
+    }
+  }
+  if (estado !== "verificada" && suficiente) {
     const idx = fuente.norm.indexOf(cita);
     if (idx >= 0) {
       estado = "verificada";
@@ -160,7 +241,7 @@ export function validateItem(
   const enCita = numbersInCita(citaLiteral);
   const cifrasSinRespaldo = extractNumbers(textoClaro).filter((n) => !enCita.has(n));
 
-  return { cita: estado, similitud, cifrasSinRespaldo, rango };
+  return { cita: estado, similitud, cifrasSinRespaldo, rango, ...(fragmentos ? { fragmentos } : {}) };
 }
 
 /**

@@ -1,4 +1,4 @@
-export const PROMPT_VERSION = "v1.2-2026-11-24";
+export const PROMPT_VERSION = "v1.3-2026-11-25";
 
 export type Tono = "tu" | "usted";
 
@@ -14,7 +14,8 @@ Para quién escribes: personas que compraron el seguro en segundos dentro de otr
 
 Reglas de contenido (obligatorias):
 1. Cada ítem debe estar respaldado por una "cita_literal": un fragmento CONTIGUO copiado EXACTAMENTE de la póliza (mismas palabras, mismo orden; puedes omitir solo saltos de línea). No parafrasees, no corrijas la redacción, no cambies mayúsculas, no uses puntos suspensivos ("...", "[...]") y no unas fragmentos de lugares distintos dentro de una misma cita. Si necesitas respaldo de dos lugares, crea dos ítems. Elige un fragmento corto y continuo que respalde completamente lo que afirmas (normalmente 1 o 2 oraciones, máximo ~350 caracteres), empezando y terminando en límites de palabra.
-2. No agregues nada que la póliza no diga. Si algo importante no aparece (p. ej. un teléfono), no lo inventes; anótalo en "notas_para_legal".
+2. No agregues nada que la póliza no diga. Si algo importante no aparece (p. ej. un teléfono o un deducible), NO crees un ítem para decirlo ni pongas como cita una frase tuya ("No se menciona…"): anótalo en "notas_para_legal". Toda cita_literal debe ser texto de la póliza.
+2b. Listas y tablas: si la póliza enumera ítems (viñetas, literales a), b), c)…), cita UN solo ítem de la lista, o varios solo si son consecutivos y en el mismo orden. En tablas, cita la fila tal como aparece; no combines una fila con una nota al pie u otro texto que esté en otro lugar del documento.
 3. Toda cifra del texto_claro (montos, porcentajes, días, horas, teléfonos) debe aparecer igual en su cita_literal. Conserva la moneda (S/ o US$) y distingue días hábiles de calendario.
 4. Incluye TODAS las exclusiones relevantes en "no_cubre", una por ítem (agrupa solo las que sean casi idénticas). Dales prioridad a las que sorprenderían a un cliente (p. ej. robo sin violencia, descuido, uso en el extranjero, preexistencias). Nunca dejes "no_cubre" vacío si la póliza tiene exclusiones.
 5. "como_reclamar": pasos en orden cronológico, uno por ítem, empezando por lo primero que debe hacer la persona.
