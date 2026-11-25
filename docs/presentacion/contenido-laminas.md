@@ -59,6 +59,10 @@
 
 **Pie:** Planteamiento y prototipo · Omar [Apellido] · 26 nov 2026
 
+**Animación (en secuencia, ~5 s):** aparece el artículo (0,2 s) → se resalta la cláusula (1,1–2,2 s) → se dibuja la conexión (2,3 s) → aparecen «Póliza Clara» y la versión clara (2,8–3,4 s) → «✓ Cita literal verificada» (4,2 s) → subtítulo (4,6 s). Cuenta la tesis sin palabras: primero está la cláusula, la IA la traduce y el sistema la verifica.
+
+**Fondo:** liso, sin renglones ni línea de margen (en toda la presentación).
+
 **Notas del orador (1 min):**
 Abrir con la tesis en una frase. La lámina ya muestra la idea completa: a la izquierda, lo que recibe el cliente; a la derecha, lo que debería entender, con su respaldo literal. El reto tiene dos dolores, el del cliente y el del equipo interno. Hoy muestro cómo resolvemos los dos y por qué el segundo es el que de verdad limita la escala.
 

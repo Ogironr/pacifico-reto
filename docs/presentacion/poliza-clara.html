@@ -67,8 +67,9 @@ img,video,canvas,svg{max-width:100%;max-height:100%}
    PAPEL: renglones + línea de margen (firma visual)
    =========================================== */
 .slide{font-family:var(--font-body);color:var(--ink)}
-.ruled{position:absolute;inset:0;background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 48px;background-position:0 24px;pointer-events:none}
-.margin-line{position:absolute;top:0;bottom:0;left:110px;width:2px;background:rgba(224,38,103,.28);pointer-events:none}
+/* Fondo liso: sin renglones ni línea de margen (para recuperar el efecto "cuaderno", quitar display:none) */
+.ruled{display:none;position:absolute;inset:0;background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 48px;background-position:0 24px;pointer-events:none}
+.margin-line{display:none;position:absolute;top:0;bottom:0;left:110px;width:2px;background:rgba(224,38,103,.28);pointer-events:none}
 .slide.dark{background:var(--deep);color:#EAF6FA}
 .slide.dark .ruled{background-image:linear-gradient(rgba(170,221,238,.07) 1px,transparent 1px)}
 .slide.dark .margin-line{background:rgba(170,221,238,.25)}
@@ -213,14 +214,21 @@ b{font-weight:600;color:var(--ink)}
 /* ===========================================
    PORTADA
    =========================================== */
-.cover .legal-col{position:absolute;left:170px;top:190px;width:780px;font:400 25px/48px var(--font-legal);color:#7A858A}
-.cover .wire{position:absolute;left:968px;top:470px;height:2px;width:0;background:var(--blue);transition:width .6s 1.7s var(--ease)}
-.cover .dot{position:absolute;left:958px;top:463px;width:16px;height:16px;border-radius:50%;background:var(--blue);opacity:0;transition:opacity .3s 1.6s}
+/* Portada en secuencia: 1) aparece el artículo · 2) se resalta la cláusula ·
+   3) se dibuja la conexión · 4) aparece «Póliza Clara» y la versión clara · 5) se verifica la cita.
+   Cada elemento usa --d (retraso) para encadenar los pasos. */
+.cover .reveal{transition-delay:var(--d,0s)}
+.cover .legal-col{position:absolute;left:170px;top:330px;width:780px;font:400 25px/48px var(--font-legal);color:#7A858A}
+.cover .hl{transition:background-size 1.1s 1.1s var(--ease)}
+.cover .wire{position:absolute;left:968px;top:518px;height:2px;width:0;background:var(--blue);transition:width .6s 2.4s var(--ease)}
+.cover .dot{position:absolute;left:958px;top:511px;width:16px;height:16px;border-radius:50%;background:var(--blue);opacity:0;transition:opacity .3s 2.3s}
 .cover.visible .wire{width:200px}.cover.visible .dot{opacity:1}
+.cover .check{opacity:0;transition:opacity .5s 4.2s}
+.cover.visible .check{opacity:1}
 .cover .eyebrow{position:absolute;left:1190px;top:190px;font:500 22px var(--font-mono);letter-spacing:4px;text-transform:uppercase;color:var(--blue)}
 .cover h1{position:absolute;left:1182px;top:236px;font:400 148px/.92 var(--font-display);color:var(--ink);letter-spacing:-3px}
 .cover h1 em{font-style:italic;color:var(--blue)}
-.cover .plain{position:absolute;left:1190px;top:420px;width:600px}
+.cover .plain{position:absolute;left:1190px;top:428px;width:600px}
 .cover .plain p{font:500 30px/1.4 var(--font-body);color:var(--ink)}
 .cover .plain small{display:block;margin-top:14px;font:500 20px var(--font-mono);color:var(--success);letter-spacing:1px}
 .cover .sub{position:absolute;left:1190px;top:720px;width:600px;font-size:28px;line-height:1.45;color:var(--ink-2)}
@@ -269,17 +277,17 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
      ========================================================= -->
 <section class="slide cover active" aria-label="Portada">
   <div class="ruled"></div><div class="margin-line"></div>
-  <div class="legal-col reveal">
+  <div class="legal-col reveal" style="--d:.2s">
     <span class="art" style="font-weight:500;color:var(--ink);letter-spacing:1px">ARTÍCULO 5.- EXCLUSIONES.</span> Sin perjuicio de lo establecido en el numeral 4.3 del presente condicionado, LA COMPAÑÍA no será responsable por las pérdidas o daños que sufra el EQUIPO ASEGURADO cuando <span class="hl">la sustracción se produzca sin mediar violencia física o amenaza inminente contra el ASEGURADO</span><span class="sup">¹</span>, ni por el extravío, olvido o abandono del mismo en lugares públicos o privados, conforme a las definiciones del Artículo 2.
   </div>
   <div class="dot"></div><div class="wire"></div>
-  <div class="eyebrow reveal">Seguros Embebidos · IA e Innovación</div>
-  <h1 class="reveal" style="--i:1">Póliza <em>Clara</em></h1>
-  <div class="plain note reveal" style="--i:6">
+  <div class="eyebrow reveal" style="--d:2.8s">Seguros Embebidos · IA e Innovación</div>
+  <h1 class="reveal" style="--d:3s">Póliza <em>Clara</em></h1>
+  <div class="plain note reveal" style="--d:3.4s">
     <p>Si te roban el celular sin violencia, el seguro no lo cubre.</p>
-    <small>✓ ¹ Cita literal verificada · Art. 5</small>
+    <small class="check">✓ ¹ Cita literal verificada · Art. 5</small>
   </div>
-  <p class="sub reveal" style="--i:8">De 40 páginas legales a un documento que el cliente entiende, en minutos, a escala y sin perder rigor: <b>la IA redacta, la cláusula manda, Legal firma.</b></p>
+  <p class="sub reveal" style="--d:4.6s">De 40 páginas legales a un documento que el cliente entiende, en minutos, a escala y sin perder rigor: <b>la IA redacta, la cláusula manda, Legal firma.</b></p>
   <div class="chrome bot"><span>Planteamiento y prototipo · Omar [Apellido] · 26 nov 2026</span><span>01 / 10</span></div>
   <!-- Nota del orador: abrir con la tesis. El reto tiene dos dolores; muestro cómo se resuelven ambos y por qué el interno es el que limita la escala. Texto legal de ejemplo ilustrativo. -->
 </section>
