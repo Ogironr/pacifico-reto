@@ -36,3 +36,25 @@ Se presenta como una **tensión a revisar por Legal**, no como un error de la as
 5. Hace falta **revisar que estén las secciones mínimas**: exclusiones, procedimiento de siniestro, etc. (control de secciones mínimas).
 6. Las condiciones generales sin montos (Tarjeta Plus) muestran que lo que cambia por socio vive en otro documento: la solución debe separar la cláusula común de las condiciones particulares de cada socio.
 7. Hecho: se descargó el condicionado oficial de Protección de Tarjeta Plus y reemplazó a la ficha comercial como fuente.
+
+## Señales de claridad y ambigüedad (medidas sin IA)
+
+Medidas sobre el texto ya curado y anonimizado de las tres pólizas. Para reproducirlas, desde `app/`: `node --experimental-strip-types scripts/analisis-claridad.ts`.
+
+| Señal | Celu | Viajero | Tarjeta Plus | Por qué importa |
+|---|---|---|---|---|
+| Apariciones de «y/o» | 59 | 18 | 90 | Simplificarlo como «y» o como «o» cambia la cobertura. Su lectura la debe fijar Legal |
+| Remisiones a otros artículos («numeral», «artículo N») | 24 | 19 | 52 | Si el resumen se apoya en un artículo que no cita, pierde el sentido |
+| Remisiones a otros documentos (particulares, certificado, cláusulas adicionales, anexos) | 25 | 52 | 77 | El dato (monto, prima, vigencia) no está en el documento: hay que pedirlo o decir dónde está |
+| Oraciones de más de 40 palabras | 29 % | 18 % | 32 % | Son las que más cuesta entender; se priorizan al simplificar |
+| Promedio de palabras por oración | 34,8 | 25,1 | 34,9 | Referencia de legibilidad |
+| Términos distintos en MAYÚSCULAS (definidos o enfatizados) | 105 | 58 | 141 | Candidatos al glosario |
+| «Página N de M» intercalado | 17 | 13 | 0 | Rompe la cita literal si no se limpia |
+| Montos (S/ o US$) en el texto | 6 | 1 | 0 | Tarjeta Plus no trae montos: dependen de las particulares |
+| INFLESZ de la póliza | 42 | 43 | 41 | «Algo difícil» en los tres casos |
+
+Validaciones de curación que se derivan de estas señales (detalle y estado en la lámina 3 de la presentación):
+
+- **En el prototipo:** limpieza de la maquetación al validar; legibilidad medida antes y después; glosario con cita.
+- **Parcial:** citas por cláusula, todavía sin un índice de cláusulas con ID.
+- **Propuesta:** marcar los «y/o» citados para Legal y marcar los datos que viven en las condiciones particulares.

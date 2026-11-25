@@ -72,7 +72,7 @@ Abrir con la tesis en una frase. La lámina ya muestra la idea completa: a la iz
 
 ## 02 · Entender el problema
 
-**Etiqueta:** 01 · Entender el problema
+**Etiqueta:** 01 · Entender caso de uso
 **Título:** En embebidos, el seguro se compra *sin buscarlo*
 
 **Línea de tiempo del cliente:**
@@ -120,28 +120,37 @@ Los dos dolores están conectados por el socio. Cuando hay un siniestro, el clie
 
 ## 03 · Evidencia
 
-**Etiqueta:** 01 · Lo que encontré en tres pólizas públicas
+**Etiqueta:** 01 · Analicemos tres pólizas públicas de Pacífico Seguros
 **Título:** Tres productos, *tres documentos distintos*
 
-| Documento | Qué es | Riesgo |
+| Documento | Qué es | Riesgo (en la lámina) |
 |---|---|---|
-| Celu Seguro · 17 págs. | **Paquete completo**: carta, resumen, condiciones generales y particulares, solicitud y certificado | ⚠ Datos personales que viajarían al modelo |
-| Viajero Seguro · 13 págs. | **Condicionado «para landing»**: generales y particulares en una versión para la web del canal | ⚠ ¿Es la versión vigente? Nadie lo garantiza |
-| Tarjeta Plus · 18 págs. | **Solo condiciones generales**: 3 capítulos y artículos numerados; remite a las «Condiciones Particulares» | ⚠ Sin montos: suma y prima están en las particulares de cada socio |
+| Celu Seguro · 17 págs. | **Paquete completo**: carta, resumen, condiciones generales y particulares, solicitud y certificado | ⚠ Trae datos personales del asegurado |
+| Viajero Seguro · 13 págs. | **Condicionado «para landing»**: generales y particulares en una versión para la web del canal | ⚠ ¿Versión vigente? Nadie lo garantiza |
+| Tarjeta Plus · 18 págs. | **Solo condiciones generales**: 3 capítulos y artículos numerados; remite a las «Condiciones Particulares» | ⚠ Sin montos: van en las particulares |
 
-**Lo que hace la curación con cada uno, antes del modelo:**
-- **Celu:** reemplaza 13 datos personales (nombre, correo, documento, IMEI).
-- **Viajero:** Legal firma que es la versión vigente; sin eso no se genera.
-- **Tarjeta Plus:** 8 de 8 secciones mínimas; los montos y la prima salen de las particulares.
-- Además, la ficha comercial de 4 págs. del mismo seguro se rechaza sola: «Priman los términos y condiciones establecidos en la póliza». No es la póliza.
+**Validaciones de curación · sin ellas, la IA resume rápido un documento equivocado o ambiguo:**
 
-**Afirmación:** **Sin curación, la IA resume rápido el documento equivocado.** Por eso la solución empieza antes del modelo.
+| Señal medida | Celu · Viajero · Tarjeta | Validación en la curación | Estado |
+|---|---|---|---|
+| «y/o»: ¿uno, otro o ambos? | 59 · 18 · 90 | Se marca cada «y/o» y Legal define cómo leerlo | Propuesta |
+| Remisiones a otros artículos | 24 · 19 · 52 | Cláusulas con ID; el resumen no depende de un artículo no citado | Parcial |
+| Datos en otro documento | 25 · 52 · 77 | Se marca el dato faltante (monto, prima) y se pide al socio | Propuesta |
+| Oraciones de más de 40 palabras | 29 · 18 · 32 % | Se priorizan al simplificar y se mide la legibilidad antes y después | En prototipo |
+| Términos definidos en MAYÚSCULAS | 105 · 58 · 141 | Glosario en lenguaje simple, cada término con su definición citada | En prototipo |
+| «Página N de M» en una cláusula | 17 · 13 · 0 | Se limpia la maquetación antes de citar y validar | En prototipo |
 
+**Qué significa cada estado:**
+- **En prototipo:** funciona hoy. El validador ignora la maquetación del PDF; la legibilidad (INFLESZ) se mide antes y después; el glosario es una sección del resumen y cada término trae su cita.
+- **Parcial:** cada ítem cita su cláusula y su referencia, pero todavía no hay un índice de cláusulas con ID que resuelva remisiones como «conforme al numeral 4.3».
+- **Propuesta:** se diseñó y está medido, pero no está construido: marcar los «y/o» citados para Legal y marcar los datos que viven en las condiciones particulares.
+
+**Afirmación:** **Curar primero:** el modelo solo recibe una fuente vigente, completa, sin datos personales y con sus ambigüedades señaladas para Legal.
 
 **Notas del orador (2 min):**
-Este hallazgo cambió el diseño. Pedí tres pólizas y recibí tres formas distintas de documento: un paquete contractual con datos personales de un asegurado, un condicionado armado para la web de un canal y unas condiciones generales que no traen montos porque los deja a las condiciones particulares de cada socio. Esto último conecta con el dolor 2: lo que cambia por socio vive en otro documento, y la solución tiene que separarlo de la cláusula común. Si preguntan por la ficha comercial: es el resumen de marketing del seguro de tarjeta; el control 1 la rechaza porque ella misma dice que priman los términos de la póliza.
+Pedí tres pólizas y recibí tres formas distintas de documento: un paquete contractual con datos personales de un asegurado, un condicionado armado para la web de un canal y unas condiciones generales que no traen montos porque los deja a las condiciones particulares de cada socio. Además medí qué las hace difíciles de leer o ambiguas. El «y/o» aparece 90 veces en Tarjeta Plus: si la IA lo simplifica como «y» o como «o», cambia la cobertura, así que su lectura la fija Legal una vez en el contrato de simplificación. Un tercio de las oraciones pasa de 40 palabras, y 77 veces el documento remite a otro donde están los montos. La tabla dice con honestidad qué validación ya funciona en el prototipo y cuál es propuesta. Si preguntan por la ficha comercial: es el resumen de marketing del seguro de tarjeta; el control de tipo de documento la rechaza porque ella misma dice que priman los términos de la póliza.
 
-**Fuente:** [`docs/analisis-polizas.md`](../analisis-polizas.md).
+**Fuentes:** [`docs/analisis-polizas.md`](../analisis-polizas.md) y el script `app/scripts/analisis-claridad.ts`, que mide estas señales sin IA y se puede volver a correr.
 
 ---
 

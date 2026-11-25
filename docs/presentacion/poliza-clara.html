@@ -160,6 +160,16 @@ b{font-weight:600;color:var(--ink)}
 .jdash{stroke-dashoffset:300;transition:stroke-dashoffset 1.6s .5s linear}
 .slide.visible .jdash{stroke-dashoffset:0}
 
+/* Tabla de validaciones de claridad (lámina 3) */
+.tbl.claridad{font-size:21px;margin-top:6px}
+.tbl.claridad th{font-size:15px;padding-bottom:10px;white-space:nowrap}
+.tbl.claridad td{padding:9px 14px 9px 0;line-height:1.3}
+.tbl.claridad td.num{font:500 20px var(--font-mono);color:var(--blue);white-space:nowrap}
+.est{display:inline-block;font:600 15px var(--font-mono);letter-spacing:1px;text-transform:uppercase;padding:4px 8px;border-radius:4px;white-space:nowrap}
+.est.ok{background:#F1FFF4;color:var(--success)}
+.est.par{background:#FEF5EE;color:var(--warn)}
+.est.pro{background:#EDEBFB;color:#5235A2}
+
 /* Cadena causal del dolor 2 (lámina 2) */
 .chain{display:flex;align-items:stretch;gap:6px;margin:2px 0 4px}
 .chain span{flex:1;display:flex;flex-direction:column;gap:2px;font:500 18px/1.25 var(--font-body);color:var(--ink);background:var(--cyan-light);border:1px solid var(--marker);padding:8px 10px}
@@ -297,7 +307,7 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
      ========================================================= -->
 <section class="slide" aria-label="El problema">
   <div class="ruled"></div><div class="margin-line"></div>
-  <div class="chrome top"><span>01 · Entender el problema</span><span class="brand">Póliza Clara</span></div>
+  <div class="chrome top"><span>01 · Entender caso de uso</span><span class="brand">Póliza Clara</span></div>
   <h2 class="title reveal">En embebidos, el seguro se compra <em>sin buscarlo</em></h2>
   <div class="body">
     <!-- Línea de tiempo del cliente: el tramo punteado (meses) es el problema -->
@@ -352,24 +362,29 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
      ========================================================= -->
 <section class="slide" aria-label="Evidencia">
   <div class="ruled"></div><div class="margin-line"></div>
-  <div class="chrome top"><span>01 · Lo que encontré en tres pólizas públicas</span><span class="brand">Póliza Clara</span></div>
+  <div class="chrome top"><span>01 · Analicemos tres pólizas públicas de Pacífico Seguros</span><span class="brand">Póliza Clara</span></div>
   <h2 class="title reveal">Tres productos, <em>tres documentos distintos</em></h2>
-  <div class="body">
+  <div class="body" style="gap:24px">
     <div class="grid3 reveal" style="--i:1">
-      <div class="soft"><span class="label">Celu Seguro · 17 págs.</span><h3>Paquete completo</h3><p>Carta, resumen, condiciones generales y particulares, solicitud y certificado.</p><p style="color:var(--warn);font-weight:500">⚠ Datos personales que viajarían al modelo.</p></div>
-      <div class="soft"><span class="label">Viajero Seguro · 13 págs.</span><h3>Condicionado «para landing»</h3><p>Generales y particulares en una versión para la web del canal.</p><p style="color:var(--warn);font-weight:500">⚠ ¿Es la versión vigente? Nadie lo garantiza.</p></div>
-      <div class="soft"><span class="label">Tarjeta Plus · 18 págs.</span><h3>Solo condiciones generales</h3><p>3 capítulos y artículos numerados; remite a las «Condiciones Particulares».</p><p style="color:var(--warn);font-weight:500">⚠ Sin montos: suma y prima están en las particulares de cada socio.</p></div>
+      <div class="soft"><span class="label">Celu Seguro · 17 págs.</span><h3>Paquete completo</h3><p style="color:var(--warn);font-weight:500">⚠ Trae datos personales del asegurado.</p></div>
+      <div class="soft"><span class="label">Viajero Seguro · 13 págs.</span><h3>Condicionado «para landing»</h3><p style="color:var(--warn);font-weight:500">⚠ ¿Versión vigente? Nadie lo garantiza.</p></div>
+      <div class="soft"><span class="label">Tarjeta Plus · 18 págs.</span><h3>Solo condiciones generales</h3><p style="color:var(--warn);font-weight:500">⚠ Sin montos: van en las particulares.</p></div>
     </div>
-    <div class="note reveal" style="--i:2">
-      <span class="label">Lo que hace la curación con cada uno, antes del modelo</span>
-      <div class="grid3" style="gap:32px">
-        <p style="font-size:23px"><b>Celu:</b> reemplaza 13 datos personales (nombre, correo, documento, IMEI).</p>
-        <p style="font-size:23px"><b>Viajero:</b> Legal firma que es la versión vigente; sin eso no se genera.</p>
-        <p style="font-size:23px"><b>Tarjeta Plus:</b> 8 de 8 secciones mínimas; montos y prima, de las particulares.</p>
-      </div>
-      <p class="small">Además, la ficha comercial de 4 págs. del mismo seguro se rechaza sola: «Priman los términos y condiciones establecidos en la póliza». No es la póliza.</p>
+    <!-- Señales de ambigüedad y baja legibilidad medidas en los 3 documentos (app/scripts/analisis-claridad.ts)
+         y la validación de curación que corresponde a cada una -->
+    <div class="note reveal" style="--i:2;padding:20px 28px">
+      <span class="label">Validaciones de curación · sin ellas, la IA resume rápido un documento equivocado o ambiguo</span>
+      <table class="tbl claridad">
+        <tr><th style="width:26%">Señal medida</th><th style="width:15%">Celu · Viajero · Tarjeta</th><th style="width:45%">Validación en la curación</th><th style="width:14%">Estado</th></tr>
+        <tr><td>«y/o»: ¿uno, otro o ambos?</td><td class="num">59 · 18 · 90</td><td>Se marca cada «y/o» y Legal define cómo leerlo</td><td><span class="est pro">Propuesta</span></td></tr>
+        <tr><td>Remisiones a otros artículos</td><td class="num">24 · 19 · 52</td><td>Cláusulas con ID; el resumen no depende de un artículo no citado</td><td><span class="est par">Parcial</span></td></tr>
+        <tr><td>Datos en otro documento</td><td class="num">25 · 52 · 77</td><td>Se marca el dato faltante (monto, prima) y se pide al socio</td><td><span class="est pro">Propuesta</span></td></tr>
+        <tr><td>Oraciones de más de 40 palabras</td><td class="num">29 · 18 · 32 %</td><td>Se priorizan al simplificar y se mide la legibilidad antes y después</td><td><span class="est ok">En prototipo</span></td></tr>
+        <tr><td>Términos definidos en MAYÚSCULAS</td><td class="num">105 · 58 · 141</td><td>Glosario en lenguaje simple, cada término con su definición citada</td><td><span class="est ok">En prototipo</span></td></tr>
+        <tr><td>«Página N de M» en una cláusula</td><td class="num">17 · 13 · 0</td><td>Se limpia la maquetación antes de citar y validar</td><td><span class="est ok">En prototipo</span></td></tr>
+      </table>
     </div>
-    <div class="statement reveal" style="--i:3"><p><b>Sin curación, la IA resume rápido el documento equivocado.</b> Por eso la solución empieza antes del modelo.</p></div>
+    <div class="statement reveal" style="--i:3;padding:18px 34px"><p><b>Curar primero:</b> el modelo solo recibe una fuente vigente, completa, sin datos personales y con sus ambigüedades señaladas para Legal.</p></div>
   </div>
   <div class="chrome bot"><span></span><span>03 / 10</span></div>
 </section>
