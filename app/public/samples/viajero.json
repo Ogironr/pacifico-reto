@@ -1,0 +1,309 @@
+{
+  "resumen": {
+    "producto": {
+      "nombre": "Seguro de Cancelación de Viaje y Equipaje",
+      "aseguradora": "PACÍFICO SEGUROS",
+      "socio_comercial": "No indicado",
+      "numero_poliza": "No indicado",
+      "vigencia": "Según Condiciones Particulares o Certificado de Seguro",
+      "prima": "No indicado"
+    },
+    "en_una_frase": "Te cubre si cancelas tu viaje o pierdes tu equipaje por causas médicas, cancelación oficial o eventos naturales dentro de Perú.",
+    "items": [
+      {
+        "seccion": "cubre",
+        "titulo": "Reembolso por cancelación",
+        "texto_claro": "Te reembolsan el valor pagado por tu pasaje si cancelas el viaje por causas médicas, cancelación oficial o eventos naturales.",
+        "cita_literal": "La cobertura principal materia del presente seguro es reembolsar al asegurado el valor asegurado pagado por su pasaje de transporte (incluido IGV) hasta el límite establecido en las condiciones particulares o certificado de seguro, siempre que el ASEGURADO no haya podido utilizar dicho pasaje debido a una cancelación del viaje causada por alguna de las situaciones específicas indicadas en estas Condiciones Generales.",
+        "referencia": "Artículo 2°",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Causas médicas cubiertas",
+        "texto_claro": "Si tienes una lesión, enfermedad o embarazo de riesgo que te impida viajar, debes presentar un certificado médico válido.",
+        "cita_literal": "Si el ASEGURADO presenta alguna dificultad médica debido a una lesión, enfermedad o embarazo de riesgo que le impida viajar, deberá presentar un certificado de descanso médico emitido por un centro médico formal y autorizado.",
+        "referencia": "Artículo 2.1 A)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Cancelación por empresa",
+        "texto_claro": "Si la empresa de transporte cancela el servicio oficialmente, te cubren con la comunicación formal correspondiente.",
+        "cita_literal": "Debe existir una comunicación oficial y formal de la empresa de transportes o del Ministerio de Transportes y Comunicaciones (MTC) que explique fehacientemente las razones por las cuales se ha determinado la cancelación del del servicio de transporte.",
+        "referencia": "Artículo 2.1 B)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Cancelación por huelgas o desastres",
+        "texto_claro": "Si huelgas, bloqueos o desastres naturales impiden el viaje, debes presentar evidencia oficial para que te cubran.",
+        "cita_literal": "Cuando el servicio de viaje no pueda realizarse debido a causas como huelgas, bloqueos o desastres naturales, se deberá presentar evidencia oficial que confirme la ocurrencia del incidente.",
+        "referencia": "Artículo 2.1 C)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Cobertura adicional de equipaje",
+        "texto_claro": "También te cubren por robo o pérdida definitiva de tu equipaje durante el viaje, según lo indicado en la póliza.",
+        "cita_literal": "Esta cláusula adicional forma parte de la póliza o certificado de seguro y otorga cobertura al ASEGURADO contra el robo o pérdida definitiva de su equipaje durante el viaje asegurado, según lo indicado en las Condiciones Particulares.",
+        "referencia": "Cláusula Adicional 1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Indemnización por equipaje",
+        "texto_claro": "Te pagan hasta el monto asegurado si tu equipaje es robado o no llega al destino final y se presume pérdida definitiva.",
+        "cita_literal": "PACÍFICO SEGUROS indemnizará al ASEGURADO hasta el monto indicado en las Condiciones Particulares, si su equipaje es robado o no llega al destino final. Se considera pérdida definitiva cuando el equipaje no aparece al finalizar el viaje y se presume apoderamiento ilegítimo.",
+        "referencia": "Cláusula Adicional 3",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre cancelación voluntaria",
+        "texto_claro": "No te cubren si cancelas el viaje sin una causa cubierta por la póliza.",
+        "cita_literal": "Cancelación voluntaria del viaje sin causa cubierta.",
+        "referencia": "Artículo 3.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre alcohol o drogas",
+        "texto_claro": "No cubren cancelaciones si estás bajo efectos de alcohol, drogas o sustancias que impidan viajar.",
+        "cita_literal": "Afectación por alcohol, drogas o sustancias que le impidan viajar o que como consecuencia de ello la empresa de transporte decida que no deba viajar por estar bajo la influencia de alguna de las sustancias mencionadas.",
+        "referencia": "Artículo 3.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre certificados médicos inválidos",
+        "texto_claro": "No aceptan certificados médicos fuera de plazo o emitidos por médicos sin colegiatura o no autorizados.",
+        "cita_literal": "Certificados médicos emitidos fuera del plazo permitido. Falta de documentación válida, como certificados médicos emitidos por entidades no oficiales, médicos sin colegiatura hábil, documentos cuya fecha no incluya el día del viaje, o presentación de documentos distintos al certificado médico (por ejemplo, recetas o constancias simples) que no acrediten la imposibilidad de viajar.",
+        "referencia": "Artículo 3.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre reembolso previo",
+        "texto_claro": "Si ya te reembolsaron total o parcialmente el pasaje por la empresa o plataforma, no te cubren.",
+        "cita_literal": "Reembolso ya cursado total o parcial por la empresa de transporte o la plataforma digital.",
+        "referencia": "Artículo 3.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre no presentarse sin causa",
+        "texto_claro": "No te cubren si no te presentas al embarque sin una causa justificada.",
+        "cita_literal": "No presentación al embarque sin causa justificada.",
+        "referencia": "Artículo 3.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre actos delictivos",
+        "texto_claro": "No cubren cancelaciones si participas en actos delictivos o disturbios.",
+        "cita_literal": "Participación en actos delictivos o disturbios.",
+        "referencia": "Artículo 3.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre daños o pérdidas por descuido",
+        "texto_claro": "No te cubren por pérdida o daño de equipaje por descuido, ni robo por complicidad o negligencia.",
+        "cita_literal": "Robo cometido o instigado por el ASEGURADO o en complicidad o por descuido doloso o culposo. Pérdida por negligencia del ASEGURADO (ej. dejar el equipaje sin supervisión).",
+        "referencia": "Cláusula Adicional 7",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre equipaje sin contenedor",
+        "texto_claro": "No cubren objetos sueltos que no estén dentro de mochilas, valijas o maletas con cierre.",
+        "cita_literal": "No se consideran como equipaje asegurado los objetos sueltos que no estén guardados dentro de dichos contenedores, tales como audífonos, lentes, canguros, bolsos de mano, entre otros.",
+        "referencia": "Artículo 12° DEFINICIONES IMPORTANTES y Cláusula Adicional 7",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "montos",
+        "titulo": "Límite de siniestros por año",
+        "texto_claro": "Solo puedes reclamar hasta 2 siniestros por año calendario; después no hay más cobertura ese año.",
+        "cita_literal": "El beneficio está sujeto a un límite máximo de dos (2) siniestros por asegurado por año calendario. Una vez alcanzado este límite, no se otorgará cobertura adicional por nuevos siniestros durante el mismo período anual.",
+        "referencia": "Página 2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "montos",
+        "titulo": "Pago máximo indemnización",
+        "texto_claro": "El pago máximo que te harán es el que indica la póliza o certificado, no más.",
+        "cita_literal": "PACÍFICO SEGUROS se compromete a pagar una indemnización al ASEGURADO en caso de siniestro cubierto, conforme al monto máximo establecido en las Condiciones Particulares o en el Certificado de Seguro, en el caso de pólizas grupales o colectivas. En ninguna circunstancia se pagará una suma superior a la indicada en dichos documentos.",
+        "referencia": "Artículo 5°",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "montos",
+        "titulo": "Pago indemnización en 30 días",
+        "texto_claro": "Te pagarán la indemnización dentro de 30 días calendario después de aprobar el siniestro.",
+        "cita_literal": "Una vez consentido el siniestro, PACÍFICO SEGUROS dispondrá de un plazo máximo de treinta (30) días calendario para efectuar el pago de la indemnización, en caso de que se realice directamente al ASEGURADO.",
+        "referencia": "Artículo 5°",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "montos",
+        "titulo": "Pago indemnización equipaje",
+        "texto_claro": "El pago por robo o pérdida de equipaje será dentro de 30 días tras aprobar el siniestro.",
+        "cita_literal": "El pago se realizará dentro de los 30 días siguientes a la aprobación.",
+        "referencia": "Cláusula Adicional 6",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Aviso de siniestro",
+        "texto_claro": "Debes avisar el siniestro a Pacífico Seguros en máximo 15 días desde que sabes que pasó.",
+        "cita_literal": "El siniestro debe ser reportado a PACÍFICO SEGUROS por cualquiera de los medios acordados, tan pronto como se tenga conocimiento de su ocurrencia y dentro de un plazo máximo de 15 días calendario.",
+        "referencia": "Artículo 10.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Canales para reportar",
+        "texto_claro": "Puedes reportar por WhatsApp al 944 151 515 o por teléfono al 01 513 5000.",
+        "cita_literal": "El asegurado deberá reportar el siniestro por uno de los siguientes canales, dentro de los 15 días calendario desde la fecha del viaje: - WhatsApp: 944 151 515 - Central telefónica: 01 513 5000",
+        "referencia": "Artículo 10.2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Documentos para cancelación médica",
+        "texto_claro": "Para cancelación médica, presenta certificado con diagnóstico, fechas, médico y sello oficial.",
+        "cita_literal": "Este certificado debe incluir: • Nombre completo y número de documento de identidad del ASEGURADO. • Diagnóstico médico. • Fecha de atención. • Fecha de inicio y fin del descanso médico, y/o número de días de descanso. • Nombre de la institución médica formalmente constituida en Perú. • Nombre del médico o especialista tratante. • Firma, sello y código de colegiatura hábil del profesional, perteneciente a una entidad reconocida como el Colegio Médico del Perú, Colegio Odontológico del Perú, u otra similar.",
+        "referencia": "Artículo 10.2 A)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Documentos para cancelación empresa",
+        "texto_claro": "Para cancelación por empresa, presenta comunicación oficial de la empresa o MTC.",
+        "cita_literal": "Debe existir una comunicación oficial y formal de la empresa de transportes o del Ministerio de Transportes y Comunicaciones (MTC) que explique fehacientemente las razones por las cuales se ha determinado la cancelación del del servicio de transporte.",
+        "referencia": "Artículo 10.2 B)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Documentos para huelgas o desastres",
+        "texto_claro": "Para huelgas o desastres, presenta evidencia oficial clara y verificable de fuentes confiables.",
+        "cita_literal": "Cuando el servicio de viaje no pueda realizarse debido a causas como huelgas, bloqueos o desastres naturales, se deberá presentar evidencia oficial que confirme la ocurrencia del incidente.",
+        "referencia": "Artículo 10.2 C)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Documentos para robo equipaje",
+        "texto_claro": "Para robo o pérdida de equipaje, presenta denuncia policial y reclamo a la empresa con detalles claros.",
+        "cita_literal": "- Denuncia policial con: Nombre de la empresa de transporte, nombre completo del pasaje, DNI, número de ticket, origen, destino del viaje y número de asiento, fecha y hora del incidente y detalle de lo sucedido, el formato debe ser legible que se explique a detalle lo sucedido. - Reclamo ante la empresa de transporte con: Nombre de la empresa de transporte, nombre completo del pasaje, DNI, número de ticket origen, destino del viaje y número de asiento, fecha y hora del incidente y detalle de lo sucedido. el formato debe ser legible que se explique a detalle lo sucedido.",
+        "referencia": "Cláusula Adicional 6.2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Prueba poligráfica",
+        "texto_claro": "Pacífico Seguros puede pedirte una prueba poligráfica para verificar la verdad del siniestro.",
+        "cita_literal": "Solicitar al ASEGURADO, a someterse a una prueba poligráfica que tendrá por finalidad establecer la veracidad de los hechos relatados con respecto del siniestro comunicado, según corresponda.",
+        "referencia": "Artículo 10.2",
+        "importancia": "media"
+      },
+      {
+        "seccion": "plazos",
+        "titulo": "Plazo para pronunciarse",
+        "texto_claro": "Pacífico Seguros tiene 30 días para aceptar o rechazar tu reclamo desde que entregas toda la documentación.",
+        "cita_literal": "PACÍFICO SEGUROS podrá solicitar aclaraciones dentro de los primeros 20 días del plazo de 30 días para pronunciarse. Si no lo hace, se considera que el siniestro ha sido aceptado.",
+        "referencia": "Artículo 10.2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "Derecho de arrepentimiento",
+        "texto_claro": "Puedes anular la póliza sin penalidad en 15 días desde que la recibes, si no usaste la cobertura.",
+        "cita_literal": "El CONTRATANTE o ASEGURADO puede anular la póliza sin penalidad ni necesidad de justificar el motivo, siempre que: • Lo haga dentro de los 15 días calendario desde la recepción de la póliza o del certificado de seguro. • No aplica en caso ya haya utilizado la cobertura, es decir que lo solicite después de iniciado el viaje con cobertura contratada.",
+        "referencia": "Artículo 16°",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "Devolución de prima",
+        "texto_claro": "Si anulas la póliza o se resuelve el contrato, te devuelven la prima no usada en 30 días.",
+        "cita_literal": "PACÍFICO SEGUROS devolverá el monto de la prima pagada dentro de los 30 días calendario siguientes a la solicitud de anulación. El CONTRATANTE o el ASEGURADO tendrá derecho a que se le devuelva la prima cobrada por el periodo no cubierto, sin que se le aplique penalidades ni cobros adicionales, lo que se realizará dentro del plazo de treinta (30) días calendario de producida la resolución.",
+        "referencia": "Artículo 16° y Artículo 7°",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "contactos",
+        "titulo": "Canales para reclamos",
+        "texto_claro": "Puedes reclamar a Pacífico Seguros o al comercializador; te atienden en 15 días.",
+        "cita_literal": "El ASEGURADO puede presentar consultas o reclamos a través de los canales de atención de PACÍFICO SEGUROS indicados en las Condiciones Particulares, o mediante la central de consultas del comercializador. Todos los reclamos serán atendidos en un plazo máximo de 15 días calendario desde su presentación.",
+        "referencia": "Artículo 13°",
+        "importancia": "media"
+      },
+      {
+        "seccion": "contactos",
+        "titulo": "Instancias para reclamos",
+        "texto_claro": "Si no estás conforme, puedes acudir a la Defensoría del Asegurado, SBS o Indecopi.",
+        "cita_literal": "El CONTRATANTE y/o ASEGURADO puede recurrir a la Defensoría del Asegurado. Web: www.defaseg.com.pe Telf: 01 4210614. Superintendencia de Banca, Seguros y AFP (SBS): Teléfono: (511) 630 9005, Web: www.sbs.gob.pe. Indecopi: Teléfono: (511) 224 7777, Web: www.indecopi.gob.pe.",
+        "referencia": "Artículo 15°",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Siniestro",
+        "texto_claro": "Es cuando ocurre un evento cubierto que activa la cobertura y da derecho a indemnización.",
+        "cita_literal": "SINIESTRO: Es la activación de la cobertura contratada como consecuencia de la cancelación del viaje por alguna de las causas expresamente previstas en la póliza o en el Certificado de Seguros, lo que genera la obligación de PACÍFICO SEGUROS de pagar la indemnización correspondiente.",
+        "referencia": "Artículo 1°",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Indemnización",
+        "texto_claro": "Es el monto máximo que te pagarán si se activa la cobertura por un siniestro.",
+        "cita_literal": "IMDEMNIZACIÓN: Es el monto máximo que PACÍFICO SEGUROS se compromete a pagar al ASEGURADO como resultado de la activación de la cobertura, conforme a la suma asegurada establecida en las Condiciones Particulares de la póliza o en el Certificado de Seguro, según corresponda.",
+        "referencia": "Artículo 1°",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Viaje asegurado",
+        "texto_claro": "Es el tramo de ida o vuelta del pasaje que está cubierto por el seguro.",
+        "cita_literal": "VIAJE ASEGURADO: Es el tramo del pasaje adquirido por el ASEGURADO y que será materia de cobertura, correspondiente a sólo a un trayecto de ida o de vuelta, este debe contemplan un origen y un destino específico que será materia del seguro, siempre que cumpla con las condiciones y normas establecidas por la empresa de transporte.",
+        "referencia": "Artículo 1°",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Deducible",
+        "texto_claro": "Es el monto que debes cubrir tú antes que el seguro pague, si aplica.",
+        "cita_literal": "No se menciona deducible en la póliza.",
+        "referencia": "No aplica",
+        "importancia": "baja"
+      }
+    ],
+    "notas_para_legal": [
+      "No se menciona el monto exacto de la prima ni la forma de pago.",
+      "No se especifica deducible o franquicia en la póliza.",
+      "No se indica el número de póliza ni el socio comercial que vende el seguro.",
+      "No se menciona el procedimiento exacto para la devolución de prima en caso de nulidad o resolución, salvo el plazo de 30 días.",
+      "No se detalla si hay cobertura para viajes fuera del territorio peruano, salvo que la póliza indica que solo es exigible dentro del Perú.",
+      "No se especifica si hay cobertura para cancelaciones por condiciones climáticas imprevisibles, solo se excluyen las previsibles."
+    ]
+  },
+  "meta": {
+    "modelo": "Azure OpenAI · gpt-4.1-mini-2025-04-14",
+    "prompt": "v1.3-2026-11-25",
+    "segundos": 37,
+    "tokens_entrada": 9396,
+    "tokens_salida": 4141,
+    "precalculado": false,
+    "fuente": {
+      "revisor": "Corte del consejo",
+      "fecha": "2026-11-25T19:15:41.151Z",
+      "huella": "0d159b14e455d700cc81281da00f9f6c31803b3b7c844c897deaf2712a025f44",
+      "observacion": ""
+    }
+  }
+}

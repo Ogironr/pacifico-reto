@@ -1,0 +1,220 @@
+{
+  "resumen": {
+    "producto": {
+      "nombre": "Celu Seguro",
+      "aseguradora": "Pacífico Seguros",
+      "socio_comercial": "No indicado",
+      "numero_poliza": "[DATO PERSONAL]",
+      "vigencia": "21/02/2024 al 21/03/2024",
+      "prima": "S/ 38.90 mensual con cargo recurrente"
+    },
+    "en_una_frase": "Te cubre contra robo, asalto o hurto de tu celular dentro del Perú, con indemnización hasta S/ 1950 tras deducible.",
+    "items": [
+      {
+        "seccion": "cubre",
+        "titulo": "Qué cubre el seguro",
+        "texto_claro": "Te indemnizan si roban, asaltan o hurtan tu celular usando violencia o sin violencia, siempre que seas el dueño.",
+        "cita_literal": "Riesgo CUBIERTO Robo y/o Asalto y/o Hurto del equipo electrónico móvil del ASEGURADO. Se entenderá que existe robo cuando haya apoderamiento ilegítimo del equipo asegurado, para aprovecharse de él, sustrayéndolo del lugar en que se encuentra, empleando violencia contra el asegurado o amenazándolo con un peligro inminente en su vida o integridad física. Se entenderá que existe hurto cuando haya apoderamiento ilegítimo del equipo asegurado, para aprovecharse de él, sustrayéndolo del lugar en que se encuentra sin uso de violencia.",
+        "referencia": "Condiciones Particulares, punto 6",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "montos",
+        "titulo": "Suma asegurada y deducible",
+        "texto_claro": "La suma asegurada es S/ 3000 y te indemnizan hasta S/ 1950, con un deducible del 35% de la suma asegurada.",
+        "cita_literal": "SUMA ASEGURADA S/ 3000 MONTO DE INDEMNIZACIÓN* S/ 1950 (*) Deducible: 35% restado de la Suma Asegurada.",
+        "referencia": "Condiciones Particulares",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "montos",
+        "titulo": "Prima y forma de pago",
+        "texto_claro": "Pagas S/ 38.90 al mes con cargo recurrente a tu tarjeta o cuenta.",
+        "cita_literal": "PRIMA COMERCIAL + IGV S/ 38.90 FORMA DE PAGO Mensual con cargo recurrente",
+        "referencia": "Condiciones Particulares",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "plazos",
+        "titulo": "Periodo de carencia",
+        "texto_claro": "La cobertura empieza 25 días después de contratar el seguro.",
+        "cita_literal": "Periodo de carencia: 25 días a partir de la fecha de inicio de vigencia del seguro.",
+        "referencia": "Condiciones Particulares",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre pérdida o extravío",
+        "texto_claro": "No te indemnizan si pierdes o extravías tu celular, solo cubre robo, asalto o hurto.",
+        "cita_literal": "PACÍFICO SEGUROS no pagará la indemnización cuando el robo y/o asalto y/o hurto se produzca o sea consecuencia de: a) Pérdida o extravío del Equipo Asegurado.",
+        "referencia": "Condiciones Generales, Art. 5 a)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre robo con complicidad",
+        "texto_claro": "No cubre si tú o alguien con tu complicidad cometen o instigan el robo, asalto o hurto.",
+        "cita_literal": "b) Cuando el delito de robo, asalto o hurto haya sido instigado o cometido por o en complicidad del ASEGURADO con cualquier persona.",
+        "referencia": "Condiciones Generales, Art. 5 b)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre accesorios aislados",
+        "texto_claro": "No cubre robo o hurto solo de accesorios separados del celular asegurado.",
+        "cita_literal": "c) Robo, asalto o hurto de los accesorios en forma aislada del Equipo Asegurado.",
+        "referencia": "Condiciones Generales, Art. 5 c)",
+        "importancia": "media"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre confiscación o decomiso",
+        "texto_claro": "No cubre si el celular es confiscado o decomisado por autoridades o personas que se hagan pasar por ellas.",
+        "cita_literal": "d) Confiscación, incautación o decomiso u otras acciones, legítimas o no de la autoridad o de quien se la arrogue.",
+        "referencia": "Condiciones Generales, Art. 5 d)",
+        "importancia": "media"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre transporte como carga",
+        "texto_claro": "No cubre robo si el celular está en manos de terceros como carga en mudanza, correo o embarcaciones grandes.",
+        "cita_literal": "e) Cuando el Equipo Asegurado es transportado en calidad de carga en posesión de terceros (Ejemplo: mudanza, correo, etc.) a bordo de aeronaves, naves, o cualquier tipo de embarcaciones grandes o menores. Esta exclusión no alcanza los siniestros que puedan producirse cuando el Equipo Asegurado es transportado por EL ASEGURADO en ocasión de un viaje en alguno de los medios descritos.",
+        "referencia": "Condiciones Generales, Art. 5 e)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre uso por terceros no autorizados",
+        "texto_claro": "No cubre daños o robos cuando el celular está en uso o custodia de personas que no autorizaste.",
+        "cita_literal": "f) Hechos que se produzcan durante la utilización o custodia del Equipo Asegurado por personas distintas al ASEGURADO, y que no hayan sido autorizadas por éste.",
+        "referencia": "Condiciones Generales, Art. 5 f)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "No cubre daños por disturbios",
+        "texto_claro": "No cubre daños por disturbios sociales, vandalismo, terrorismo o actos similares.",
+        "cita_literal": "g) Tumulto popular, huelga, cierre patronal, motín y conmoción civil; daño malicioso, vandalismo, asonada, sabotaje y terrorismo.",
+        "referencia": "Condiciones Generales, Art. 5 g)",
+        "importancia": "media"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Aviso rápido del siniestro",
+        "texto_claro": "Debes avisar a Pacífico Seguros en máximo 3 días desde que sabes del robo o hurto.",
+        "cita_literal": "El siniestro debe ser comunicado a PACIFICO SEGUROS, por cualquiera de los medios de comunicación pactados por el CONTRATANTE, el ASEGURADO, o el BENEFICIARIO, según corresponda tan pronto como se tenga conocimiento de la ocurrencia y dentro de un plazo no mayor de tres (3) días.",
+        "referencia": "Condiciones Generales, Art. 13.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Documentos para reclamar",
+        "texto_claro": "Para reclamar debes presentar DNI, solicitud de cobertura, denuncia policial y someterte a prueba poligráfica.",
+        "cita_literal": "Ante la ocurrencia del siniestro, el ASEGURADO deberá de acercarse, a las oficinas del COMERCIALIZADOR y/o de PACÍFICO SEGUROS y presentar los siguientes documentos en originales o copias legalizadas por notario público o fedatario, de corresponder: a. Documento Nacional de Identidad / Carnet de Extranjería. b. Completar la solicitud de cobertura. c. Denuncia policial del robo o hurto, efectuada en el plazo máximo de tres (3) días de ocurrido el siniestro. d. Someterse a una prueba poligráfica que tendrá por finalidad establecer la veracidad de los hechos relatados con respecto del siniestro comunicado, según corresponda.",
+        "referencia": "Condiciones Generales, Art. 13.2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Plazo para respuesta y pago",
+        "texto_claro": "Pacífico Seguros tiene 30 días para aprobar o rechazar tu reclamo y 30 días para pagarte la indemnización.",
+        "cita_literal": "Si PACÍFICO SEGUROS no se pronuncia dentro del plazo de los treinta (30) días antes indicados se entenderá que el SINIESTRO ha quedado consentido... PACÍFICO SEGUROS, procederá con el pago de la indemnización dentro del plazo máximo de treinta (30) días calendario de aprobado o consentido el siniestro.",
+        "referencia": "Condiciones Generales, Art. 13.2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "Suspensión por falta de pago",
+        "texto_claro": "Si no pagas la prima en 30 días, la cobertura se suspende y no cubre siniestros en ese tiempo.",
+        "cita_literal": "Si la prima no es pagada dentro del plazo convenido, la cobertura del seguro se suspende automáticamente a partir de la comunicación que le envíe PACÍFICO SEGUROS, una vez transcurrido treinta (30) días desde la fecha de vencimiento de la obligación... PACÍFICO SEGUROS no es responsable por los siniestros ocurridos durante el periodo en que la cobertura se mantiene suspendida.",
+        "referencia": "Condiciones Generales, Art. 10 y 12",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "Extinción por falta de pago",
+        "texto_claro": "Si no pagas la prima en 90 días y Pacífico no reclama, el contrato se extingue automáticamente.",
+        "cita_literal": "Transcurridos noventa (90) días desde la fecha de incumplimiento en el pago de la prima sin que PACÍFICO SEGUROS haya procedido a reclamar su pago, se entiende que el contrato se extingue...",
+        "referencia": "Condiciones Generales, Art. 10 y 12",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "Renovación automática",
+        "texto_claro": "Tu seguro se renueva cada mes automáticamente, salvo que te avisen cambios con 30 días de anticipación.",
+        "cita_literal": "su Celu Seguro cuenta con una cláusula de renovación automática, es decir, que su póliza se renovará mensualmente en los mismos términos y condiciones salvo que se le hiciera llegar las modificaciones propuestas para la siguiente vigencia...",
+        "referencia": "Condiciones Particulares",
+        "importancia": "media"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "Derecho de arrepentimiento",
+        "texto_claro": "Puedes cancelar el seguro sin penalidad en 15 días desde que recibes la póliza, si no usaste la cobertura.",
+        "cita_literal": "el CONTRATANTE en caso de póliza individual o del ASEGURADO, en caso de una póliza grupal, según corresponda, tiene derecho de arrepentimiento, en cuyo caso podrá resolver el presente contrato, sin expresión de causa ni penalidad alguna dentro de los quince (15) días calendarios siguientes a la fecha de recepción de la póliza... El CONTRATANTE o el ASEGURADO, según corresponda, podrá hacer uso del derecho de arrepentimiento en tanto no haya utilizado ninguna de las coberturas y/o beneficios otorgados por el contrato de seguro; y siempre que el seguro se encuentre vigente.",
+        "referencia": "Condiciones Generales, Art. 20",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "contactos",
+        "titulo": "Teléfono para consultas y siniestros",
+        "texto_claro": "Llama al 01 513-5000 para consultas o para avisar un siniestro.",
+        "cita_literal": "Si tiene alguna duda o requiere información adicional acerca de su seguro, por favor comuníquese con nuestra Central de Información y Consultas al 01 513-5000 desde Lima y Provincias.",
+        "referencia": "Condiciones Particulares",
+        "importancia": "media"
+      },
+      {
+        "seccion": "contactos",
+        "titulo": "Defensoría del Asegurado",
+        "texto_claro": "Puedes acudir a la Defensoría del Asegurado en Lima para resolver controversias.",
+        "cita_literal": "El ASEGURADO y/o el BENEFICIARIO, tiene derecho de acudir a la Defensoría del ASEGURADO... Su oficina está ubicada en la calle Amador Merino Reyna Nº 339 piso 9, distrito de San Isidro, Lima, teléfono 4210614, página web: www.defaseg.com.pe",
+        "referencia": "Condiciones Generales, Art. 19",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Definición de siniestro",
+        "texto_claro": "Siniestro es el robo o hurto del celular que activa la indemnización del seguro.",
+        "cita_literal": "SINIESTRO: el Robo o Hurto del equipo asegurado, que obliga a PACÍFICO SEGUROS a pagar el íntegro de la indemnización.",
+        "referencia": "Condiciones Generales, Art. 1",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Qué es deducible",
+        "texto_claro": "Deducible es el porcentaje que debes pagar antes de que el seguro indemnice.",
+        "cita_literal": "Deducible: 35% restado de la Suma Asegurada.",
+        "referencia": "Condiciones Particulares",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Suma asegurada",
+        "texto_claro": "Suma asegurada es el máximo que el seguro pagará por el robo o hurto de tu celular.",
+        "cita_literal": "INDEMNIZACIÓN: Monto máximo establecido como suma asegurada en esta póliza, que pagará PACÍFICO SEGUROS al ASEGURADO como consecuencia de la activación de la cobertura.",
+        "referencia": "Condiciones Generales, Art. 1",
+        "importancia": "media"
+      }
+    ],
+    "notas_para_legal": [
+      "No se menciona teléfono específico para reclamos, solo para consultas y aviso de siniestro.",
+      "No se especifica si hay franquicia adicional aparte del deducible del 35%.",
+      "No se menciona procedimiento para devolución de prima en caso de cancelación por derecho de arrepentimiento, salvo plazo de 30 días para devolución.",
+      "No se indica si hay cobertura en el extranjero, solo se menciona ámbito territorial Perú.",
+      "No se menciona explícitamente si hay límite de eventos por vigencia, solo que indemnización es única por robo o hurto."
+    ]
+  },
+  "meta": {
+    "modelo": "Azure OpenAI · gpt-4.1-mini-2025-04-14",
+    "prompt": "v1.3-2026-11-25",
+    "segundos": 26,
+    "tokens_entrada": 13845,
+    "tokens_salida": 3064,
+    "precalculado": false,
+    "fuente": {
+      "revisor": "Corte del consejo",
+      "fecha": "2026-11-25T19:14:22.809Z",
+      "huella": "e4fcbe7b45a689ed8fd32a8df736b61ae49d7a06537ec84106b8cc0c1b6ba20c",
+      "observacion": ""
+    }
+  }
+}

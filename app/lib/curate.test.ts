@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync, existsSync, readdirSync } from "node:fs";
 import { clasificarDocumento, detectarTensiones, checklistSecciones } from "./curate.ts";
 
-const FICTICIAS = ["celular", "viaje", "tarjeta"].map((n) => readFileSync(`public/samples/${n}.txt`, "utf8"));
+const FICTICIAS = ["celular", "viaje", "tarjeta"].map((n) => readFileSync(`data/samples/${n}.txt`, "utf8"));
 
 const FICHA_COMERCIAL = `Seguro de Protección de Tarjetas
 Es un seguro para proteger tus tarjetas de crédito o débito ante un robo, hurto, extravío y otros.

@@ -13,7 +13,6 @@
 |---|---|
 | Lámina 1 | Tu apellido: `Omar [Apellido]` |
 | Lámina 7 | Video o enlace de la demo; nombre del `[Socio]` en la maqueta del cliente |
-| Lámina 7 | Reemplazar las cifras de las pólizas de ejemplo por las de las pólizas públicas curadas |
 | Lámina 8 | Metas `[__]`: días de ciclo, horas por versión, mejora en comprensión y socios por versión |
 | Lámina 9 | Meta `[__]` de socios por versión curada |
 
@@ -104,7 +103,7 @@ En embebidos el cliente no fue a buscar un seguro: lo aceptó en tres segundos d
 |---|---|---|
 | Celu Seguro · 17 págs. | **Paquete completo**: carta, resumen, condiciones generales y particulares, solicitud y certificado | ⚠ Datos personales que viajarían al modelo |
 | Viajero Seguro · 13 págs. | **Solo el condicionado**: versión «para landing», sin condiciones particulares completas | ⚠ ¿Es la versión vigente? Nadie lo garantiza |
-| Protección de Tarjeta · 4 págs. | **Ficha comercial, no la póliza**: «Priman los términos y condiciones establecidos en la póliza de seguros» | ⚠ Se resumiría marketing como contrato |
+| Protección de Tarjeta · 4 págs. | **Ficha comercial, no la póliza**: «Priman los términos y condiciones establecidos en la póliza de seguros» | ⚠ Se rechaza; el condicionado oficial (18 págs.) sí pasa |
 
 **Tensión a revisar por Legal · ficha de tarjeta:**
 - Beneficio: «Cobertura ante uso indebido de las tarjetas por **fraude, incluyendo el "cambiazo"**».
@@ -226,12 +225,12 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 
 | Cifra | Texto |
 |---|---|
-| 30–44 s | por póliza, frente a semanas |
-| −82 % | palabras: de ~4.700 a 670–945 |
-| 87–100 % | frases con cita literal verificada |
+| 24–49 s | por póliza, frente a semanas |
+| −91 % | palabras: de ~6.900 a 460–810 |
+| 91–100 % | citas literales verificadas; el resto se bloquea |
 | 0 | citas inventadas aceptadas |
 
-**Pie:** Legibilidad INFLESZ 52–53 → 57–65 · medido en pólizas de ejemplo
+**Pie:** Legibilidad INFLESZ 41–43 → 57–65 · medido en 3 pólizas públicas (17, 13 y 18 págs.)
 
 **Notas del orador (6 min, demo):**
 1. Elegir una póliza y generar el resumen (unos 40 s; mientras carga, explicar el esquema fijo).
@@ -239,7 +238,10 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 3. Revisión de Legal: hacer clic en un ítem para ver su cita resaltada en la póliza.
 4. Editar una cifra a propósito y mostrar que el validador la marca y bloquea la aprobación.
 5. Aprobar como Legal y exportar con la marca del socio.
-6. Si se implementó el candado 1: cargar la ficha de tarjeta y mostrar el rechazo con la razón citada.
+6. Cargar «Ficha comercial de tarjeta · se rechaza» y mostrar el bloqueo con la razón citada y la tensión del «cambiazo»; luego cargar «Protección de Tarjeta Plus» y mostrar que el condicionado oficial sí pasa.
+7. En el panel de curación: datos personales reemplazados (Celu: 13), checklist de secciones y «Validar fuente» (sin validación no se puede generar).
+
+**Si preguntan por el 91 % de Viajero:** no es un error que llegue al cliente. Las citas que no se verifican literalmente (el modelo combinó textos de lugares distintos o inventó una «cita» para decir que algo no aparece) quedan bloqueadas para Legal. El porcentaje mide cuánto tiene que tocar Legal, no cuánto se equivoca el documento publicado.
 
 **Plan B:** si la demo en vivo falla o tarda más de 60 s, pasar al video grabado o usar «Usar resultado precalculado».
 

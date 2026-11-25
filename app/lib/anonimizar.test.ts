@@ -39,7 +39,7 @@ test("es idempotente y no toca pólizas sin datos personales", () => {
   const a = anonimizar(CARTA);
   assert.equal(anonimizar(a.texto).total, 0);
   for (const n of ["celular", "viaje", "tarjeta"]) {
-    const t = readFileSync(`public/samples/${n}.txt`, "utf8");
+    const t = readFileSync(`data/samples/${n}.txt`, "utf8");
     assert.equal(anonimizar(t).texto.length > 0, true);
   }
 });

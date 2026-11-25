@@ -12,10 +12,13 @@ import { isBlocking, type Meta, type ReviewItem } from "@/lib/types";
 
 const MAX_CHARS = 150_000;
 
+// Pólizas públicas, ya curadas y anonimizadas (los PDF originales no se publican).
+// "pre": tiene resultado precalculado (primera corrida de la prueba de corte, sin seleccionar).
 const SAMPLES = [
-  { id: "celular", label: "Protección de celular · TecnoMax", partner: { nombre: "TecnoMax", color: "#d9480f" } },
-  { id: "viaje", label: "Asistencia en viaje · VuelaPerú", partner: { nombre: "VuelaPerú", color: "#0b7285" } },
-  { id: "tarjeta", label: "Protección de tarjeta · Banco Horizonte", partner: { nombre: "Banco Horizonte", color: "#5f3dc4" } },
+  { id: "celu", label: "Celu Seguro · paquete contractual", partner: { nombre: "Tienda de celulares", color: "#0080AA" }, pre: true },
+  { id: "viajero", label: "Viajero Seguro · condicionado", partner: { nombre: "Aerolínea", color: "#004C66" }, pre: true },
+  { id: "tarjeta-plus", label: "Protección de Tarjeta Plus · condicionado", partner: { nombre: "Banco", color: "#0099CC" }, pre: true },
+  { id: "tarjeta-ficha", label: "Ficha comercial de tarjeta · se rechaza", partner: { nombre: "Banco", color: "#0099CC" }, pre: false },
 ];
 
 type Step = "input" | "loading" | "result";
@@ -76,6 +79,7 @@ export default function Home() {
   const [validacion, setValidacion] = useState<{ huella: string; revisor: string; fecha: string; observacion: string; firma: string; texto: string } | null>(null);
   const [validando, setValidando] = useState(false);
   const fuenteValida = !!validacion && validacion.texto === source;
+  const conPrecalculado = !!SAMPLES.find((s) => s.id === sampleId)?.pre;
 
   async function validarFuente() {
     setError(null);
@@ -420,7 +424,7 @@ export default function Home() {
                   <span className="small muted">Suele tomar entre 30 y 60 segundos.</span>
                   <span className="spacer" />
                   <button className="btn sm" onClick={() => abortRef.current?.abort()}>Cancelar</button>
-                  {sampleId && elapsed >= 20 && (
+                  {conPrecalculado && elapsed >= 20 && (
                     <button className="btn sm primary" onClick={() => { abortRef.current?.abort(); usePrecomputed(); }}>
                       Usar resultado precalculado
                     </button>
@@ -609,7 +613,7 @@ export default function Home() {
                     <button className="btn primary" onClick={generate} disabled={!source.trim() || !!curacion?.clasif.bloquea || !fuenteValida} title={fuenteValida ? "" : "Primero Legal debe validar la fuente"}>
                       Generar resumen claro
                     </button>
-                    {sampleId && (
+                    {conPrecalculado && (
                       <button className="btn ghost sm" onClick={usePrecomputed} title="Para demos sin conexión o si la API está lenta">
                         Usar resultado precalculado
                       </button>

@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { readability, indexSource, validateItem, anchorToSource } from "../lib/validate.ts";
-for (const id of ["celular", "viaje", "tarjeta"]) {
+for (const id of ["celu", "viajero", "tarjeta-plus"]) {
   const src = readFileSync(`public/samples/${id}.txt`, "utf8");
   const { resumen, meta } = JSON.parse(readFileSync(`public/samples/${id}.json`, "utf8"));
   const plain = [resumen.en_una_frase, ...resumen.items.map((i: any) => `${i.titulo}. ${i.texto_claro}`)].join("\n");

@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 
 const base = process.env.BASE_URL ?? "http://localhost:3000";
-const ids = process.argv.slice(2).length ? process.argv.slice(2) : ["celular", "viaje", "tarjeta"];
+const ids = process.argv.slice(2).length ? process.argv.slice(2) : ["celu", "viajero", "tarjeta-plus"];
 
 for (const id of ids) {
   const raw = readFileSync(`public/samples/${id}.txt`, "utf8");

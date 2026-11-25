@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { indexSource, validateItem, extractNumbers, findClauses, readability, anchorToSource } from "./validate.ts";
 
-const SAMPLES = ["celular", "viaje", "tarjeta"].map((n) => readFileSync(`public/samples/${n}.txt`, "utf8"));
+const SAMPLES = ["celular", "viaje", "tarjeta"].map((n) => readFileSync(`data/samples/${n}.txt`, "utf8"));
 
 function sentences(src: string): string[] {
   return src
