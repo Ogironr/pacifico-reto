@@ -49,6 +49,8 @@ interface Args {
   user: string;
   schema: Record<string, unknown>;
   onDelta: (chars: number) => void;
+  /** se dispara si el cliente se desconecta: cancela la llamada al modelo */
+  signal?: AbortSignal;
 }
 
 export async function generateJson(a: Args): Promise<LlmResult> {
@@ -57,15 +59,15 @@ export async function generateJson(a: Args): Promise<LlmResult> {
     return await run();
   } catch (err) {
     // Un reintento ante cortes de red a mitad del stream (p. ej. ECONNRESET).
-    // Los errores de negocio (LlmError: rechazo, longitud, auth) no se reintentan.
-    if (err instanceof LlmError) throw err;
+    // Los errores de negocio (LlmError: rechazo, longitud, auth) y las cancelaciones no se reintentan.
+    if (err instanceof LlmError || a.signal?.aborted) throw err;
     console.warn("Reintentando tras error de conexión:", (err as Error).message);
     a.onDelta(0);
     return await run();
   }
 }
 
-async function viaOpenAI({ system, user, schema, onDelta }: Args): Promise<LlmResult> {
+async function viaOpenAI({ system, user, schema, onDelta, signal }: Args): Promise<LlmResult> {
   const azure = provider() === "azure-openai";
   const client = azure
     ? new AzureOpenAI({
@@ -89,7 +91,7 @@ async function viaOpenAI({ system, user, schema, onDelta }: Args): Promise<LlmRe
         { role: "system", content: system },
         { role: "user", content: user },
       ],
-    });
+    }, { signal });
 
     let raw = "";
     let refusal = "";
@@ -122,7 +124,7 @@ async function viaOpenAI({ system, user, schema, onDelta }: Args): Promise<LlmRe
   }
 }
 
-async function viaAnthropic({ system, user, schema, onDelta }: Args): Promise<LlmResult> {
+async function viaAnthropic({ system, user, schema, onDelta, signal }: Args): Promise<LlmResult> {
   const client = new Anthropic();
   try {
     const s = client.beta.messages.stream({
@@ -134,7 +136,7 @@ async function viaAnthropic({ system, user, schema, onDelta }: Args): Promise<Ll
       output_config: { effort: "low", format: { type: "json_schema", schema } },
       system,
       messages: [{ role: "user", content: user }],
-    });
+    }, { signal });
     let chars = 0;
     s.on("text", (d) => {
       chars += d.length;

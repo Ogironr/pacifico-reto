@@ -1,0 +1,33 @@
+// Prueba de punta a punta de la curación contra la app corriendo (Docker o dev).
+// Uso: node scripts/e2e-curacion.mjs [carpeta-con-pdfs]
+// NO llama al modelo: usa /api/curate (sin IA) y, solo para documentos que deben
+// bloquearse, verifica que /api/simplify responda 422 antes de tocar al proveedor.
+import { readFileSync, readdirSync } from "node:fs";
+
+const base = process.env.BASE_URL ?? "http://localhost:3000";
+const dir = process.argv[2] ?? "../docs/polizas";
+let fallas = 0;
+
+for (const f of readdirSync(dir).filter((x) => x.toLowerCase().endsWith(".pdf"))) {
+  const fd = new FormData();
+  fd.append("file", new Blob([readFileSync(`${dir}/${f}`)], { type: "application/pdf" }), f);
+  const ex = await (await fetch(`${base}/api/extract`, { method: "POST", body: fd })).json();
+  if (ex.error) {
+    console.log(`${f}: error al extraer: ${ex.error}`);
+    fallas++;
+    continue;
+  }
+  const cur = await (
+    await fetch(`${base}/api/curate`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: ex.text }) })
+  ).json();
+  const c = cur.clasificacion;
+  let linea = `${f}\n  ${ex.pages} págs · ${c.etiqueta} · ${c.bloquea ? "BLOQUEADO" : "pasa"} · huella ${cur.huella.slice(0, 12)}…`;
+  if (cur.tensiones.length) linea += `\n  tensiones: ${cur.tensiones.map((t) => t.tema).join(", ")}`;
+  if (c.bloquea) {
+    const res = await fetch(`${base}/api/simplify`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: ex.text, tono: "tu" }) });
+    linea += `\n  /api/simplify → HTTP ${res.status} ${res.status === 422 ? "(bloqueado en el servidor, sin llamar al modelo)" : "(¡debería ser 422!)"}`;
+    if (res.status !== 422) fallas++;
+  }
+  console.log(linea);
+}
+process.exit(fallas ? 1 : 0);

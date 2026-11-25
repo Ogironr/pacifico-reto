@@ -2,6 +2,7 @@ import { RESUMEN_JSON_SCHEMA, ResumenSchema } from "@/lib/schema";
 import { systemPrompt, userPrompt, PROMPT_VERSION, type Tono } from "@/lib/prompt";
 import { checkAccess, MAX_CHARS } from "@/lib/guard";
 import { generateJson, isConfigured, LlmError } from "@/lib/llm";
+import { clasificarDocumento } from "@/lib/curate";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -24,6 +25,12 @@ export async function POST(req: Request) {
   if (text.length > MAX_CHARS) {
     return Response.json({ error: `El texto supera el límite de ${MAX_CHARS.toLocaleString("es-PE")} caracteres.` }, { status: 413 });
   }
+  // Candado 1 también en el servidor: aunque alguien salte la interfaz, el material
+  // comercial o un texto que no es póliza nunca llega al modelo.
+  const clasif = clasificarDocumento(text);
+  if (clasif.bloquea) {
+    return Response.json({ error: `${clasif.etiqueta}: ${clasif.razon}`, bloqueado: true }, { status: 422 });
+  }
   if (!isConfigured()) {
     return Response.json({ error: "El servidor no tiene configurado el proveedor de IA." }, { status: 500 });
   }
@@ -31,13 +38,32 @@ export async function POST(req: Request) {
   const encoder = new TextEncoder();
   const started = Date.now();
 
+  // Si el cliente se desconecta, se cancela la llamada al modelo (no se gasta ni se
+  // sigue enviando el documento a un proveedor que ya nadie va a leer).
+  const abort = new AbortController();
+  req.signal.addEventListener("abort", () => abort.abort());
+  let closed = false;
+
   // Respuesta en NDJSON: eventos de progreso y luego el resultado.
   const stream = new ReadableStream({
+    cancel() {
+      closed = true;
+      abort.abort();
+    },
     async start(controller) {
-      const send = (obj: unknown) => controller.enqueue(encoder.encode(JSON.stringify(obj) + "\n"));
+      const send = (obj: unknown) => {
+        if (closed) return;
+        try {
+          controller.enqueue(encoder.encode(JSON.stringify(obj) + "\n"));
+        } catch {
+          closed = true;
+          abort.abort();
+        }
+      };
       try {
         let lastSent = 0;
         const r = await generateJson({
+          signal: abort.signal,
           system: systemPrompt(tono),
           user: userPrompt(text),
           schema: RESUMEN_JSON_SCHEMA as unknown as Record<string, unknown>,
@@ -53,7 +79,11 @@ export async function POST(req: Request) {
           parsed = ResumenSchema.parse(JSON.parse(r.raw));
         } catch {
           send({ type: "error", error: "La respuesta del modelo no cumplió el formato esperado. Vuelve a intentarlo." });
-          return controller.close();
+          closed = true;
+          try {
+            controller.close();
+          } catch {}
+          return;
         }
         send({
           type: "result",
@@ -68,10 +98,19 @@ export async function POST(req: Request) {
           },
         });
       } catch (err) {
-        console.error(err);
-        send({ type: "error", error: err instanceof LlmError ? err.message : "Error al generar el resumen." });
+        if (abort.signal.aborted) {
+          console.warn("Generación cancelada: el cliente se desconectó.");
+        } else {
+          console.error(err);
+          send({ type: "error", error: err instanceof LlmError ? err.message : "Error al generar el resumen." });
+        }
       }
-      controller.close();
+      if (!closed) {
+        closed = true;
+        try {
+          controller.close();
+        } catch {}
+      }
     },
   });
 

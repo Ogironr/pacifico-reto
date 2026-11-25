@@ -1,0 +1,342 @@
+# Contenido de las láminas: Póliza Clara
+
+**Fuente única del contenido de la presentación.** Cualquier cambio de texto se hace primero aquí y después en `poliza-clara.html`.
+
+- **Formato:** 10 láminas, lectura primero (se envían por correo) y exposición de 20 minutos.
+- **Diseño:** estilo «póliza anotada» con la paleta de Pacífico, generado con la skill frontend-slides.
+- **Estructura:** responde a los 6 puntos de «Debe cubrir» y a los 5 de «Qué vamos a valorar» del correo del reto.
+- **Fuentes de las cifras:** [`docs/metricas-prototipo.md`](../metricas-prototipo.md) y [`docs/analisis-polizas.md`](../analisis-polizas.md).
+
+## Pendientes de completar
+
+| Dónde | Qué falta |
+|---|---|
+| Lámina 1 | Tu apellido: `Omar [Apellido]` |
+| Lámina 7 | Video o enlace de la demo; nombre del `[Socio]` en la maqueta del cliente |
+| Lámina 7 | Reemplazar las cifras de las pólizas de ejemplo por las de las pólizas públicas curadas |
+| Lámina 8 | Metas `[__]`: días de ciclo, horas por versión, mejora en comprensión y socios por versión |
+| Lámina 9 | Meta `[__]` de socios por versión curada |
+
+## Mapa contra el correo
+
+| Lámina | «Debe cubrir» | «Qué vamos a valorar» |
+|---|---|---|
+| 2, 3 | 1. Cómo entiendes el problema y a quién le duele más | Entendimiento del problema y del negocio |
+| 4 | 2. Tu propuesta y por qué esa y no otra | Criterio: qué hiciste, qué no y por qué |
+| 5 | 3. Arquitectura: componentes, datos y modelos | — |
+| 6 | 4. Riesgos; Legal y Cumplimiento | Riesgo legal y regulatorio de la IA |
+| 7 | — | Que el prototipo funcione y sea claro para el cliente |
+| 8 | 5. Cómo medirías el éxito | — |
+| 9, 10 | 6. Producción: equipo, etapas y socios | Visión para escalar y liderar al equipo |
+
+## Guion de tiempo (20 minutos)
+
+| Lámina | Minutos | Acumulado |
+|---|---|---|
+| 1 Portada | 1 | 1 |
+| 2 Problema | 2 | 3 |
+| 3 Evidencia | 2 | 5 |
+| 4 Criterio | 2 | 7 |
+| 5 Arquitectura | 2 | 9 |
+| 6 Riesgo legal | 2 | 11 |
+| 7 Prototipo y demo | 6 | 17 |
+| 8 Medición | 1 | 18 |
+| 9 Escala | 1 | 19 |
+| 10 Liderazgo | 1 | 20 |
+
+---
+
+## 01 · Portada
+
+**Etiqueta:** Seguros Embebidos · IA e Innovación
+**Título:** Póliza *Clara*
+
+**Texto legal de ejemplo (izquierda, con resaltado):**
+> ARTÍCULO 5.- EXCLUSIONES. Sin perjuicio de lo establecido en el numeral 4.3 del presente condicionado, LA COMPAÑÍA no será responsable por las pérdidas o daños que sufra el EQUIPO ASEGURADO cuando **la sustracción se produzca sin mediar violencia física o amenaza inminente contra el ASEGURADO¹**, ni por el extravío, olvido o abandono del mismo en lugares públicos o privados, conforme a las definiciones del Artículo 2.
+
+**Versión clara (tarjeta):** Si te roban el celular sin violencia, el seguro no lo cubre. *✓ ¹ Cita literal verificada · Art. 5*
+
+**Subtítulo:** De 40 páginas legales a un documento que el cliente entiende, en minutos, a escala y sin perder rigor: **la IA redacta, la cláusula manda, Legal firma.**
+
+**Pie:** Planteamiento y prototipo · Omar [Apellido] · 26 nov 2026
+
+**Notas del orador (1 min):**
+Abrir con la tesis en una frase. La lámina ya muestra la idea completa: a la izquierda, lo que recibe el cliente; a la derecha, lo que debería entender, con su respaldo literal. El reto tiene dos dolores, el del cliente y el del equipo interno. Hoy muestro cómo resolvemos los dos y por qué el segundo es el que de verdad limita la escala.
+
+**Fuente:** el texto legal es de la póliza de ejemplo ficticia (`app/public/samples/celular.txt`), con fines ilustrativos.
+
+---
+
+## 02 · Entender el problema
+
+**Etiqueta:** 01 · Entender el problema
+**Título:** En embebidos, el seguro se compra *sin buscarlo*
+
+**Línea de tiempo del cliente:**
+
+| Momento | Hito | Detalle |
+|---|---|---|
+| 0 s | Compra en el socio | Celular, pasaje o cuenta |
+| + 3 s | Acepta el seguro | En el checkout, sin buscar |
+| + 1 día | Recibe la póliza | 20 a 40 páginas legales |
+| *Nadie lee las 40 páginas · meses después* | | |
+| + meses | **El siniestro** | «¿Esto me cubre? ¿Qué hago?» |
+
+**Dolor 1 · El cliente:** No sabe qué le cubre, qué no ni qué hacer. Se entera tarde: reclamos, desconfianza y un seguro que no cumple su propósito. El socio también paga, en reputación.
+
+**Dolor 2 · El equipo interno:** Semanas por cada versión clara. Idas y vueltas entre Legal, Marketing y Diseño, repetidas por producto y por socio. La SBS exige claridad; Legal no puede ceder precisión.
+
+**Afirmación:** **¿A quién le duele más?** Al cliente, primero. Pero el dolor que **limita la escala** es el interno: mientras cada versión clara cueste semanas, nunca habrá una para cada producto y socio. La causa común: **no existe una fuente única, vigente y validada de cada póliza.**
+
+**Notas del orador (2 min):**
+En embebidos el cliente no fue a buscar un seguro: lo aceptó en tres segundos dentro de otra compra. El tramo punteado es el problema: entre que recibe la póliza y el día del siniestro pasan meses sin que nadie la lea. El cliente sufre el síntoma, pero la organización tiene la causa. Si solo arreglo el documento de un cliente, mañana hay que repetirlo para el siguiente socio. Por eso la propuesta ataca los dos dolores con piezas distintas.
+
+**Fuente:** el correo del reto (contexto y problema).
+
+---
+
+## 03 · Evidencia
+
+**Etiqueta:** 01 · Lo que encontré en tres pólizas públicas
+**Título:** Tres productos, *tres documentos distintos*
+
+| Documento | Qué es | Riesgo |
+|---|---|---|
+| Celu Seguro · 17 págs. | **Paquete completo**: carta, resumen, condiciones generales y particulares, solicitud y certificado | ⚠ Datos personales que viajarían al modelo |
+| Viajero Seguro · 13 págs. | **Solo el condicionado**: versión «para landing», sin condiciones particulares completas | ⚠ ¿Es la versión vigente? Nadie lo garantiza |
+| Protección de Tarjeta · 4 págs. | **Ficha comercial, no la póliza**: «Priman los términos y condiciones establecidos en la póliza de seguros» | ⚠ Se resumiría marketing como contrato |
+
+**Tensión a revisar por Legal · ficha de tarjeta:**
+- Beneficio: «Cobertura ante uso indebido de las tarjetas por **fraude, incluyendo el "cambiazo"**».
+- Exclusión: «**Fraude o estafa de cualquier tipo**, como el uso no autorizado […] a través de Internet».
+- Un control automático detecta la tensión antes de que el texto llegue al cliente. No es un error a señalar, sino una decisión que corresponde a Legal.
+
+**Afirmación:** **Sin curación, la IA resume rápido el documento equivocado.** Por eso la solución empieza antes del modelo.
+
+**Pie:** Fuente: documentos públicos de producto · los PDF originales no se publican
+
+**Notas del orador (2 min):**
+Este hallazgo cambió el diseño. Pedí tres pólizas y recibí tres tipos de documento: un paquete contractual con datos personales, un condicionado suelto y una ficha comercial. La tensión de la ficha de tarjeta la presento con cuidado: no es un error de la compañía, es exactamente lo que un control debería llevar a Legal y a Cumplimiento antes de que llegue al cliente.
+
+**Fuente:** [`docs/analisis-polizas.md`](../analisis-polizas.md).
+
+---
+
+## 04 · Propuesta y criterio
+
+**Etiqueta:** 02 · Propuesta y criterio
+**Título:** Qué decidí hacer, *qué no* y por qué
+
+**✓ Decidí hacer**
+- **Anclar cada frase a su cláusula literal.** Legal no puede firmar lo que no puede verificar.
+- **Validar con código, sin IA.** El rigor no debe depender del modelo que se use.
+- **Curar la fuente antes de generar.** Las tres pólizas públicas lo exigieron.
+- **Plantilla por socio, hecha una vez.** Diseño y Marketing dejan de trabajar por documento.
+
+**✗ Decidí no hacer (todavía)**
+- **Chatbot para el cliente.** Responde en vivo sin revisión de Legal: otro producto, más riesgo.
+- **Multiusuario y auditoría persistente.** Sería ambicioso a medias en 48 horas; va en la etapa 2.
+- **Entrenar un modelo propio.** El valor está en el proceso y el control, no en el modelo.
+- **Prometer «de semanas a horas».** Sin línea base, es la hipótesis que el piloto debe medir.
+
+**Afirmación:** **¿Por qué esta y no otra?** Seguir a mano no escala; un «resumen con ChatGPT» es rápido, pero nadie puede firmar lo que no puede verificar. Esta es la única opción que separa lo que la IA hace bien (redactar claro) de lo que solo una persona puede hacer (firmar).
+
+**Consejo de asesores (8,0):** Puse a prueba la decisión con un **consejo de asesores simulados** (perfiles de Bezos, Buffett, Wickman y Musk, construidos a partir de su obra pública): **8,0/10** para el pipeline mínimo demostrable, frente a **4,9** de solo simplificar y **1,3** del pipeline completo.
+
+**Notas del orador (2 min):**
+El correo pide criterio, y criterio es sobre todo lo que decido no hacer. Lo más importante de la columna derecha es «no prometer de semanas a horas»: no tengo línea base y no la voy a inventar. El consejo de asesores es una simulación construida a partir de la obra pública de esas personas, no sus opiniones reales. Lo usé para cuestionar mi propia decisión antes de comprometer las horas.
+
+**Fuentes:** [`docs/backlog.md`](../backlog.md) (Must, Should, Won't) y el veredicto de roast-room en `C:\Users\Giron\Documents\roast-room\sessions\2026-11-25-poliza-clara-pipeline\verdict.md`. Puntajes: A (lo mínimo) 4,9; B (pipeline mínimo demostrable) 8,0; C (pipeline completo) 1,3. Las 15 citas usadas quedaron verificadas.
+
+---
+
+## 05 · Arquitectura
+
+**Etiqueta:** 03 · Arquitectura a alto nivel
+**Título:** Un pipeline con *dos candados humanos*
+
+**Diagrama de carriles:**
+
+| Paso | Carril | Qué hace |
+|---|---|---|
+| 01 · Curación | Automático | PDF a Markdown: ID por cláusula, tipo de documento, datos personales y completitud |
+| 02 · Candado | **Legal** | Fuente validada: Legal confirma la versión vigente |
+| 03 · IA | Automático | Simplificación: esquema fijo; cada frase trae su cita |
+| 04 · Código | Automático | Validador sin IA: cita literal, cifras y artículos. Si algo no se verifica, **se bloquea** y vuelve |
+| 05 · Candado | **Legal** | Aprobación: Legal firma; nada se publica sin firma |
+| 06 · Salida | Automático | Publicación: HTML o PDF con la marca del socio |
+
+**Datos:** catálogo por producto, versión, registro SBS, socio y estado. La póliza se trata como dato, nunca como instrucción.
+**Linaje:** cada frase publicada apunta a su cláusula y a la huella SHA-256 de la fuente aprobada.
+**Modelos:** proveedor configurable, hoy Azure OpenAI gpt-4.1-mini, temperatura 0. Se cambia sin tocar el control.
+
+**Ciclo de vida:** Recibido → Curado → **Fuente validada** → Borrador IA → **Aprobado** → Publicado → Obsoleto
+
+**Pie:** Carril naranja: decisión humana obligatoria · Carril celeste: automático
+
+**Notas del orador (2 min):**
+Los dos candados naranjas son humanos y están en el código: sin fuente validada no se genera, y sin firma no se publica. El modelo es intercambiable porque la garantía la da el validador determinístico, no la IA. Hoy corre con Azure OpenAI; mañana puede ser otro proveedor sin cambiar el control.
+
+**Fuentes:** el código en `app/lib/llm.ts` (proveedores), `app/lib/validate.ts` (validador) y `app/app/api/simplify/route.ts`. Los candados de curación (pasos 01 y 02) están en construcción; ver el backlog.
+
+---
+
+## 06 · Riesgo legal y regulatorio
+
+**Etiqueta:** 04 · Riesgo legal y regulatorio de la IA
+**Título:** Que el documento nunca diga *algo distinto* a la póliza
+
+| Riesgo | Control |
+|---|---|
+| Dice algo distinto o cambia una cifra | Cita literal por frase; cada cifra debe estar en su cita |
+| Omite una exclusión | Sección obligatoria y artículos no reflejados a la vista de Legal |
+| Fuente equivocada o desfasada | Clasificación, candado de Legal y huella SHA-256 |
+| Datos personales al modelo | Anonimización antes de cualquier llamada; sin entrenamiento con datos |
+| Texto con instrucciones ocultas | La póliza es dato, no instrucción; salida con esquema estricto |
+| Paráfrasis imprecisa | Verde = la cita existe. La fidelidad la garantiza la firma de Legal |
+
+**Legal:** valida la fuente, firma el **contrato de simplificación** (qué se parafrasea, qué va literal, glosario) y aprueba cada resumen. No puede aprobar con citas sin verificar.
+**Cumplimiento:** audita una muestra mensual y recibe las tensiones entre material comercial y contrato.
+**Marco:** Ley del Contrato de Seguro (29946), Reglamento de Conducta de Mercado de la SBS y Ley de Protección de Datos Personales (29733).
+
+**Pie:** Probado: una cita inventada nunca sale como verificada
+
+**Notas del orador (2 min):**
+Seré explícito con el límite: verde significa que la cita existe literalmente en la póliza, no que la paráfrasis sea jurídicamente perfecta. Eso lo garantiza la firma de Legal. Lo que sí está probado con pruebas automáticas es que una cita inventada nunca sale como verificada. El contrato de simplificación es lo que convierte a Legal de cuello de botella en dueño del estándar.
+
+**Fuentes:** `app/lib/validate.test.ts`, [`docs/qa-report.md`](../qa-report.md) y la sección de referencias regulatorias de [`docs/brief.md`](../brief.md). **Por verificar:** el artículo exacto sobre el contenido mínimo del «resumen» en la Res. SBS N.° 4143-2019. Antes de citarlo, confirmar en el texto consolidado.
+
+---
+
+## 07 · El prototipo
+
+**Etiqueta:** 05 · El prototipo
+**Título:** Lo que ve el cliente, *y cómo se prueba*
+
+**Maqueta del documento del cliente (ejemplo ilustrativo):**
+- Encabezado: Ofrecido con tu compra en [Socio] · **Protección de celular** · Te protege si te roban el equipo con violencia o se daña por accidente.
+- ✅ **Qué te cubre:** Robo con violencia y daño accidental, hasta la suma de tu certificado.
+- ⛔ **Qué NO te cubre:** Robo sin violencia, pérdida u olvido del equipo. *▸ Lo que dice tu póliza · Art. 5*
+- 🧭 **Qué hacer si te pasa algo:** 1. Bloquea tu línea · 2. Denuncia el robo · 3. Avisa a la aseguradora
+- Pie: Este resumen no reemplaza tu póliza. Aprobado por Legal.
+
+**Marco de la demo:** Demo en vivo · 6 minutos · [Insertar video o enlace del prototipo]
+
+**Cifras:**
+
+| Cifra | Texto |
+|---|---|
+| 30–44 s | por póliza, frente a semanas |
+| −82 % | palabras: de ~4.700 a 670–945 |
+| 87–100 % | frases con cita literal verificada |
+| 0 | citas inventadas aceptadas |
+
+**Pie:** Legibilidad INFLESZ 52–53 → 57–65 · medido en pólizas de ejemplo
+
+**Notas del orador (6 min, demo):**
+1. Elegir una póliza y generar el resumen (unos 40 s; mientras carga, explicar el esquema fijo).
+2. Mostrar la vista del cliente: qué cubre, qué no y qué hacer, cada punto con «Lo que dice tu póliza».
+3. Revisión de Legal: hacer clic en un ítem para ver su cita resaltada en la póliza.
+4. Editar una cifra a propósito y mostrar que el validador la marca y bloquea la aprobación.
+5. Aprobar como Legal y exportar con la marca del socio.
+6. Si se implementó el candado 1: cargar la ficha de tarjeta y mostrar el rechazo con la razón citada.
+
+**Plan B:** si la demo en vivo falla o tarda más de 60 s, pasar al video grabado o usar «Usar resultado precalculado».
+
+**Fuentes:** [`docs/metricas-prototipo.md`](../metricas-prototipo.md).
+
+---
+
+## 08 · Cómo medir el éxito
+
+**Etiqueta:** 06 · Cómo medir el éxito
+**Título:** Una métrica manda: *días de ciclo*
+
+| Métrica | Dolor | Cómo se mide | Meta del piloto |
+|---|---|---|---|
+| Días desde que llega la póliza hasta la firma de Legal | Interno | Fechas del catálogo de estados | Línea base en semanas 1–2; meta [__] |
+| Horas de trabajo por versión, separadas de la espera | Interno | Registro de tiempo por rol | [__] horas |
+| Frases con cita verificada sin corrección | Rigor | Validador automático | 95 % o más |
+| Clientes que responden bien qué cubre, qué no y qué hacer | Cliente | 5 preguntas: resumen frente a póliza | [__] puntos de mejora |
+| Reclamos y llamadas por «no sabía que no cubría» | Cliente | Tipificación con grupo de control | Baja sostenida |
+| Socios servidos por cada versión curada | Escala | Catálogo | [__] |
+
+**Afirmación:** **Sin línea base no prometo «de semanas a horas».** Separar el tiempo de ciclo del tiempo de trabajo dice dónde está el valor: si la mayor parte es espera, el valor está en el contrato de simplificación y en los plazos con dueño; si es trabajo, en la herramienta.
+
+**Notas del orador (1 min):**
+Una sola métrica manda: días de ciclo. Las demás la explican. Los corchetes se completan con los datos reales de la aseguradora. No los inventé a propósito.
+
+**Fuentes:** sección de métricas de [`docs/brief.md`](../brief.md) y la condición del consejo de asesores (Musk): ninguna lámina muestra SLAs ni líneas base inventados.
+
+---
+
+## 09 · De prototipo a producción
+
+**Etiqueta:** 07 · De prototipo a producción
+**Título:** Un producto, un socio, *luego todos*
+
+| Etapa | Qué incluye | Sale cuando |
+|---|---|---|
+| **1 · Piloto · 6 semanas** · Probar el ciclo | 1 producto y 1 socio. Contrato de simplificación firmado y línea base medida | Ciclo medido y 95 % o más de citas verificadas |
+| **2 · 3 meses** · Biblioteca viva | Catálogo de versiones, diff por cláusula, roles y auditoría persistente | Una nueva versión se revisa solo en lo que cambió |
+| **3 · 6 meses** · Escala por socio | Todos los productos embebidos, con el resumen en el canal del socio | [__] socios por versión curada |
+
+**La palanca de escala:** **1 versión curada × N socios.** La cláusula aprobada se reutiliza; cada socio solo cambia la marca y las condiciones particulares.
+**Socios para producción:** canales que muestran el resumen al comprar (checkout, correo, app) · proveedor de IA con contrato de datos sin entrenamiento · TI y Seguridad.
+
+**Pie:** Cada etapa tiene criterio de salida: no se avanza sin el número
+
+**Notas del orador (1 min):**
+Cada etapa tiene un criterio de salida. No paso a la siguiente sin el número de ciclo medido y 95 % o más de citas verificadas. La palanca de escala es reutilizar: una versión curada sirve a N socios.
+
+---
+
+## 10 · Liderar al equipo
+
+**Etiqueta:** 08 · Liderar al equipo que lo construye
+**Título:** Un equipo pequeño, *cada paso con dueño*
+
+**El equipo**
+- **Product Owner**, dueño del número de ciclo
+- **2 ingenieros** de IA y backend
+- **Redactor de contenido** en lenguaje claro
+- **Referente de Legal** con tiempo asignado
+- **Cumplimiento** por muestreo · **Diseño** por plantilla
+
+**Cómo lo lideraría**
+1. **La IA propone, una persona firma.**
+2. **Lo que no se mide, no se promete.**
+3. **Un producto completo** antes que diez a medias.
+4. **Legal es parte del equipo**, no una aprobación al final.
+
+**Primeros 90 días**
+
+| Días | Hito |
+|---|---|
+| 1–30 | Contrato de simplificación con Legal y línea base del ciclo |
+| 31–60 | Piloto con 1 producto y 1 socio en producción |
+| 61–90 | Medir, decidir y escalar al siguiente socio |
+
+**Cierre:** Lo que pido: *un producto, un socio y una persona de Legal.*
+**Lema:** LA IA REDACTA · LA CLÁUSULA MANDA · LEGAL FIRMA
+**Pie:** Hecho con: Azure OpenAI · Next.js · Docker · Claude Code (agentes de producto, QA y consejo de asesores)
+
+**Notas del orador (1 min):**
+Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tiene un dueño y Legal participa desde el día 1, no al final. Repetir la frase: la IA redacta, la cláusula manda, Legal firma.
+
+---
+
+## Herramientas usadas (para declarar)
+
+| Herramienta | Para qué |
+|---|---|
+| Azure OpenAI (gpt-4.1-mini) | Motor del prototipo: redacta el resumen con salida estructurada. El proveedor es configurable; también soporta OpenAI y Anthropic |
+| Next.js 15 y TypeScript | La aplicación web y las rutas de servidor (la llave nunca llega al navegador) |
+| Docker | Despliegue local reproducible |
+| Claude Code | Asistente de programación y equipo de agentes: Product Owner (brief y backlog), redacción de las pólizas de ejemplo ficticias, QA contra los criterios de aceptación |
+| Skill roast-room | Consejo de asesores simulados para cuestionar la decisión de alcance |
+| Skill frontend-slides | Diseño de esta presentación en HTML |
+
+## Registro de cambios
+
+- 2026-11-25: creación. Contenido extraído de `poliza-clara.html` (versión con diagramas de carriles y línea de tiempo), con las fuentes de cada cifra y las notas del orador.

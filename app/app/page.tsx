@@ -6,6 +6,7 @@ import Link from "next/link";
 import { ClientDoc, DOC_CSS, type Approval, type Partner } from "@/components/ClientDoc";
 import { SECCIONES, SECCION_TITULO, type Resumen } from "@/lib/schema";
 import { indexSource, validateItem, findClauses, readability, anchorToSource } from "@/lib/validate";
+import { clasificarDocumento, detectarTensiones } from "@/lib/curate";
 import { isBlocking, type Meta, type ReviewItem } from "@/lib/types";
 
 const MAX_CHARS = 150_000;
@@ -65,6 +66,12 @@ export default function Home() {
   }, []);
 
   const fuente = useMemo(() => indexSource(source), [source]);
+
+  // Candado 1: curación de la fuente (determinística, se recalcula al cambiar el texto)
+  const curacion = useMemo(() => {
+    if (source.trim().length < 500) return null;
+    return { clasif: clasificarDocumento(source), tensiones: detectarTensiones(source) };
+  }, [source]);
 
   // ---------- Entrada ----------
   async function loadSample(id: string) {
@@ -432,8 +439,50 @@ export default function Home() {
                       />
                     </div>
                   )}
+                  {curacion && (
+                    <div className="curacion">
+                      <div className="row" style={{ gap: 8 }}>
+                        <b>Curación de la fuente</b>
+                        <span className="spacer" />
+                        <span className={"chip " + (curacion.clasif.bloquea ? "bad" : "ok")}>
+                          {curacion.clasif.bloquea ? "✗ " : "✓ "}
+                          {curacion.clasif.etiqueta}
+                        </span>
+                      </div>
+                      <p className="small" style={{ margin: "6px 0 0" }}>{curacion.clasif.razon}</p>
+                      {curacion.clasif.bloquea && (
+                        <div className="alert bad small" style={{ marginTop: 8 }}>
+                          Generación bloqueada: solo se resumen pólizas (condiciones generales y particulares). Carga el documento contractual.
+                        </div>
+                      )}
+                      <details className="small" style={{ marginTop: 6 }}>
+                        <summary>
+                          Señales: {curacion.clasif.senalesContractuales.length} contractuales · {curacion.clasif.senalesComerciales.length} comerciales
+                        </summary>
+                        <ul style={{ margin: "6px 0 0", paddingLeft: 18 }}>
+                          {[...curacion.clasif.senalesContractuales.map((s) => ({ ...s, t: "contrato" })), ...curacion.clasif.senalesComerciales.map((s) => ({ ...s, t: "comercial" }))].map((s, k) => (
+                            <li key={k}>
+                              <b>{s.nombre}</b> <span className="muted">({s.t})</span>: <i>«{s.cita.slice(0, 140)}{s.cita.length > 140 ? "…" : ""}»</i>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                      {curacion.tensiones.length > 0 && (
+                        <div className="alert warn small" style={{ marginTop: 8 }}>
+                          <b>Tensión a revisar por Legal ({curacion.tensiones.length}):</b>
+                          {curacion.tensiones.map((t, k) => (
+                            <div key={k} style={{ marginTop: 4 }}>
+                              Ofrece: <i>«{t.cubre}»</i>
+                              <br />
+                              Excluye: <i>«{t.excluye}»</i>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+                  )}
                   <div className="row">
-                    <button className="btn primary" onClick={generate} disabled={!source.trim()}>
+                    <button className="btn primary" onClick={generate} disabled={!source.trim() || !!curacion?.clasif.bloquea}>
                       Generar resumen claro
                     </button>
                     {sampleId && (

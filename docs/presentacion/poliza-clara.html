@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Póliza Clara · Planteamiento</title>
+<!-- Tipografías (Google Fonts). La tipografía de marca de Pacífico (Foco) no es pública;
+     se usa Instrument Serif (títulos), Newsreader (texto legal), Geist (cuerpo) y Geist Mono (etiquetas). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===========================================
+   TEMA: "PÓLIZA ANOTADA" CON LA PALETA DE PACÍFICO
+   Colores tomados de los tokens del sitio pacifico.com.pe.
+   Cambia estas variables para cambiar todo el look.
+   =========================================== */
+:root{
+  --stage-bg:#004C66;          /* fondo fuera del lienzo (azul profundo) */
+  --slide-bg:#F6F8F8;          /* papel */
+  --paper:#F6F8F8;
+  --paper-2:#FFFFFF;
+  --ink:#2F373C;               /* texto principal */
+  --ink-2:#545E62;             /* texto secundario */
+  --muted:#65737B;             /* texto terciario */
+  --blue:#0080AA;              /* azul de marca (títulos) */
+  --cyan:#0099CC;              /* cian de interacción */
+  --deep:#004C66;              /* azul profundo */
+  --cyan-light:#E8F9FF;        /* superficie celeste */
+  --marker:#AADDEE;            /* resaltador */
+  --magenta:#E02667;           /* acento secundario: tensiones, alertas */
+  --success:#1B8D45;
+  --warn:#DE5027;
+  --line:#C9D6DA;
+  --rule:rgba(0,128,170,.07);
+
+  --font-display:'Instrument Serif',Georgia,serif;
+  --font-legal:'Newsreader',Georgia,serif;
+  --font-body:'Geist',Arial,sans-serif;
+  --font-mono:'Geist Mono','Courier New',monospace;
+
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+
+/* ===========================================
+   BASE + FIXED 16:9 STAGE (viewport-base.css, completo)
+   =========================================== */
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-viewport{position:fixed;inset:0;overflow:hidden;background:var(--stage-bg,#000)}
+.deck-stage{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:hidden;transform-origin:0 0;background:var(--slide-bg,#fff)}
+.slide{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;display:block;visibility:hidden;opacity:0;pointer-events:none;background:var(--slide-bg,#fff)}
+.slide.active,.slide.visible{visibility:visible;opacity:1;pointer-events:auto;z-index:1}
+img,video,canvas,svg{max-width:100%;max-height:100%}
+.deck-controls{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:1000}
+@media print{
+  html,body{width:1920px;height:auto;overflow:visible;background:#fff}
+  .deck-viewport{position:static;overflow:visible;background:#fff}
+  .deck-stage{position:static;width:auto;height:auto;transform:none!important;background:none}
+  .slide{position:relative;display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;width:1920px;height:1080px;break-after:page;page-break-after:always}
+  .slide:last-child{break-after:auto;page-break-after:auto}
+  .deck-controls{display:none!important}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.2s!important}}
+
+/* ===========================================
+   PAPEL: renglones + línea de margen (firma visual)
+   =========================================== */
+.slide{font-family:var(--font-body);color:var(--ink)}
+.ruled{position:absolute;inset:0;background-image:linear-gradient(var(--rule) 1px,transparent 1px);background-size:100% 48px;background-position:0 24px;pointer-events:none}
+.margin-line{position:absolute;top:0;bottom:0;left:110px;width:2px;background:rgba(224,38,103,.28);pointer-events:none}
+.slide.dark{background:var(--deep);color:#EAF6FA}
+.slide.dark .ruled{background-image:linear-gradient(rgba(170,221,238,.07) 1px,transparent 1px)}
+.slide.dark .margin-line{background:rgba(170,221,238,.25)}
+
+/* ===========================================
+   CROMO: encabezado y pie de cada lámina
+   =========================================== */
+.chrome{position:absolute;left:170px;right:140px;display:flex;justify-content:space-between;align-items:center;font:500 20px/1 var(--font-mono);letter-spacing:3px;text-transform:uppercase}
+.chrome.top{top:64px;color:var(--blue)}
+.chrome.top .brand{color:var(--muted)}
+.chrome.bot{bottom:52px;color:var(--muted);letter-spacing:1px;text-transform:none;font-size:20px}
+.dark .chrome.top{color:var(--marker)}
+.dark .chrome.top .brand,.dark .chrome.bot{color:#9CC3D1}
+
+/* ===========================================
+   TÍTULO DE LÁMINA Y ZONA DE CONTENIDO
+   =========================================== */
+.title{position:absolute;left:166px;top:112px;width:1600px;font:400 76px/1.04 var(--font-display);letter-spacing:-1px;color:var(--ink)}
+.title em{font-style:italic;color:var(--blue)}
+.dark .title{color:#F6F8F8}.dark .title em{color:var(--marker)}
+.body{position:absolute;left:170px;top:250px;width:1610px;height:690px;display:flex;flex-direction:column;gap:28px}
+
+/* ===========================================
+   COMPONENTES
+   =========================================== */
+.label{font:600 20px/1.2 var(--font-mono);letter-spacing:2px;text-transform:uppercase;color:var(--blue)}
+.label.mag{color:var(--magenta)}
+.label.ok{color:var(--success)}
+p,li{font-size:26px;line-height:1.42}
+.muted{color:var(--ink-2)}
+.small{font-size:22px;line-height:1.4;color:var(--muted)}
+b{font-weight:600;color:var(--ink)}
+.dark b{color:#fff}
+
+/* Tarjeta "nota" con sombra dura: lo importante */
+.note{background:var(--paper-2);border:2px solid var(--ink);box-shadow:8px 8px 0 var(--deep);padding:26px 30px;display:flex;flex-direction:column;gap:10px}
+/* Tarjeta suave: contexto */
+.soft{background:rgba(255,255,255,.78);border:1.5px solid var(--line);padding:22px 26px;display:flex;flex-direction:column;gap:8px}
+.soft h3,.note h3{font:600 30px/1.2 var(--font-body);color:var(--ink)}
+.soft p,.note p{font-size:24px;color:var(--ink-2)}
+/* Banda de afirmación en azul profundo */
+.statement{background:var(--deep);color:#EAF6FA;padding:26px 34px;border-left:10px solid var(--marker)}
+.statement p{font-size:27px;color:#EAF6FA}
+.statement b{color:#fff}
+/* Texto legal citado */
+.legal{font:400 24px/1.5 var(--font-legal);color:var(--ink-2)}
+.legal .art{font-weight:500;color:var(--ink);letter-spacing:.5px}
+/* Resaltador animado (se dibuja al entrar la lámina) */
+.hl{background:linear-gradient(var(--marker),var(--marker)) no-repeat 0 88%/0% 72%;color:var(--ink);transition:background-size 1s .6s var(--ease)}
+.hl.mag{background-image:linear-gradient(rgba(224,38,103,.22),rgba(224,38,103,.22))}
+.slide.visible .hl{background-size:100% 72%}
+.sup{font:600 16px var(--font-mono);color:var(--blue);vertical-align:super}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.row{display:flex;gap:24px}
+
+/* Tablas de lectura */
+.tbl{width:100%;border-collapse:collapse;font-size:23px}
+.tbl th{font:600 18px/1.2 var(--font-mono);letter-spacing:2px;text-transform:uppercase;color:var(--blue);text-align:left;padding:0 18px 14px 0;border-bottom:2px solid var(--ink)}
+.tbl td{padding:15px 18px 15px 0;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.35;color:var(--ink-2)}
+.tbl td:first-child{color:var(--ink);font-weight:500}
+.ph{font-family:var(--font-mono);color:var(--magenta);font-size:21px}
+
+/* Pasos con flecha */
+.flow{display:flex;align-items:stretch}
+.flow .step{flex:1;background:var(--paper-2);border:1.5px solid var(--line);padding:20px 22px;display:flex;flex-direction:column;gap:6px}
+.flow .step .n{font:600 18px var(--font-mono);color:var(--blue);letter-spacing:2px}
+.flow .step h4{font:600 26px/1.2 var(--font-body);color:var(--ink)}
+.flow .step p{font-size:22px;line-height:1.35;color:var(--ink-2)}
+.flow .step.gate{background:#FEF5EE;border:2px solid var(--warn)}
+.flow .step.gate .n{color:var(--warn)}
+.flow .step.core{background:var(--cyan-light);border:2px solid var(--blue)}
+.flow .arrow{width:44px;display:flex;align-items:center;justify-content:center;font:500 30px var(--font-mono);color:var(--cyan)}
+
+/* ===========================================
+   LÍNEA DE TIEMPO DEL CLIENTE (lámina 2)
+   =========================================== */
+.journey{position:relative;width:1610px;height:220px;flex:0 0 auto}
+.jtrack{position:absolute;left:0;top:0}
+.jt{position:absolute;top:8px;font:600 20px var(--font-mono);color:var(--blue);letter-spacing:1px}
+.jt.mag{color:var(--magenta)}
+.jgap{position:absolute;left:640px;top:28px;width:820px;text-align:center;font:italic 400 24px var(--font-legal);color:var(--magenta)}
+.jc{position:absolute;top:106px;width:250px;display:flex;flex-direction:column;gap:4px}
+.jc b{font:600 25px/1.2 var(--font-body);color:var(--ink)}
+.jc span{font-size:21px;line-height:1.3;color:var(--ink-2)}
+.jc.right{text-align:right;width:330px}
+.jdash{stroke-dashoffset:300;transition:stroke-dashoffset 1.6s .5s linear}
+.slide.visible .jdash{stroke-dashoffset:0}
+
+/* ===========================================
+   DIAGRAMA DE CARRILES (lámina 5)
+   Carril A: automático (código + IA). Carril B: personas (Legal).
+   =========================================== */
+.lanes{position:relative;width:1610px;height:370px;flex:0 0 auto}
+.lane{position:absolute;left:0;width:1610px;height:170px;border:1.5px solid var(--line)}
+.lane.a{top:0;background:rgba(232,249,255,.55)}
+.lane.b{top:200px;background:rgba(254,245,238,.7);border-color:#F2C7B3}
+.lane-l{position:absolute;left:18px;width:140px;font:600 17px/1.35 var(--font-mono);letter-spacing:2px;text-transform:uppercase}
+.lane-l.a{top:20px;color:var(--blue)}.lane-l.b{top:220px;color:var(--warn)}
+.lbox{position:absolute;width:210px;padding:12px 16px;background:#fff;border:2px solid var(--blue);display:flex;flex-direction:column;gap:4px}
+.lbox .k{font:600 15px var(--font-mono);letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}
+.lbox b{font:600 22px/1.15 var(--font-body);color:var(--ink)}
+.lbox span{font-size:17px;line-height:1.3;color:var(--ink-2)}
+.lbox.ia{background:var(--cyan-light)}
+.lbox.gate{border-color:var(--warn);box-shadow:6px 6px 0 var(--warn)}
+.lbox.gate .k{color:var(--warn)}
+.lanes svg{position:absolute;left:0;top:0;pointer-events:none}
+.ret{position:absolute;left:747px;top:210px;width:300px;text-align:center;white-space:nowrap;font:600 16px var(--font-mono);color:var(--magenta);letter-spacing:1px;background:var(--paper);padding:0 6px}
+.lanes-side .soft{padding:16px 22px}
+.lanes-side .soft p{font-size:21px;line-height:1.38}
+
+/* Números grandes */
+.big{font:400 92px/1 var(--font-display);color:var(--blue);letter-spacing:-1px}
+.dark .big{color:var(--marker)}
+
+/* Listas ✓ / ✗ */
+.ticks{list-style:none;display:flex;flex-direction:column;gap:16px}
+.ticks li{display:grid;grid-template-columns:44px 1fr;font-size:24px;line-height:1.38;color:var(--ink-2)}
+.ticks li .m{font:700 26px var(--font-mono)}
+.ticks.yes .m{color:var(--success)}.ticks.no .m{color:var(--magenta)}
+.ticks li b{display:block;font-size:25px}
+.ticks.inline li b{display:inline;font-size:inherit}
+
+/* ===========================================
+   ANIMACIÓN DE ENTRADA (se activa con .visible)
+   =========================================== */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease);transition-delay:calc(var(--i,0) * 110ms + 120ms)}
+.slide.visible .reveal{opacity:1;transform:none}
+
+/* ===========================================
+   PORTADA
+   =========================================== */
+.cover .legal-col{position:absolute;left:170px;top:190px;width:780px;font:400 25px/48px var(--font-legal);color:#7A858A}
+.cover .wire{position:absolute;left:968px;top:470px;height:2px;width:0;background:var(--blue);transition:width .6s 1.7s var(--ease)}
+.cover .dot{position:absolute;left:958px;top:463px;width:16px;height:16px;border-radius:50%;background:var(--blue);opacity:0;transition:opacity .3s 1.6s}
+.cover.visible .wire{width:200px}.cover.visible .dot{opacity:1}
+.cover .eyebrow{position:absolute;left:1190px;top:190px;font:500 22px var(--font-mono);letter-spacing:4px;text-transform:uppercase;color:var(--blue)}
+.cover h1{position:absolute;left:1182px;top:236px;font:400 148px/.92 var(--font-display);color:var(--ink);letter-spacing:-3px}
+.cover h1 em{font-style:italic;color:var(--blue)}
+.cover .plain{position:absolute;left:1190px;top:420px;width:600px}
+.cover .plain p{font:500 30px/1.4 var(--font-body);color:var(--ink)}
+.cover .plain small{display:block;margin-top:14px;font:500 20px var(--font-mono);color:var(--success);letter-spacing:1px}
+.cover .sub{position:absolute;left:1190px;top:720px;width:600px;font-size:28px;line-height:1.45;color:var(--ink-2)}
+
+/* ===========================================
+   MAQUETA DEL DOCUMENTO DEL CLIENTE (lámina 7)
+   =========================================== */
+.doc{width:640px;background:#fff;border:2px solid var(--ink);box-shadow:8px 8px 0 var(--deep);overflow:hidden}
+.doc .hd{background:var(--blue);color:#fff;padding:20px 26px}
+.doc .hd .k{font:500 17px var(--font-mono);letter-spacing:2px;opacity:.85;text-transform:uppercase}
+.doc .hd h4{font:400 40px/1.1 var(--font-display);margin-top:6px}
+.doc .hd p{font-size:20px;opacity:.95;margin-top:4px}
+.doc .sec{padding:14px 26px;border-bottom:1px solid #E7EBED}
+.doc .sec .t{font:600 22px var(--font-body);color:var(--ink);margin-bottom:4px}
+.doc .sec p{font-size:20px;line-height:1.38;color:var(--ink-2)}
+.doc .sec .cite{font:500 16px var(--font-mono);color:var(--blue);margin-top:6px}
+.doc .steps{display:flex;gap:10px;margin-top:6px}
+.doc .steps span{flex:1;background:var(--cyan-light);border:1px solid var(--marker);font-size:18px;line-height:1.3;padding:8px 10px;color:var(--ink)}
+.doc .steps span i{font:700 16px var(--font-mono);color:var(--blue);font-style:normal;display:block}
+.doc .ft{padding:12px 26px;font-size:16px;color:var(--muted);background:#F9FAFB}
+.demo-frame{flex:1;border:3px dashed var(--cyan);background:repeating-linear-gradient(-45deg,rgba(0,153,204,.05) 0 18px,transparent 18px 36px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px}
+.demo-frame .play{width:96px;height:96px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center}
+.demo-frame .play::after{content:"";border-left:30px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent;margin-left:8px}
+
+/* ===========================================
+   EDICIÓN EN EL NAVEGADOR (tecla E)
+   =========================================== */
+.edit-hotzone{position:fixed;top:0;left:0;width:80px;height:80px;z-index:10000;cursor:pointer}
+.edit-toggle{position:fixed;top:16px;left:16px;z-index:10001;border:0;border-radius:8px;padding:10px 14px;font:600 14px var(--font-mono);background:#fff;color:var(--deep);box-shadow:0 4px 16px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s ease}
+.edit-toggle.show,.edit-toggle.active{opacity:1;pointer-events:auto}
+.edit-toggle.active{background:var(--magenta);color:#fff}
+body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);outline-offset:4px}
+.deck-controls{font:500 14px var(--font-mono);color:#CFE8F0;letter-spacing:1px;opacity:0;transition:opacity .4s;background:rgba(0,76,102,.85);padding:6px 12px;border-radius:6px}
+.deck-controls.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="edit-hotzone" aria-hidden="true"></div>
+<button class="edit-toggle" id="editToggle" title="Modo edición (E)">EDITAR · E</button>
+
+<div class="deck-viewport">
+<main class="deck-stage" id="deckStage">
+
+<!-- =========================================================
+     01 · PORTADA
+     ========================================================= -->
+<section class="slide cover active" aria-label="Portada">
+  <div class="ruled"></div><div class="margin-line"></div>
+  <div class="legal-col reveal">
+    <span class="art" style="font-weight:500;color:var(--ink);letter-spacing:1px">ARTÍCULO 5.- EXCLUSIONES.</span> Sin perjuicio de lo establecido en el numeral 4.3 del presente condicionado, LA COMPAÑÍA no será responsable por las pérdidas o daños que sufra el EQUIPO ASEGURADO cuando <span class="hl">la sustracción se produzca sin mediar violencia física o amenaza inminente contra el ASEGURADO</span><span class="sup">¹</span>, ni por el extravío, olvido o abandono del mismo en lugares públicos o privados, conforme a las definiciones del Artículo 2.
+  </div>
+  <div class="dot"></div><div class="wire"></div>
+  <div class="eyebrow reveal">Seguros Embebidos · IA e Innovación</div>
+  <h1 class="reveal" style="--i:1">Póliza <em>Clara</em></h1>
+  <div class="plain note reveal" style="--i:6">
+    <p>Si te roban el celular sin violencia, el seguro no lo cubre.</p>
+    <small>✓ ¹ Cita literal verificada · Art. 5</small>
+  </div>
+  <p class="sub reveal" style="--i:8">De 40 páginas legales a un documento que el cliente entiende, en minutos, a escala y sin perder rigor: <b>la IA redacta, la cláusula manda, Legal firma.</b></p>
+  <div class="chrome bot"><span>Planteamiento y prototipo · Omar [Apellido] · 26 nov 2026</span><span>01 / 10</span></div>
+  <!-- Nota del orador: abrir con la tesis. El reto tiene dos dolores; muestro cómo se resuelven ambos y por qué el interno es el que limita la escala. Texto legal de ejemplo ilustrativo. -->
+</section>
+
+<!-- =========================================================
+     02 · EL NEGOCIO Y LOS DOS DOLORES
+     ========================================================= -->
+<section class="slide" aria-label="El problema">
+  <div class="ruled"></div><div class="margin-line"></div>
+  <div class="chrome top"><span>01 · Entender el problema</span><span class="brand">Póliza Clara</span></div>
+  <h2 class="title reveal">En embebidos, el seguro se compra <em>sin buscarlo</em></h2>
+  <div class="body">
+    <!-- Línea de tiempo del cliente: el tramo punteado (meses) es el problema -->
+    <div class="journey reveal" style="--i:1">
+      <svg class="jtrack" viewBox="0 0 1610 200" width="1610" height="200" aria-label="Recorrido del cliente: compra, acepta el seguro, recibe la póliza y meses después ocurre el siniestro">
+        <line x1="34" y1="70" x2="574" y2="70" stroke="#0080AA" stroke-width="5" stroke-linecap="round"/>
+        <line class="jdash" x1="600" y1="70" x2="1520" y2="70" stroke="#E02667" stroke-width="4" stroke-dasharray="2 14" stroke-linecap="round"/>
+        <circle cx="34" cy="70" r="15" fill="#0080AA" stroke="#F6F8F8" stroke-width="6"/>
+        <circle cx="304" cy="70" r="15" fill="#0080AA" stroke="#F6F8F8" stroke-width="6"/>
+        <circle cx="574" cy="70" r="15" fill="#0080AA" stroke="#F6F8F8" stroke-width="6"/>
+        <circle cx="1556" cy="70" r="30" fill="#E02667"/>
+        <text x="1556" y="81" text-anchor="middle" font-family="Instrument Serif, Georgia, serif" font-size="34" fill="#fff">?</text>
+      </svg>
+      <span class="jt" style="left:16px">0 s</span>
+      <span class="jt" style="left:286px">+ 3 s</span>
+      <span class="jt" style="left:556px">+ 1 día</span>
+      <span class="jt mag" style="right:6px;text-align:right">+ meses</span>
+      <span class="jgap">Nadie lee las 40 páginas · meses después</span>
+      <div class="jc" style="left:16px"><b>Compra en el socio</b><span>Celular, pasaje o cuenta</span></div>
+      <div class="jc" style="left:286px"><b>Acepta el seguro</b><span>En el checkout, sin buscar</span></div>
+      <div class="jc" style="left:556px"><b>Recibe la póliza</b><span>20 a 40 páginas legales</span></div>
+      <div class="jc right" style="right:0"><b style="color:var(--magenta)">El siniestro</b><span>«¿Esto me cubre? ¿Qué hago?»</span></div>
+    </div>
+    <div class="grid2 reveal" style="--i:2">
+      <div class="soft"><span class="label">Dolor 1 · El cliente</span><h3>No sabe qué le cubre, qué no ni qué hacer</h3><p>Se entera tarde: reclamos, desconfianza y un seguro que no cumple su propósito. El socio también paga, en reputación.</p></div>
+      <div class="soft"><span class="label">Dolor 2 · El equipo interno</span><h3>Semanas por cada versión clara</h3><p>Idas y vueltas entre Legal, Marketing y Diseño, repetidas por producto y por socio. La SBS exige claridad; Legal no puede ceder precisión.</p></div>
+    </div>
+    <div class="statement reveal" style="--i:3">
+      <p><b>¿A quién le duele más?</b> Al cliente, primero. Pero el dolor que <b>limita la escala</b> es el interno: mientras cada versión clara cueste semanas, nunca habrá una para cada producto y socio. La causa común: <b>no existe una fuente única, vigente y validada de cada póliza.</b></p>
+    </div>
+  </div>
+  <div class="chrome bot"><span>Planteamiento · Póliza Clara</span><span>02 / 10</span></div>
+</section>
+
+<!-- =========================================================
+     03 · EVIDENCIA: TRES PÓLIZAS PÚBLICAS
+     ========================================================= -->
+<section class="slide" aria-label="Evidencia">
+  <div class="ruled"></div><div class="margin-line"></div>
+  <div class="chrome top"><span>01 · Lo que encontré en tres pólizas públicas</span><span class="brand">Póliza Clara</span></div>
+  <h2 class="title reveal">Tres productos, <em>tres documentos distintos</em></h2>
+  <div class="body">
+    <div class="grid3 reveal" style="--i:1">
+      <div class="soft"><span class="label">Celu Seguro · 17 págs.</span><h3>Paquete completo</h3><p>Carta, resumen, condiciones generales y particulares, solicitud y certificado.</p><p style="color:var(--warn);font-weight:500">⚠ Datos personales que viajarían al modelo.</p></div>
+      <div class="soft"><span class="label">Viajero Seguro · 13 págs.</span><h3>Solo el condicionado</h3><p>Versión «para landing», sin condiciones particulares completas.</p><p style="color:var(--warn);font-weight:500">⚠ ¿Es la versión vigente? Nadie lo garantiza.</p></div>
+      <div class="soft"><span class="label">Protección de Tarjeta · 4 págs.</span><h3>Ficha comercial, no la póliza</h3><p>«Priman los términos y condiciones establecidos en la póliza de seguros».</p><p style="color:var(--warn);font-weight:500">⚠ Se resumiría marketing como contrato.</p></div>
+    </div>
+    <div class="note reveal" style="--i:2">
+      <span class="label mag">Tensión a revisar por Legal · ficha de tarjeta</span>
+      <div class="grid2" style="gap:40px">
+        <p class="legal">Beneficio: «Cobertura ante uso indebido de las tarjetas por <span class="hl mag">fraude, incluyendo el "cambiazo"</span>».</p>
+        <p class="legal">Exclusión: «<span class="hl mag">Fraude o estafa de cualquier tipo</span>, como el uso no autorizado […] a través de Internet».</p>
+      </div>
+      <p class="small">Un control automático detecta la tensión antes de que el texto llegue al cliente. No es un error a señalar, sino una decisión que corresponde a Legal.</p>
+    </div>
+    <div class="statement reveal" style="--i:3"><p><b>Sin curación, la IA resume rápido el documento equivocado.</b> Por eso la solución empieza antes del modelo.</p></div>
+  </div>
+  <div class="chrome bot"><span>Fuente: documentos públicos de producto · los PDF originales no se publican</span><span>03 / 10</span></div>
+</section>
+
+<!-- =========================================================
+     04 · CRITERIO: QUÉ HICE, QUÉ NO Y POR QUÉ
+     ========================================================= -->
+<section class="slide" aria-label="Criterio">
+  <div class="ruled"></div><div class="margin-line"></div>
+  <div class="chrome top"><span>02 · Propuesta y criterio</span><span class="brand">Póliza Clara</span></div>
+  <h2 class="title reveal">Qué decidí hacer, <em>qué no</em> y por qué</h2>
+  <div class="body">
+    <div class="grid2 reveal" style="--i:1;gap:56px">
+      <div>
+        <p class="label ok" style="margin-bottom:18px">✓ Decidí hacer</p>
+        <ul class="ticks yes">
+          <li><span class="m">✓</span><span><b>Anclar cada frase a su cláusula literal</b>Legal no puede firmar lo que no puede verificar.</span></li>
+          <li><span class="m">✓</span><span><b>Validar con código, sin IA</b>El rigor no debe depender del modelo que se use.</span></li>
+          <li><span class="m">✓</span><span><b>Curar la fuente antes de generar</b>Las tres pólizas públicas lo exigieron.</span></li>
+          <li><span class="m">✓</span><span><b>Plantilla por socio, hecha una vez</b>Diseño y Marketing dejan de trabajar por documento.</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label mag" style="margin-bottom:18px">✗ Decidí no hacer (todavía)</p>
+        <ul class="ticks no">
+          <li><span class="m">✗</span><span><b>Chatbot para el cliente</b>Responde en vivo sin revisión de Legal: otro producto, más riesgo.</span></li>
+          <li><span class="m">✗</span><span><b>Multiusuario y auditoría persistente</b>Sería ambicioso a medias en 48 horas; va en la etapa 2.</span></li>
+          <li><span class="m">✗</span><span><b>Entrenar un modelo propio</b>El valor está en el proceso y el control, no en el modelo.</span></li>
+          <li><span class="m">✗</span><span><b>Prometer «de semanas a horas»</b>Sin línea base, es la hipótesis que el piloto debe medir.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="statement reveal" style="--i:2">
+      <p><b>¿Por qué esta y no otra?</b> Seguir a mano no escala; un «resumen con ChatGPT» es rápido pero nadie puede firmar lo que no puede verificar. Esta es la única opción que separa lo que la IA hace bien (redactar claro) de lo que solo una persona puede hacer (firmar).</p>
+    </div>
+    <div class="soft reveal" style="--i:3;flex-direction:row;align-items:center;gap:36px">
+      <div style="flex:0 0 auto"><p class="big" style="font-size:80px">8,0</p></div>
+      <p style="font-size:23px;color:var(--ink-2)">Puse a prueba la decisión con un <b>consejo de asesores simulados</b> (perfiles de Bezos, Buffett, Wickman y Musk, construidos desde su obra pública): <b>8,0/10</b> para el pipeline mínimo demostrable, frente a <b>4,9</b> de solo simplificar y <b>1,3</b> del pipeline completo.</p>
+    </div>
+  </div>
+  <div class="chrome bot"><span>Planteamiento · Póliza Clara</span><span>04 / 10</span></div>
+</section>
+
+<!-- =========================================================
+     05 · ARQUITECTURA
+     ========================================================= -->
+<section class="slide" aria-label="Arquitectura">
+  <div class="ruled"></div><div class="margin-line"></div>
+  <div class="chrome top"><span>03 · Arquitectura a alto nivel</span><span class="brand">Póliza Clara</span></div>
+  <h2 class="title reveal">Un pipeline con <em>dos candados humanos</em></h2>
+  <div class="body">
+    <!-- Diagrama de carriles: el flujo baja al carril de Legal en los dos candados -->
+    <div class="lanes reveal" style="--i:1">
+      <div class="lane a"></div><div class="lane b"></div>
+      <span class="lane-l a">Automático<br>código + IA</span>
+      <span class="lane-l b">Personas<br>Legal</span>
+      <svg viewBox="0 0 1610 370" width="1610" height="370" aria-label="Flujo: curación, validación de Legal, simplificación, validador, aprobación de Legal y publicación">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0099CC"/></marker>
+        <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E02667"/></marker></defs>
+        <g fill="none" stroke="#0099CC" stroke-width="3" marker-end="url(#ah)">
+          <path d="M390 80 H407 V285 H421"/>
+          <path d="M635 285 H652 V80 H666"/>
+          <path d="M880 80 H911"/>
+          <path d="M1125 80 H1142 V285 H1156"/>
+          <path d="M1370 285 H1385 V80 H1396"/>
+        </g>
+        <path d="M1020 140 C1020 205 775 205 775 142" fill="none" stroke="#E02667" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#ahm)"/>
+      </svg>
+      <div class="lbox ia" style="left:180px;top:16px"><span class="k">01 · Curación</span><b>PDF a Markdown</b><span>ID por cláusula, tipo, datos personales y completitud</span></div>
+      <div class="lbox gate" style="left:425px;top:216px"><span class="k">02 · Candado</span><b>Fuente validada</b><span>Legal confirma la versión vigente</span></div>
+      <div class="lbox ia" style="left:670px;top:16px"><span class="k">03 · IA</span><b>Simplificación</b><span>Esquema fijo; cada frase trae su cita</span></div>
+      <div class="lbox" style="left:915px;top:16px"><span class="k">04 · Código</span><b>Validador sin IA</b><span>Cita literal, cifras y artículos</span></div>
+      <div class="lbox gate" style="left:1160px;top:216px"><span class="k">05 · Candado</span><b>Aprobación</b><span>Legal firma; nada se publica sin firma</span></div>
+      <div class="lbox ia" style="left:1400px;top:16px"><span class="k">06 · Salida</span><b>Publicación</b><span>HTML o PDF con la marca del socio</span></div>
+      <span class="ret">↺ sin verificar: se bloquea</span>
+    </div>
+    <div class="grid3 lanes-side reveal" style="--i:2">
+      <div class="soft"><span class="label">Datos</span><p>Catálogo por producto, versión, registro SBS, socio y estado. La póliza se trata como dato, nunca como instrucción.</p></div>
+      <div class="soft"><span class="label">Linaje</span><p>Cada frase publicada apunta a su cláusula y a la huella SHA-256 de la fuente aprobada.</p></div>
+      <div class="soft"><span class="label">Modelos</span><p>Proveedor configurable: hoy Azure OpenAI gpt-4.1-mini, temperatura 0. Se cambia sin tocar el control.</p></div>
+    </div>
+    <div class="note reveal" style="--i:3;flex-direction:row;align-items:center;gap:22px;flex-wrap:wrap">
+      <span class="label" style="margin-right:6px">Ciclo de vida</span>
+      <span style="font-size:23px">Recibido</span><span style="color:var(--cyan)">→</span>
+      <span style="font-size:23px">Curado</span><span style="color:var(--cyan)">→</span>
+      <span style="font-size:23px;color:var(--warn);font-weight:600">Fuente validada</span><span style="color:var(--cyan)">→</span>
+      <span style="font-size:23px">Borrador IA</span><span style="color:var(--cyan)">→</span>
+      <span style="font-size:23px;color:var(--warn);font-weight:600">Aprobado</span><span style="color:var(--cyan)">→</span>
+      <span style="font-size:23px">Publicado</span><span style="color:var(--cyan)">→</span>
+      <span style="font-size:23px;color:var(--muted)">Obsoleto</span>
+    </div>
+  </div>
+  <div class="chrome bot"><span>Carril naranja: decisión humana obligatoria · Carril celeste: automático</span><span>05 / 10</span></div>
+</section>
+
+<!-- =========================================================
+     06 · RIESGO LEGAL Y REGULATORIO
+     ========================================================= -->
+<section class="slide" aria-label="Riesgos">
+  <div class="ruled"></div><div class="margin-line"></div>
+  <div class="chrome top"><span>04 · Riesgo legal y regulatorio de la IA</span><span class="brand">Póliza Clara</span></div>
+  <h2 class="title reveal">Que el documento nunca diga <em>algo distinto</em> a la póliza</h2>
+  <div class="body" style="flex-direction:row;gap:48px">
+    <div class="reveal" style="--i:1;width:1000px">
+      <table class="tbl">
+        <tr><th style="width:40%">Riesgo</th><th>Control</th></tr>
+        <tr><td>Dice algo distinto o cambia una cifra</td><td>Cita literal por frase; cada cifra debe estar en su cita.</td></tr>
+        <tr><td>Omite una exclusión</td><td>Sección obligatoria y artículos no reflejados a la vista de Legal.</td></tr>
+        <tr><td>Fuente equivocada o desfasada</td><td>Clasificación, candado de Legal y huella SHA-256.</td></tr>
+        <tr><td>Datos personales al modelo</td><td>Anonimización antes de cualquier llamada; sin entrenamiento con datos.</td></tr>
+        <tr><td>Texto con instrucciones ocultas</td><td>La póliza es dato, no instrucción; salida con esquema estricto.</td></tr>
+        <tr><td>Paráfrasis imprecisa</td><td>Verde = la cita existe. La fidelidad la garantiza la firma de Legal.</td></tr>
+      </table>
+    </div>
+    <div class="reveal" style="--i:2;width:562px;display:flex;flex-direction:column;gap:22px">
+      <div class="note">
+        <span class="label">Legal</span>
+        <p>Valida la fuente, firma el <b>contrato de simplificación</b> (qué se parafrasea, qué va literal, glosario) y aprueba cada resumen. No puede aprobar con citas sin verificar.</p>
+      </div>
+      <div class="note">
+        <span class="label">Cumplimiento</span>
+        <p>Audita una muestra mensual y recibe las tensiones entre material comercial y contrato.</p>
+      </div>
+      <p class="small">Marco: Ley del Contrato de Seguro (29946), Reglamento de Conducta de Mercado de la SBS y Ley de Protección de Datos Personales (29733).</p>
+    </div>
+  </div>
+  <div class="chrome bot"><span>Probado: una cita inventada nunca sale como verificada</span><span>06 / 10</span></div>
+</section>
+
+<!-- =========================================================
+     07 · PROTOTIPO: LO QUE VE EL CLIENTE + DEMO
+     ========================================================= -->
+<section class="slide" aria-label="Prototipo">
+  <div class="ruled"></div><div class="margin-line"></div>
+  <div class="chrome top"><span>05 · El prototipo</span><span class="brand">Póliza Clara</span></div>
+  <h2 class="title reveal">Lo que ve el cliente, <em>y cómo se prueba</em></h2>
+  <div class="body" style="flex-direction:row;gap:48px">
+    <div class="doc reveal" style="--i:1;align-self:flex-start">
+      <div class="hd"><span class="k">Ofrecido con tu compra en [Socio]</span><h4>Protección de celular</h4><p>Te protege si te roban el equipo con violencia o se daña por accidente.</p></div>
+      <div class="sec"><div class="t">✅ Qué te cubre</div><p>Robo con violencia y daño accidental, hasta la suma de tu certificado.</p></div>
+      <div class="sec"><div class="t">⛔ Qué NO te cubre</div><p>Robo sin violencia, pérdida u olvido del equipo.</p><div class="cite">▸ Lo que dice tu póliza · Art. 5</div></div>
+      <div class="sec"><div class="t">🧭 Qué hacer si te pasa algo</div>
+        <div class="steps"><span><i>1</i>Bloquea tu línea</span><span><i>2</i>Denuncia el robo</span><span><i>3</i>Avisa a la aseguradora</span></div>
+      </div>
+      <div class="ft">Este resumen no reemplaza tu póliza. Aprobado por Legal · ejemplo ilustrativo</div>
+    </div>
+    <div class="reveal" style="--i:2;flex:1;display:flex;flex-direction:column;gap:24px">
+      <div class="demo-frame">
+        <div class="play"></div>
+        <p style="font:600 28px var(--font-body);color:var(--ink)">Demo en vivo · 6 minutos</p>
+        <p class="small">[Insertar video o enlace del prototipo]</p>
+      </div>
+      <div class="grid2" style="gap:20px">
+        <div class="soft"><p class="big" style="font-size:64px">30–44 s</p><p>por póliza, frente a semanas</p></div>
+        <div class="soft"><p class="big" style="font-size:64px">−82 %</p><p>palabras: de ~4.700 a 670–945</p></div>
+        <div class="soft"><p class="big" style="font-size:64px">87–100 %</p><p>frases con cita literal verificada</p></div>
+        <div class="soft"><p class="big" style="font-size:64px">0</p><p>citas inventadas aceptadas</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><span>Legibilidad INFLESZ 52–53 → 57–65 · medido en pólizas de ejemplo</span><span>07 / 10</span></div>
+</section>
+
+<!-- =========================================================
+     08 · MEDICIÓN DEL ÉXITO
+     ========================================================= -->
+<section class="slide" aria-label="Medición">
+  <div class="ruled"></div><div class="margin-line"></div>
+  <div class="chrome top"><span>06 · Cómo medir el éxito</span><span class="brand">Póliza Clara</span></div>
+  <h2 class="title reveal">Una métrica manda: <em>días de ciclo</em></h2>
+  <div class="body">
+    <table class="tbl reveal" style="--i:1">
+      <tr><th style="width:36%">Métrica</th><th style="width:12%">Dolor</th><th style="width:28%">Cómo se mide</th><th>Meta del piloto</th></tr>
+      <tr><td>Días desde que llega la póliza hasta la firma de Legal</td><td>Interno</td><td>Fechas del catálogo de estados</td><td>Línea base en semanas 1–2; meta <span class="ph">[__]</span></td></tr>
+      <tr><td>Horas de trabajo por versión, separadas de la espera</td><td>Interno</td><td>Registro de tiempo por rol</td><td><span class="ph">[__]</span> horas</td></tr>
+      <tr><td>Frases con cita verificada sin corrección</td><td>Rigor</td><td>Validador automático</td><td>95 % o más</td></tr>
+      <tr><td>Clientes que responden bien qué cubre, qué no y qué hacer</td><td>Cliente</td><td>5 preguntas: resumen frente a póliza</td><td><span class="ph">[__]</span> puntos de mejora</td></tr>
+      <tr><td>Reclamos y llamadas por «no sabía que no cubría»</td><td>Cliente</td><td>Tipificación con grupo de control</td><td>Baja sostenida</td></tr>
+      <tr><td>Socios servidos por cada versión curada</td><td>Escala</td><td>Catálogo</td><td><span class="ph">[__]</span></td></tr>
+    </table>
+    <div class="statement reveal" style="--i:2"><p><b>Sin línea base no prometo «de semanas a horas».</b> Separar tiempo de ciclo de tiempo de trabajo dice dónde está el valor: si es espera, en el contrato de simplificación y los plazos con dueño; si es trabajo, en la herramienta.</p></div>
+  </div>
+  <div class="chrome bot"><span>Planteamiento · Póliza Clara</span><span>08 / 10</span></div>
+</section>
+
+<!-- =========================================================
+     09 · ESCALAR
+     ========================================================= -->
+<section class="slide" aria-label="Escala">
+  <div class="ruled"></div><div class="margin-line"></div>
+  <div class="chrome top"><span>07 · De prototipo a producción</span><span class="brand">Póliza Clara</span></div>
+  <h2 class="title reveal">Un producto, un socio, <em>luego todos</em></h2>
+  <div class="body">
+    <div class="grid3 reveal" style="--i:1">
+      <div class="note"><span class="label">Etapa 1 · Piloto · 6 semanas</span><h3>Probar el ciclo</h3><p>1 producto y 1 socio. Contrato de simplificación firmado y línea base medida.</p><p class="small"><b>Sale cuando:</b> ciclo medido y 95 % o más de citas verificadas.</p></div>
+      <div class="soft"><span class="label">Etapa 2 · 3 meses</span><h3>Biblioteca viva</h3><p>Catálogo de versiones, diff por cláusula, roles y auditoría persistente.</p><p class="small"><b>Sale cuando:</b> una nueva versión se revisa solo en lo que cambió.</p></div>
+      <div class="soft"><span class="label">Etapa 3 · 6 meses</span><h3>Escala por socio</h3><p>Todos los productos embebidos, con el resumen en el canal del socio.</p><p class="small"><b>Sale cuando:</b> <span class="ph">[__]</span> socios por versión curada.</p></div>
+    </div>
+    <div class="grid2 reveal" style="--i:2">
+      <div class="statement" style="display:flex;flex-direction:column;gap:10px">
+        <span class="label" style="color:var(--marker)">La palanca de escala</span>
+        <p><b>1 versión curada × N socios.</b> La cláusula aprobada se reutiliza; cada socio solo cambia marca y condiciones particulares.</p>
+      </div>
+      <div class="soft">
+        <span class="label">Socios para producción</span>
+        <p>Canales que muestran el resumen al comprar (checkout, correo, app) · proveedor de IA con contrato de datos sin entrenamiento · TI y Seguridad.</p>
+      </div>
+    </div>
+  </div>
+  <div class="chrome bot"><span>Cada etapa tiene criterio de salida: no se avanza sin el número</span><span>09 / 10</span></div>
+</section>
+
+<!-- =========================================================
+     10 · LIDERAZGO DEL EQUIPO
+     ========================================================= -->
+<section class="slide dark" aria-label="Liderazgo">
+  <div class="ruled"></div><div class="margin-line"></div>
+  <div class="chrome top"><span>08 · Liderar al equipo que lo construye</span><span class="brand">Póliza Clara</span></div>
+  <h2 class="title reveal">Un equipo pequeño, <em>cada paso con dueño</em></h2>
+  <div class="body" style="justify-content:space-between">
+    <div class="grid2 reveal" style="--i:1;gap:56px">
+      <div>
+        <p class="label" style="color:var(--marker);margin-bottom:16px">El equipo</p>
+        <ul class="ticks inline" style="gap:14px">
+          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">→</span><span><b>Product Owner</b> dueño del número de ciclo</span></li>
+          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">→</span><span><b>2 ingenieros</b> de IA y backend</span></li>
+          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">→</span><span><b>Redactor de contenido</b> en lenguaje claro</span></li>
+          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">→</span><span><b>Referente de Legal</b> con tiempo asignado</span></li>
+          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">→</span><span><b>Cumplimiento</b> por muestreo · <b>Diseño</b> por plantilla</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="label" style="color:var(--marker);margin-bottom:16px">Cómo lo lideraría</p>
+        <ul class="ticks inline" style="gap:14px">
+          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">1</span><span><b>La IA propone, una persona firma.</b></span></li>
+          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">2</span><span><b>Lo que no se mide, no se promete.</b></span></li>
+          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">3</span><span><b>Un producto completo</b> antes que diez a medias.</span></li>
+          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">4</span><span><b>Legal es parte del equipo</b>, no una aprobación al final.</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="grid3 reveal" style="--i:2;gap:0">
+      <div style="border-top:3px solid var(--marker);padding:16px 24px 0 0"><span class="label" style="color:var(--marker)">Días 1–30</span><p style="color:#D7EAF0;font-size:23px">Contrato de simplificación con Legal y línea base del ciclo.</p></div>
+      <div style="border-top:3px solid var(--cyan);padding:16px 24px 0 24px"><span class="label" style="color:var(--marker)">Días 31–60</span><p style="color:#D7EAF0;font-size:23px">Piloto con 1 producto y 1 socio en producción.</p></div>
+      <div style="border-top:3px solid #6FB7D0;padding:16px 0 0 24px"><span class="label" style="color:var(--marker)">Días 61–90</span><p style="color:#D7EAF0;font-size:23px">Medir, decidir y escalar al siguiente socio.</p></div>
+    </div>
+    <div class="reveal" style="--i:3;border-top:1px solid rgba(170,221,238,.3);padding-top:22px;display:flex;justify-content:space-between;align-items:baseline">
+      <p style="font:400 40px/1.2 var(--font-display);color:#fff">Lo que pido: <em style="color:var(--marker)">un producto, un socio y una persona de Legal.</em></p>
+      <p style="font:500 20px var(--font-mono);color:#9CC3D1;letter-spacing:2px">LA IA REDACTA · LA CLÁUSULA MANDA · LEGAL FIRMA</p>
+    </div>
+  </div>
+  <div class="chrome bot"><span>Hecho con: Azure OpenAI · Next.js · Docker · Claude Code (agentes de producto, QA y consejo de asesores)</span><span>10 / 10</span></div>
+</section>
+
+</main>
+</div>
+<div class="deck-controls" id="counter" aria-live="polite"></div>
+
+<script>
+/* ===========================================
+   CONTROLADOR DE LA PRESENTACIÓN
+   Teclado (flechas, espacio, Re/Av Pág, Inicio/Fin), rueda, gestos táctiles,
+   escalado del lienzo fijo 1920×1080 y enlace directo por #número.
+   =========================================== */
+class SlidePresentation{
+  constructor(){
+    this.slides=[...document.querySelectorAll('.slide')];
+    this.stage=document.getElementById('deckStage');
+    this.counter=document.getElementById('counter');
+    this.current=0;this.locked=false;
+    this.scale();addEventListener('resize',()=>this.scale());
+    this.keys();this.wheel();this.touch();
+    const n=parseInt(location.hash.slice(1),10);
+    this.show(Number.isFinite(n)?n-1:0);
+    addEventListener('hashchange',()=>{const k=parseInt(location.hash.slice(1),10);if(Number.isFinite(k))this.show(k-1,false)});
+  }
+  scale(){const f=Math.min(innerWidth/1920,innerHeight/1080);this.stage.style.transform=`translate(${(innerWidth-1920*f)/2}px,${(innerHeight-1080*f)/2}px) scale(${f})`}
+  show(i,updateHash=true){
+    this.current=Math.max(0,Math.min(i,this.slides.length-1));
+    this.slides.forEach((s,k)=>{const on=k===this.current;s.classList.toggle('active',on);s.classList.remove('visible');if(on)requestAnimationFrame(()=>requestAnimationFrame(()=>s.classList.add('visible')))});
+    this.counter.textContent=`${this.current+1} / ${this.slides.length} · ← → para navegar · E para editar`;
+    this.counter.classList.add('show');clearTimeout(this.counterTimer);this.counterTimer=setTimeout(()=>this.counter.classList.remove('show'),2200);
+    if(updateHash)history.replaceState(null,'',`#${this.current+1}`);
+  }
+  next(){this.show(this.current+1)}prev(){this.show(this.current-1)}
+  keys(){addEventListener('keydown',e=>{
+    if(document.body.classList.contains('editing'))return;
+    if(['ArrowRight','ArrowDown',' ','PageDown'].includes(e.key)){e.preventDefault();this.next()}
+    else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();this.prev()}
+    else if(e.key==='Home')this.show(0);else if(e.key==='End')this.show(this.slides.length-1);
+  })}
+  wheel(){addEventListener('wheel',e=>{if(this.locked||document.body.classList.contains('editing'))return;this.locked=true;e.deltaY>0?this.next():this.prev();setTimeout(()=>this.locked=false,750)},{passive:true})}
+  touch(){let x=0;addEventListener('touchstart',e=>x=e.touches[0].clientX,{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>50)d<0?this.next():this.prev()},{passive:true})}
+}
+const deck=new SlidePresentation();
+
+/* ===========================================
+   EDICIÓN EN EL NAVEGADOR
+   E o el botón de la esquina superior izquierda activa la edición;
+   los cambios se guardan en este navegador; Ctrl+S descarga el HTML editado.
+   =========================================== */
+const editor={
+  isActive:false,key:'poliza-clara-edits-v1',
+  targets(){return[...document.querySelectorAll('.slide h1,.slide h2,.slide h3,.slide h4,.slide p,.slide li,.slide td,.slide .label,.slide .legal-col')]},
+  restore(){try{const saved=JSON.parse(localStorage.getItem(this.key)||'{}');this.targets().forEach((el,i)=>{if(saved[i]!=null)el.innerHTML=saved[i]})}catch(e){}},
+  save(){try{const data={};this.targets().forEach((el,i)=>data[i]=el.innerHTML);localStorage.setItem(this.key,JSON.stringify(data))}catch(e){}},
+  toggleEditMode(){
+    this.isActive=!this.isActive;document.body.classList.toggle('editing',this.isActive);
+    this.targets().forEach(el=>{if(this.isActive)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});
+    const t=document.getElementById('editToggle');t.classList.toggle('active',this.isActive);t.textContent=this.isActive?'GUARDAR · E':'EDITAR · E';
+    if(!this.isActive)this.save();
+  },
+  download(){
+    const wasActive=this.isActive;if(wasActive)this.toggleEditMode();
+    const html='<!DOCTYPE html>\n'+document.documentElement.outerHTML;
+    const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='poliza-clara.html';a.click();
+    setTimeout(()=>URL.revokeObjectURL(a.href),10000);
+  }
+};
+editor.restore();
+const editToggle=document.getElementById('editToggle'),hotzone=document.querySelector('.edit-hotzone');let hideTimeout=null;
+editToggle.addEventListener('click',()=>editor.toggleEditMode());
+hotzone.addEventListener('click',()=>editor.toggleEditMode());
+hotzone.addEventListener('mouseenter',()=>{clearTimeout(hideTimeout);editToggle.classList.add('show')});
+hotzone.addEventListener('mouseleave',()=>{hideTimeout=setTimeout(()=>{if(!editor.isActive)editToggle.classList.remove('show')},400)});
+editToggle.addEventListener('mouseenter',()=>clearTimeout(hideTimeout));
+editToggle.addEventListener('mouseleave',()=>{hideTimeout=setTimeout(()=>{if(!editor.isActive)editToggle.classList.remove('show')},400)});
+document.addEventListener('keydown',e=>{
+  if((e.key==='e'||e.key==='E')&&!e.target.getAttribute('contenteditable')){editor.toggleEditMode()}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){e.preventDefault();editor.save();editor.download()}
+});
+</script>
+</body>
+</html>
