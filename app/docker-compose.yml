@@ -1,0 +1,24 @@
+# Levanta: docker compose up --build  ->  http://localhost:3000
+# Los valores se leen del .env local en tiempo de ejecución (no se copian a la imagen)
+# y solo se pasan las variables que la app usa.
+name: poliza-clara
+services:
+  poliza-clara:
+    build: .
+    image: poliza-clara:latest
+    container_name: poliza-clara
+    ports:
+      - "3000:3000"
+    environment:
+      LLM_PROVIDER: ${LLM_PROVIDER:-}
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT:-}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL: ${OPENAI_MODEL:-}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-}
+      ACCESS_CODE: ${ACCESS_CODE:-}
+      RATE_LIMIT: ${RATE_LIMIT:-30}
+    restart: unless-stopped

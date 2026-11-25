@@ -1,0 +1,295 @@
+ANDINA PROTEGE COMPAÑÍA DE SEGUROS S.A.
+RUC N° 20999999901
+Av. Javier Prado Este N° 4500, Piso 12, Santiago de Surco, Lima, Perú
+
+SEGURO DE PROTECCIÓN DE EQUIPOS CELULARES "PROTEGE TU MÓVIL"
+COMERCIALIZADO A TRAVÉS DE TECNOMAX S.A.C. EN SU CALIDAD DE COMERCIALIZADOR
+
+CÓDIGO SBS DEL PRODUCTO: AP-EMB-CEL-0001 (FICTICIO)
+DOCUMENTO DE EJEMPLO SIN VALOR CONTRACTUAL
+
+=====================================================================
+RESUMEN DE LA PÓLIZA
+(Información mínima exigida por el Reglamento de Gestión de Conducta de Mercado del Sistema de Seguros)
+=====================================================================
+
+1. Nombre de la aseguradora: Andina Protege Compañía de Seguros S.A. (en adelante, LA COMPAÑÍA), domiciliada en Av. Javier Prado Este N° 4500, Piso 12, Santiago de Surco, Lima. Central de atención: (01) 555-0100. Correo: atencion@andinaprotege.com.pe. Página web: www.andinaprotege.com.pe.
+
+2. Comercializador: TecnoMax S.A.C., RUC N° 20888888802, con establecimientos comerciales a nivel nacional y canal de venta digital www.tecnomax.com.pe. El comercializador actúa por cuenta de LA COMPAÑÍA, por lo que las comunicaciones que el ASEGURADO dirija al comercializador respecto de la presente póliza surtirán los mismos efectos que si hubieran sido dirigidas a LA COMPAÑÍA, de conformidad con lo dispuesto en la Ley N° 29946, Ley del Contrato de Seguro.
+
+3. Riesgos cubiertos: (i) Daño accidental del EQUIPO ASEGURADO; (ii) Robo del EQUIPO ASEGURADO con violencia o amenaza sobre las personas, conforme a la definición contenida en el Artículo 2 del presente condicionado; y, solo si se indica expresamente en las Condiciones Particulares, (iii) Daño por contacto con líquidos, sujeto a las condiciones del numeral 4.3.
+
+4. Principales exclusiones: Hurto simple, extravío, pérdida o desaparición misteriosa del equipo; robo sin violencia; daños estéticos que no afecten la funcionalidad; daños por líquidos cuando el equipo no cuente con certificación de resistencia al agua o cuando no se haya contratado la cobertura adicional; siniestros ocurridos fuera del territorio peruano, salvo lo señalado en el numeral 5.1 literal (r); equipos con IMEI alterado o no registrado; entre otras detalladas en el Artículo 5.
+
+5. Suma asegurada: el valor de compra del EQUIPO ASEGURADO consignado en el comprobante de pago emitido por TecnoMax S.A.C., con un tope máximo de S/ 6,500.00 por equipo, aplicándose la depreciación descrita en el numeral 6.4.
+
+6. Deducible: Daño accidental: 20% del monto indemnizable, mínimo S/ 150.00. Robo: 25% del monto indemnizable, mínimo S/ 250.00. Daño por líquidos (si se contrató): 30% del monto indemnizable, mínimo S/ 200.00.
+
+7. Prima comercial: S/ 29.90 mensuales (incluye IGV), o S/ 299.00 por pago único anual, cargada en el comprobante de compra o en el medio de pago registrado.
+
+8. Plazo para aviso de siniestro: Robo: denuncia policial dentro de las veinticuatro (24) horas siguientes a la ocurrencia y bloqueo del IMEI ante el operador dentro de las cuarenta y ocho (48) horas; aviso a LA COMPAÑÍA dentro de los siete (7) días calendario. Daño accidental: aviso dentro de los diez (10) días calendario.
+
+9. Lugar y forma de aviso: Central de siniestros (01) 555-0199, opción 2; correo siniestros.celular@andinaprotege.com.pe; o cualquier tienda TecnoMax.
+
+10. Derecho de arrepentimiento: el ASEGURADO podrá resolver el contrato sin expresión de causa y sin penalidad dentro de los quince (15) días calendario siguientes a la recepción de la póliza o del certificado, siempre que no haya utilizado ninguna cobertura, conforme al Artículo 11.
+
+11. Mecanismos de reclamo: Plataforma de atención de LA COMPAÑÍA, Defensoría del Asegurado, Superintendencia de Banca, Seguros y AFP (SBS) e INDECOPI, conforme al Artículo 14.
+
+Se informa al ASEGURADO que el presente resumen no sustituye la lectura integral de las Condiciones Generales, Condiciones Particulares y demás documentos que conforman la póliza, los cuales prevalecen sobre el presente resumen en caso de discrepancia.
+
+=====================================================================
+CONDICIONES GENERALES
+=====================================================================
+
+ARTÍCULO 1.- DOCUMENTOS QUE INTEGRAN LA PÓLIZA Y PRELACIÓN
+
+1.1. La presente póliza se encuentra conformada por el Resumen, las presentes Condiciones Generales, las Condiciones Particulares, el Certificado de Seguro, la Solicitud de Seguro, las Cláusulas Adicionales que se contraten y los endosos que se emitan durante su vigencia.
+
+1.2. En caso de discrepancia entre los documentos antes señalados, prevalecerán en el siguiente orden: las Cláusulas Adicionales y endosos sobre las Condiciones Particulares; las Condiciones Particulares sobre las Condiciones Generales; y las Condiciones Generales sobre el Resumen; ello sin perjuicio de que, en todo caso, prevalecerá la interpretación más favorable al ASEGURADO, de conformidad con lo dispuesto por la Ley N° 29946, Ley del Contrato de Seguro.
+
+1.3. La presente póliza se rige por la Ley N° 29946, Ley del Contrato de Seguro, sus normas reglamentarias, el Reglamento de Gestión de Conducta de Mercado del Sistema de Seguros, el Reglamento de Pago de Primas de Pólizas de Seguros, el Código de Protección y Defensa del Consumidor (Ley N° 29571), y supletoriamente por el Código Civil y demás normas aplicables.
+
+ARTÍCULO 2.- DEFINICIONES
+
+Para efectos de la presente póliza, los términos que a continuación se indican tendrán el significado siguiente, sea que se utilicen en singular o plural, en mayúsculas o minúsculas:
+
+2.1. ASEGURADO: Persona natural mayor de dieciocho (18) años que adquiere el EQUIPO ASEGURADO en TecnoMax S.A.C. y cuyo nombre figura en el Certificado de Seguro, quien a su vez tiene la calidad de CONTRATANTE y BENEFICIARIO, salvo disposición distinta en las Condiciones Particulares.
+
+2.2. EQUIPO ASEGURADO: Teléfono celular inteligente (smartphone), nuevo, adquirido en TecnoMax S.A.C., identificado por su marca, modelo y número IMEI (International Mobile Equipment Identity) consignado en el Certificado de Seguro. No se consideran parte del EQUIPO ASEGURADO los accesorios, cargadores, audífonos, fundas, protectores de pantalla, tarjetas de memoria, tarjetas SIM, ni la información, aplicaciones o contenidos almacenados en el equipo.
+
+2.3. SINIESTRO: Ocurrencia de alguno de los riesgos cubiertos por la presente póliza durante su vigencia, que da origen a la obligación de indemnizar a cargo de LA COMPAÑÍA, siempre que no se encuentre comprendido en alguna de las exclusiones previstas en el Artículo 5.
+
+2.4. DAÑO ACCIDENTAL: Destrucción o daño material del EQUIPO ASEGURADO que impida su normal funcionamiento, causado por un hecho súbito, imprevisto, externo y ajeno a la voluntad del ASEGURADO, tales como caídas o golpes. No constituye daño accidental el desgaste, deterioro paulatino, falla interna, defecto de fabricación ni el daño que no afecte la funcionalidad del equipo.
+
+2.5. ROBO: Apoderamiento ilegítimo del EQUIPO ASEGURADO mediante el empleo de violencia física contra el ASEGURADO o amenaza de un peligro inminente para su vida o integridad física, debidamente acreditado mediante denuncia policial en la que conste expresamente dicha violencia o amenaza. Se asimila al robo el apoderamiento ejercido mediante fractura o forzamiento de las cerraduras del inmueble o vehículo donde se encontraba el equipo, siempre que existan huellas visibles de dicho forzamiento.
+
+2.6. HURTO SIMPLE: Apoderamiento ilegítimo del EQUIPO ASEGURADO sin que medie violencia o amenaza contra las personas ni fuerza sobre las cosas, incluyendo, a modo enunciativo, la sustracción del equipo de bolsillos, carteras o mochilas sin que el ASEGURADO lo advierta (modalidad conocida como "carterismo" o "bolsiqueo"), el arrebato sin violencia física, o la sustracción en lugares públicos. El hurto simple NO se encuentra cubierto por la presente póliza.
+
+2.7. DAÑO POR LÍQUIDOS: Daño al EQUIPO ASEGURADO causado por el contacto o inmersión accidental en agua u otros líquidos, que impida su normal funcionamiento.
+
+2.8. VALOR DE COMPRA: Precio efectivamente pagado por el ASEGURADO por el EQUIPO ASEGURADO, según consta en el comprobante de pago emitido por TecnoMax S.A.C., excluyendo intereses de financiamiento, cargos por servicios de telefonía y descuentos aplicados por planes postpago.
+
+2.9. DEDUCIBLE: Monto o porcentaje del importe indemnizable que, en cada siniestro, queda a cargo del ASEGURADO y que se descuenta de la indemnización o se paga directamente al taller autorizado, según corresponda.
+
+2.10. EQUIPO DE REPOSICIÓN: Teléfono celular de idénticas o similares características técnicas, de la misma marca o de otra marca de calidad equivalente, que LA COMPAÑÍA entrega en reemplazo del EQUIPO ASEGURADO. El equipo de reposición podrá ser nuevo o reacondicionado certificado, a criterio de LA COMPAÑÍA, y podrá diferir en color.
+
+2.11. TALLER AUTORIZADO: Servicio técnico designado por LA COMPAÑÍA para la evaluación y reparación del EQUIPO ASEGURADO.
+
+2.12. PRIMA COMERCIAL: Precio del seguro que incluye la prima de riesgo, los gastos de administración, la comisión del comercializador y los tributos de ley.
+
+2.13. CARENCIA: Período inicial contado desde el inicio de vigencia durante el cual no se otorga cobertura para determinados riesgos, conforme a lo señalado en el numeral 8.3.
+
+2.14. IMEI BLOQUEADO: Estado del EQUIPO ASEGURADO cuyo código IMEI ha sido reportado como robado o perdido ante el operador de telefonía y registrado en la lista negra del Registro Nacional de Equipos Terminales Móviles para la Seguridad (RENTESEG) o el registro que lo sustituya.
+
+ARTÍCULO 3.- OBJETO DEL SEGURO
+
+3.1. Mediante la presente póliza, LA COMPAÑÍA se obliga, a cambio del pago de la prima comercial, a indemnizar al ASEGURADO por los siniestros cubiertos que afecten al EQUIPO ASEGURADO durante la vigencia del seguro, hasta por la suma asegurada y con sujeción a los límites, deducibles, exclusiones y demás condiciones establecidas en el presente condicionado.
+
+3.2. La indemnización se otorgará, a elección de LA COMPAÑÍA, mediante (i) la reparación del EQUIPO ASEGURADO en un taller autorizado; (ii) la entrega de un equipo de reposición; o (iii) excepcionalmente, el pago en dinero, cuando no sea posible la reparación ni la reposición, en cuyo caso el pago se calculará conforme a lo dispuesto en el numeral 6.4.
+
+ARTÍCULO 4.- COBERTURAS
+
+4.1. COBERTURA DE DAÑO ACCIDENTAL. LA COMPAÑÍA cubre el costo de reparación del EQUIPO ASEGURADO que sufra un daño accidental conforme a la definición del numeral 2.4. Cuando el costo de reparación exceda el setenta y cinco por ciento (75%) del valor depreciado del equipo calculado conforme al numeral 6.4, se considerará pérdida total y procederá la reposición.
+
+4.2. COBERTURA DE ROBO. LA COMPAÑÍA cubre la reposición del EQUIPO ASEGURADO en caso de robo, conforme a la definición del numeral 2.5, siempre que el ASEGURADO haya cumplido con las cargas establecidas en el Artículo 9, en particular la presentación de la denuncia policial dentro del plazo de veinticuatro (24) horas y el bloqueo del IMEI dentro del plazo de cuarenta y ocho (48) horas. Se deja expresa constancia que la sustracción del equipo sin violencia ni amenaza contra el ASEGURADO no se encuentra cubierta, aun cuando haya sido denunciada ante la autoridad policial bajo la denominación de robo.
+
+4.3. COBERTURA ADICIONAL DE DAÑO POR LÍQUIDOS (OPCIONAL). Solo en caso que en las Condiciones Particulares figure expresamente como contratada, LA COMPAÑÍA cubrirá el daño por líquidos, siempre que concurran de manera conjunta las siguientes condiciones: (a) que el EQUIPO ASEGURADO cuente, según la ficha técnica del fabricante, con certificación de resistencia al agua igual o superior a IP67; (b) que el equipo no presente fisuras, roturas o reparaciones previas que hubieran comprometido su hermeticidad; (c) que el contacto con el líquido haya sido accidental y no producto de uso recreativo bajo el agua, tales como fotografía subacuática, buceo, natación o deportes acuáticos; y (d) que el líquido no sea agua salada, cloro, sustancias químicas o corrosivas. Cuando el EQUIPO ASEGURADO no cuente con la certificación señalada en el literal (a), el daño por líquidos se considerará excluido aun cuando la cobertura figure como contratada, procediendo LA COMPAÑÍA a devolver la parte de prima correspondiente a dicha cobertura.
+
+4.4. Número máximo de eventos. Durante cada período anual de vigencia, LA COMPAÑÍA atenderá como máximo dos (2) siniestros por daño accidental o daño por líquidos y un (1) siniestro por robo. La atención de un siniestro de robo o de un siniestro calificado como pérdida total producirá la terminación automática de la cobertura respecto del EQUIPO ASEGURADO, de conformidad con lo establecido en el numeral 12.2, literal (c), sin que proceda devolución de prima.
+
+ARTÍCULO 5.- EXCLUSIONES
+
+5.1. LA COMPAÑÍA no será responsable por pérdidas o daños que, en su origen o extensión, sean causados directa o indirectamente por, o sean consecuencia de:
+
+a) Hurto simple, conforme a la definición del numeral 2.6, incluyendo la sustracción del equipo dejado sin vigilancia en lugares públicos, vehículos de transporte público, establecimientos comerciales, restaurantes, gimnasios, playas o centros educativos.
+b) Extravío, pérdida, olvido o desaparición misteriosa del EQUIPO ASEGURADO, entendiéndose por esta última la falta del equipo sin que pueda determinarse la forma en que se produjo.
+c) Robo cometido mientras el EQUIPO ASEGURADO se encontraba en el interior de un vehículo sin ocupantes, salvo que existan huellas visibles de forzamiento y el equipo hubiera estado oculto a la vista, en la guantera o maletera cerrada con llave.
+d) Robo o daño cuando el equipo se encontraba en poder de un tercero distinto del ASEGURADO, de su cónyuge o conviviente, o de sus hijos menores de edad que habiten con él.
+e) Daño por líquidos, humedad, condensación u oxidación, salvo que se haya contratado la cobertura adicional prevista en el numeral 4.3 y se cumplan todas las condiciones allí establecidas.
+f) Daños estéticos tales como rayaduras, raspaduras, abolladuras, decoloración o cualquier otro daño superficial que no afecte el normal funcionamiento del equipo; se precisa que la rotura de la pantalla que no impida el uso táctil o la visualización se considerará daño estético para efectos de la presente exclusión, salvo que comprometa más del treinta por ciento (30%) de la superficie de la pantalla.
+g) Fallas mecánicas, eléctricas o electrónicas internas, defectos de fabricación, desgaste natural, deterioro de la batería, o cualquier daño cubierto por la garantía del fabricante o del vendedor.
+h) Daños ocasionados por virus informáticos, software malicioso, actualizaciones del sistema operativo, aplicaciones no oficiales, desbloqueo de sistema ("root" o "jailbreak"), o cualquier modificación del software original.
+i) Daños causados por reparaciones, aperturas o manipulaciones efectuadas por personas o talleres no autorizados por LA COMPAÑÍA.
+j) Daños causados por variaciones de voltaje, uso de cargadores o accesorios no originales o no homologados por el fabricante.
+k) Dolo o culpa inexcusable del ASEGURADO, entendiéndose como tal, entre otros supuestos, dejar el equipo expuesto en lugares de alto riesgo evidente, arrojarlo o someterlo intencionalmente a impactos.
+l) Equipos cuyo IMEI haya sido alterado, duplicado, borrado o que no coincida con el consignado en el Certificado de Seguro, o equipos no registrados ante el operador conforme a la normativa vigente.
+m) Siniestros ocurridos durante el período de carencia establecido en el numeral 8.3.
+n) Confiscación, decomiso, embargo o retención del equipo por autoridad competente.
+o) Guerra, invasión, actos de enemigo extranjero, hostilidades, guerra civil, rebelión, insurrección, terrorismo, conmoción civil, huelga, motín o tumulto popular.
+p) Terremoto, maremoto, erupción volcánica, inundación y demás fenómenos de la naturaleza, salvo que el ASEGURADO acredite que el daño se produjo por caída del equipo como consecuencia directa de un movimiento sísmico.
+q) Reacción o radiación nuclear o contaminación radiactiva.
+r) Siniestros ocurridos fuera del territorio de la República del Perú, salvo que el ASEGURADO acredite mediante su pasaporte o registro migratorio que la permanencia en el extranjero no excedía de treinta (30) días calendario consecutivos al momento de la ocurrencia, en cuyo caso la cobertura se limitará únicamente al daño accidental y la reparación o reposición se efectuará exclusivamente en el Perú. El robo ocurrido en el extranjero no se encuentra cubierto en ningún caso.
+s) Lucro cesante, pérdida de información, datos, fotografías, contactos o aplicaciones, costos de recuperación de información, cargos por consumo telefónico o datos móviles efectuados por terceros después del robo, ni perjuicios indirectos de cualquier naturaleza.
+t) Uso del equipo con fines comerciales, de alquiler o por cuenta de terceros, o su utilización como herramienta de trabajo en actividades de construcción, minería, pesca o transporte de carga.
+u) Siniestros cuyo aviso a LA COMPAÑÍA se efectúe fuera de los plazos previstos en el Artículo 9, cuando dicho incumplimiento haya impedido o dificultado a LA COMPAÑÍA verificar las circunstancias del siniestro, conforme a lo dispuesto en la Ley N° 29946.
+
+5.2. Las exclusiones antes mencionadas se aplicarán sin perjuicio de las limitaciones de cobertura establecidas en los Artículos 4 y 6 del presente condicionado.
+
+ARTÍCULO 6.- SUMA ASEGURADA, LÍMITES Y DEDUCIBLES
+
+6.1. La suma asegurada es el valor de compra del EQUIPO ASEGURADO consignado en el comprobante de pago, con un tope máximo de S/ 6,500.00 (Seis mil quinientos y 00/100 Soles) por equipo y por vigencia anual.
+
+6.2. Los deducibles aplicables a cada siniestro son los siguientes:
+   - Daño accidental: veinte por ciento (20%) del monto indemnizable, con un mínimo de S/ 150.00.
+   - Robo: veinticinco por ciento (25%) del monto indemnizable, con un mínimo de S/ 250.00.
+   - Daño por líquidos: treinta por ciento (30%) del monto indemnizable, con un mínimo de S/ 200.00.
+   - Segundo siniestro en el mismo período anual: el deducible aplicable se incrementará en diez (10) puntos porcentuales.
+
+6.3. El deducible deberá ser abonado por el ASEGURADO de manera previa a la entrega del equipo reparado o del equipo de reposición, mediante los canales que LA COMPAÑÍA ponga a su disposición. La falta de pago del deducible dentro de los treinta (30) días calendario siguientes a la comunicación de aprobación del siniestro facultará a LA COMPAÑÍA a dar por desistida la solicitud de cobertura, sin perjuicio del derecho del ASEGURADO a solicitar su reactivación dentro del plazo de prescripción.
+
+6.4. Depreciación. Para efectos de determinar el monto indemnizable en caso de pérdida total o pago en dinero, se aplicará al valor de compra la siguiente depreciación, según el tiempo transcurrido desde la fecha de compra hasta la fecha del siniestro:
+   - Hasta seis (6) meses: 0%.
+   - Más de seis (6) meses y hasta doce (12) meses: 15%.
+   - Más de doce (12) meses y hasta veinticuatro (24) meses: 35%.
+   - Más de veinticuatro (24) meses: 55%.
+
+6.5. En ningún caso la indemnización podrá exceder la suma asegurada ni el valor de mercado de un equipo de características equivalentes al momento del siniestro.
+
+ARTÍCULO 7.- PRIMA Y FORMA DE PAGO
+
+7.1. La prima comercial es la indicada en las Condiciones Particulares y en el Certificado de Seguro, e incluye el Impuesto General a las Ventas.
+
+7.2. La prima será cargada, según la modalidad elegida por el ASEGURADO, (i) en el comprobante de pago de la compra del EQUIPO ASEGURADO, en caso de pago único; o (ii) de manera mensual y automática en la tarjeta de crédito o débito registrada al momento de la compra, el mismo día calendario de cada mes en que se efectuó la compra.
+
+7.3. Incumplimiento de pago. De conformidad con la Ley N° 29946, el incumplimiento en el pago de la prima origina la suspensión automática de la cobertura una vez transcurridos treinta (30) días calendario desde la fecha de vencimiento de la obligación, siempre que LA COMPAÑÍA haya comunicado al ASEGURADO, con una anticipación no menor a quince (15) días, el incumplimiento y sus consecuencias. LA COMPAÑÍA no será responsable por los siniestros ocurridos durante el período de suspensión. Si transcurridos noventa (90) días desde el vencimiento LA COMPAÑÍA no reclama el pago de la prima, se entenderá extinguido el contrato.
+
+7.4. La rehabilitación de la cobertura suspendida procederá con el pago de las primas vencidas, y surtirá efecto a partir de las cero (00:00) horas del día siguiente al pago, sin que se cubran los siniestros ocurridos durante la suspensión.
+
+ARTÍCULO 8.- VIGENCIA Y CARENCIA
+
+8.1. La vigencia del seguro se inicia a las cero (00:00) horas del día siguiente a la fecha de compra del EQUIPO ASEGURADO y se extiende por el plazo señalado en las Condiciones Particulares.
+
+8.2. En la modalidad de pago mensual, el seguro se renovará automáticamente por períodos mensuales sucesivos, hasta un máximo de treinta y seis (36) meses contados desde la fecha de compra, salvo que el ASEGURADO o LA COMPAÑÍA comuniquen su voluntad de no renovar con una anticipación no menor a treinta (30) días calendario.
+
+8.3. Carencia. Se establece un período de carencia de treinta (30) días calendario contados desde el inicio de vigencia para la cobertura de daño por líquidos. Para el caso de seguros contratados con posterioridad a la fecha de compra del equipo, conforme lo permita TecnoMax S.A.C., el período de carencia será de quince (15) días calendario para todas las coberturas.
+
+ARTÍCULO 9.- PROCEDIMIENTO EN CASO DE SINIESTRO
+
+9.1. Ocurrido un siniestro, el ASEGURADO deberá cumplir con las siguientes cargas:
+
+a) En caso de robo: (i) formular la denuncia policial ante la comisaría de la jurisdicción donde ocurrieron los hechos dentro de las veinticuatro (24) horas siguientes, describiendo expresamente la violencia o amenaza sufrida; (ii) solicitar al operador de telefonía el bloqueo de la línea y del IMEI dentro de las cuarenta y ocho (48) horas siguientes; y (iii) dar aviso a LA COMPAÑÍA dentro de los siete (7) días calendario siguientes a la ocurrencia.
+b) En caso de daño accidental o daño por líquidos: dar aviso a LA COMPAÑÍA dentro de los diez (10) días calendario siguientes a la ocurrencia, abstenerse de encender o cargar el equipo en caso de contacto con líquidos, y entregar el equipo en un taller autorizado o tienda TecnoMax dentro de los quince (15) días calendario siguientes al aviso.
+
+9.2. El aviso de siniestro podrá efectuarse a través de: Central de Siniestros (01) 555-0199, opción 2, de lunes a sábado de 8:00 a 20:00 horas; correo electrónico siniestros.celular@andinaprotege.com.pe; formulario web en www.andinaprotege.com.pe/siniestros; o en cualquier tienda TecnoMax a nivel nacional.
+
+9.3. El incumplimiento de los plazos de aviso no determinará la pérdida del derecho a la indemnización, salvo que dicho incumplimiento obedezca a dolo del ASEGURADO o que, por culpa inexcusable, haya impedido a LA COMPAÑÍA comprobar las circunstancias del siniestro, en cuyo caso se aplicará lo dispuesto en la Ley N° 29946; en caso de culpa leve, LA COMPAÑÍA podrá reducir la indemnización en proporción al perjuicio sufrido.
+
+ARTÍCULO 10.- DOCUMENTOS REQUERIDOS Y PAGO DEL SINIESTRO
+
+10.1. Para la evaluación del siniestro, el ASEGURADO deberá presentar los siguientes documentos:
+   a) Copia del documento nacional de identidad o carné de extranjería.
+   b) Comprobante de pago original de compra del EQUIPO ASEGURADO emitido por TecnoMax S.A.C.
+   c) Formulario de declaración de siniestro debidamente llenado y firmado.
+   d) En caso de robo: copia certificada de la denuncia policial y constancia de bloqueo del IMEI emitida por el operador.
+   e) En caso de daño: el equipo dañado, con todas sus piezas, incluyendo la tarjeta SIM retirada, y la clave de desbloqueo o la desvinculación de la cuenta del fabricante (por ejemplo, cuentas de servicios en la nube que impidan su reactivación).
+   f) En caso de robo, constancia de desvinculación del equipo de la cuenta del fabricante, cuando ello sea técnicamente posible.
+
+10.2. LA COMPAÑÍA podrá solicitar aclaraciones o documentación adicional dentro de los primeros veinte (20) días de recibida la documentación completa, lo que suspenderá el plazo de pronunciamiento hasta su presentación.
+
+10.3. LA COMPAÑÍA cuenta con un plazo de treinta (30) días calendario contados desde la recepción completa de los documentos señalados en el numeral 10.1 para aprobar o rechazar el siniestro. Si LA COMPAÑÍA no se pronuncia dentro de dicho plazo, se entenderá que el siniestro ha quedado consentido. Una vez aprobado o consentido el siniestro, LA COMPAÑÍA procederá a la reparación, reposición o pago dentro de los treinta (30) días calendario siguientes.
+
+10.4. Subrogación. Una vez efectuada la indemnización, LA COMPAÑÍA queda subrogada en los derechos y acciones que correspondan al ASEGURADO contra los terceros responsables del siniestro, hasta por el monto indemnizado. En caso de reposición por robo, el ASEGURADO cede a LA COMPAÑÍA la propiedad del equipo robado, obligándose a entregarlo a LA COMPAÑÍA si fuera recuperado. En caso de pérdida total por daño, el equipo dañado quedará en propiedad de LA COMPAÑÍA.
+
+10.5. Fraude. Si el ASEGURADO presenta una solicitud de cobertura fraudulenta o apoyada en documentos o declaraciones falsas, perderá todo derecho a ser indemnizado, quedando LA COMPAÑÍA facultada a resolver el contrato y a iniciar las acciones legales correspondientes.
+
+ARTÍCULO 11.- DERECHO DE ARREPENTIMIENTO
+
+11.1. Considerando que el presente seguro es comercializado a través de un comercializador y/o por medios a distancia, el ASEGURADO tiene derecho a resolver el contrato sin expresión de causa ni penalidad alguna dentro de los quince (15) días calendario siguientes a la fecha de recepción de la póliza o del Certificado de Seguro.
+
+11.2. Para ejercer este derecho, el ASEGURADO podrá utilizar los mismos mecanismos de forma, lugar y medios que usó para la contratación del seguro. LA COMPAÑÍA devolverá la totalidad de la prima pagada dentro de los treinta (30) días calendario siguientes a la recepción de la solicitud.
+
+11.3. El derecho de arrepentimiento no podrá ejercerse si el ASEGURADO ha presentado una solicitud de cobertura durante dicho plazo.
+
+ARTÍCULO 12.- RESOLUCIÓN Y TERMINACIÓN DEL CONTRATO
+
+12.1. El ASEGURADO podrá resolver el contrato sin expresión de causa en cualquier momento, mediante comunicación escrita o por los mismos medios utilizados para la contratación, con una anticipación no menor a treinta (30) días calendario. LA COMPAÑÍA tendrá derecho a la prima devengada por el tiempo transcurrido, debiendo devolver la prima no devengada dentro de los treinta (30) días siguientes. En la modalidad de pago mensual, no procederá devolución de la prima correspondiente al mes en curso.
+
+12.2. El contrato terminará automáticamente en los siguientes supuestos:
+   a) Al vencimiento del plazo de vigencia, sin renovación.
+   b) Por extinción conforme al numeral 7.3.
+   c) Por la atención de un siniestro de robo o pérdida total, conforme al numeral 4.4.
+   d) Por transferencia de la propiedad del EQUIPO ASEGURADO a un tercero, salvo comunicación previa y aceptación expresa de LA COMPAÑÍA.
+   e) Por fallecimiento del ASEGURADO.
+
+12.3. LA COMPAÑÍA podrá resolver el contrato en caso de reticencia o declaración inexacta dolosa del ASEGURADO, o en caso de fraude conforme al numeral 10.5.
+
+ARTÍCULO 13.- COMUNICACIONES
+
+Las comunicaciones entre las partes se efectuarán por escrito o por medios electrónicos, a la dirección física o electrónica señalada en el Certificado de Seguro. El ASEGURADO declara aceptar el uso de medios electrónicos para la remisión de la póliza y de toda comunicación relacionada con el presente contrato. Cualquier cambio de domicilio deberá ser comunicado a LA COMPAÑÍA; en caso contrario, se tendrán por válidas las comunicaciones remitidas al último domicilio registrado.
+
+ARTÍCULO 14.- MECANISMOS DE ATENCIÓN DE RECLAMOS Y SOLUCIÓN DE CONTROVERSIAS
+
+14.1. Reclamos ante LA COMPAÑÍA. El ASEGURADO podrá presentar reclamos de forma verbal o escrita a través de la Central de Atención (01) 555-0100, el correo reclamos@andinaprotege.com.pe, el Libro de Reclamaciones virtual en www.andinaprotege.com.pe, o en las oficinas de LA COMPAÑÍA. LA COMPAÑÍA atenderá el reclamo en un plazo máximo de treinta (30) días calendario, prorrogable excepcionalmente cuando la naturaleza del reclamo lo justifique, previa comunicación al ASEGURADO.
+
+14.2. Defensoría del Asegurado. El ASEGURADO podrá acudir a la Defensoría del Asegurado para resolver controversias derivadas del presente contrato, siempre que el monto reclamado no supere el límite establecido en su reglamento. Las resoluciones de la Defensoría del Asegurado son de obligatorio cumplimiento para LA COMPAÑÍA, mas no para el ASEGURADO, quien conserva su derecho a acudir a otras instancias. Dirección: Arias Araguez N° 146, San Antonio, Miraflores, Lima. Teléfono: (01) 446-9158. Web: www.defaseg.com.pe.
+
+14.3. Superintendencia de Banca, Seguros y AFP. El ASEGURADO podrá presentar su denuncia o consulta ante la Plataforma de Atención al Usuario de la SBS, a través de la línea gratuita 0-800-10840 o en www.sbs.gob.pe.
+
+14.4. INDECOPI. El ASEGURADO podrá acudir al Instituto Nacional de Defensa de la Competencia y de la Protección de la Propiedad Intelectual (INDECOPI), en su condición de consumidor, conforme al Código de Protección y Defensa del Consumidor.
+
+14.5. Sin perjuicio de lo anterior, las partes podrán someter sus controversias a la jurisdicción de los jueces y tribunales del domicilio del ASEGURADO, o, en caso de acuerdo posterior al siniestro, a arbitraje de derecho, cuando el monto reclamado sea igual o superior a veinte (20) Unidades Impositivas Tributarias.
+
+ARTÍCULO 15.- PROTECCIÓN DE DATOS PERSONALES
+
+15.1. De conformidad con la Ley N° 29733, Ley de Protección de Datos Personales, y su Reglamento, el ASEGURADO autoriza a LA COMPAÑÍA a tratar sus datos personales, incluyendo su nombre, documento de identidad, domicilio, teléfono, correo electrónico, datos del EQUIPO ASEGURADO e información de geolocalización proporcionada en la declaración de siniestro, los cuales serán incorporados al banco de datos de titularidad de LA COMPAÑÍA, con la finalidad de gestionar la contratación, ejecución y renovación del seguro, evaluar siniestros, prevenir el fraude y cumplir obligaciones legales.
+
+15.2. LA COMPAÑÍA podrá compartir dichos datos con TecnoMax S.A.C., talleres autorizados, operadores de telefonía, reaseguradores, ajustadores y proveedores tecnológicos, nacionales o extranjeros, exclusivamente para las finalidades señaladas. El tratamiento de datos con fines publicitarios o comerciales distintos requerirá el consentimiento previo, expreso e independiente del ASEGURADO, el cual podrá revocarse en cualquier momento.
+
+15.3. El ASEGURADO podrá ejercer sus derechos de acceso, rectificación, cancelación y oposición (ARCO) mediante solicitud dirigida a datospersonales@andinaprotege.com.pe o en las oficinas de LA COMPAÑÍA. En caso de no ser atendido, podrá recurrir ante la Autoridad Nacional de Protección de Datos Personales.
+
+ARTÍCULO 16.- PRESCRIPCIÓN
+
+Las acciones derivadas del presente contrato de seguro prescriben en el plazo de diez (10) años contados desde la ocurrencia del siniestro, de conformidad con lo establecido en la Ley N° 29946.
+
+ARTÍCULO 17.- TRIBUTOS
+
+Todos los tributos presentes y futuros que graven las primas o las indemnizaciones serán de cargo del ASEGURADO, salvo que la ley establezca expresamente lo contrario.
+
+=====================================================================
+CONDICIONES PARTICULARES
+=====================================================================
+
+NÚMERO DE PÓLIZA: AP-CEL-2026-00048213
+NÚMERO DE CERTIFICADO: TMX-0091827-26
+CONTRATANTE / ASEGURADO / BENEFICIARIO: [NOMBRE DEL ASEGURADO]
+DOCUMENTO DE IDENTIDAD: [DOCUMENTO DE IDENTIDAD]
+DOMICILIO: [DOMICILIO DEL ASEGURADO]
+CORREO ELECTRÓNICO: [CORREO DEL ASEGURADO]
+TELÉFONO: 900 000 001
+
+COMERCIALIZADOR: TecnoMax S.A.C. - Tienda Lima Centro (Código 014)
+VENDEDOR: Código V-2231
+
+EQUIPO ASEGURADO:
+   Marca / Modelo: Smartphone Galaxion X12 Pro, 256 GB (marca ficticia)
+   Color: Negro grafito
+   IMEI: 350000000000001
+   Certificación de resistencia al agua: IP68
+   Valor de compra: S/ 4,299.00
+   Comprobante de pago: Boleta de Venta electrónica B014-00182736
+   Fecha de compra: 03/11/2026
+
+COBERTURAS CONTRATADAS:
+   Daño accidental: SÍ - Suma asegurada S/ 4,299.00 - Deducible 20%, mínimo S/ 150.00
+   Robo con violencia: SÍ - Suma asegurada S/ 4,299.00 - Deducible 25%, mínimo S/ 250.00
+   Daño por líquidos (numeral 4.3): SÍ - Suma asegurada S/ 4,299.00 - Deducible 30%, mínimo S/ 200.00 - Carencia 30 días
+
+PRIMA COMERCIAL: S/ 29.90 mensuales (incluye IGV). Prima neta: S/ 24.35. IGV: S/ 4.56. Derecho de emisión: S/ 0.99.
+FORMA DE PAGO: Cargo mensual automático en tarjeta de crédito terminada en 4417, el día 3 de cada mes.
+COMISIÓN DEL COMERCIALIZADOR: 32% de la prima neta.
+
+VIGENCIA: Desde las 00:00 horas del 04/11/2026 hasta las 24:00 horas del 03/12/2026, con renovación automática mensual hasta un máximo de 36 meses (hasta el 03/11/2029).
+
+LÍMITE DE EVENTOS POR AÑO: 2 por daño accidental/líquidos; 1 por robo.
+
+LUGAR Y FECHA DE EMISIÓN: Lima, 03 de noviembre de 2026.
+
+CENTRAL DE SINIESTROS: (01) 555-0199, opción 2 / siniestros.celular@andinaprotege.com.pe
+
+Declaro haber recibido el Resumen, las Condiciones Generales y las presentes Condiciones Particulares, y haber sido informado de las exclusiones, deducibles, plazos de aviso y del derecho de arrepentimiento.
+
+________________________________          ________________________________
+ANDINA PROTEGE COMPAÑÍA DE SEGUROS S.A.    EL ASEGURADO
+Firma autorizada
+
+DOCUMENTO FICTICIO ELABORADO EXCLUSIVAMENTE CON FINES DE DEMOSTRACIÓN. NO CONSTITUYE UNA OFERTA DE SEGURO NI REPRESENTA A NINGUNA EMPRESA REAL.

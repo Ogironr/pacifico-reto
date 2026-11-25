@@ -1,0 +1,14 @@
+node_modules
+.next/cache
+.git
+.vercel
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+*.tsbuildinfo
+npm-debug.log
+data
+scripts
+docker-compose.yml

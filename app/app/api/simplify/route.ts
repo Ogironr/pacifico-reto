@@ -1,0 +1,81 @@
+import { RESUMEN_JSON_SCHEMA, ResumenSchema } from "@/lib/schema";
+import { systemPrompt, userPrompt, PROMPT_VERSION, type Tono } from "@/lib/prompt";
+import { checkAccess, MAX_CHARS } from "@/lib/guard";
+import { generateJson, isConfigured, LlmError } from "@/lib/llm";
+
+export const runtime = "nodejs";
+export const maxDuration = 300;
+
+export async function POST(req: Request) {
+  const denied = checkAccess(req);
+  if (denied) return denied;
+
+  let body: { text?: string; tono?: Tono };
+  try {
+    body = await req.json();
+  } catch {
+    return Response.json({ error: "Solicitud inválida." }, { status: 400 });
+  }
+  const text = (body.text ?? "").trim();
+  const tono: Tono = body.tono === "usted" ? "usted" : "tu";
+  if (text.length < 500) {
+    return Response.json({ error: "El texto es muy corto para ser una póliza (mínimo 500 caracteres)." }, { status: 400 });
+  }
+  if (text.length > MAX_CHARS) {
+    return Response.json({ error: `El texto supera el límite de ${MAX_CHARS.toLocaleString("es-PE")} caracteres.` }, { status: 413 });
+  }
+  if (!isConfigured()) {
+    return Response.json({ error: "El servidor no tiene configurado el proveedor de IA." }, { status: 500 });
+  }
+
+  const encoder = new TextEncoder();
+  const started = Date.now();
+
+  // Respuesta en NDJSON: eventos de progreso y luego el resultado.
+  const stream = new ReadableStream({
+    async start(controller) {
+      const send = (obj: unknown) => controller.enqueue(encoder.encode(JSON.stringify(obj) + "\n"));
+      try {
+        let lastSent = 0;
+        const r = await generateJson({
+          system: systemPrompt(tono),
+          user: userPrompt(text),
+          schema: RESUMEN_JSON_SCHEMA as unknown as Record<string, unknown>,
+          onDelta: (chars) => {
+            if (chars - lastSent > 400) {
+              lastSent = chars;
+              send({ type: "progress", chars });
+            }
+          },
+        });
+        let parsed;
+        try {
+          parsed = ResumenSchema.parse(JSON.parse(r.raw));
+        } catch {
+          send({ type: "error", error: "La respuesta del modelo no cumplió el formato esperado. Vuelve a intentarlo." });
+          return controller.close();
+        }
+        send({
+          type: "result",
+          resumen: parsed,
+          meta: {
+            modelo: r.modelo,
+            prompt: PROMPT_VERSION,
+            segundos: Math.round((Date.now() - started) / 1000),
+            tokens_entrada: r.tokens_entrada,
+            tokens_salida: r.tokens_salida,
+            precalculado: false,
+          },
+        });
+      } catch (err) {
+        console.error(err);
+        send({ type: "error", error: err instanceof LlmError ? err.message : "Error al generar el resumen." });
+      }
+      controller.close();
+    },
+  });
+
+  return new Response(stream, {
+    headers: { "Content-Type": "application/x-ndjson; charset=utf-8", "Cache-Control": "no-store" },
+  });
+}

@@ -1,0 +1,388 @@
+{
+  "resumen": {
+    "producto": {
+      "nombre": "Seguro de Asistencia y Gastos Médicos en Viaje \"Viaja Protegido\"",
+      "aseguradora": "Andina Protege Compañía de Seguros S.A.",
+      "socio_comercial": "VuelaPerú S.A.",
+      "numero_poliza": "AP-VIA-2026-00017755",
+      "vigencia": "Cobertura de cancelación: desde las 00:00 horas del 21/11/2026 hasta el embarque del 15/01/2027. Demás coberturas: desde el embarque en el vuelo de salida del 15/01/2027 hasta el retorno al Perú, a más tardar las 24:00 horas del 05/02/2027.",
+      "prima": "US$ 68.40 (incluye IGV). Prima neta: US$ 56.92. IGV: US$ 10.25. Derecho de emisión: US$ 1.23. Cargo único en tarjeta de crédito en la misma transacción de compra del pasaje."
+    },
+    "en_una_frase": "Cubre gastos médicos, cancelación, equipaje y asistencia en viajes internacionales fuera del Perú.",
+    "items": [
+      {
+        "seccion": "cubre",
+        "titulo": "Gastos médicos por accidente o enfermedad",
+        "texto_claro": "Cubre gastos médicos por accidente o enfermedad súbita en el extranjero hasta US$ 100,000, con medicamentos ambulatorios hasta US$ 1,000.",
+        "cita_literal": "4.1. GASTOS MÉDICOS POR ACCIDENTE O ENFERMEDAD SÚBITA. Comprende honorarios médicos, hospitalización, exámenes de laboratorio y de imágenes, intervenciones quirúrgicas y medicamentos recetados, derivados de un accidente o enfermedad súbita ocurridos durante el VIAJE, hasta la suma asegurada señalada en las Condiciones Particulares. La atención deberá ser coordinada y autorizada previamente por la CENTRAL DE ASISTENCIA, salvo en los casos de emergencia médica en que el ASEGURADO se encuentre imposibilitado de comunicarse, debiendo en tal caso darse aviso dentro de las cuarenta y ocho (48) horas siguientes, conforme al numeral 9.2. Los medicamentos ambulatorios tienen un sublímite de US$ 1,000.00 por viaje.",
+        "referencia": "Art. 4.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Emergencia por preexistencia",
+        "texto_claro": "Cubre una sola atención de urgencia por agudización de enfermedad preexistente hasta US$ 1,500, solo si pone en riesgo la vida.",
+        "cita_literal": "4.2. EMERGENCIA POR PREEXISTENCIA (SUBLÍMITE). No obstante lo señalado en el numeral 5.1 literal (a), LA COMPAÑÍA cubrirá únicamente la primera atención de urgencia, en una sola oportunidad por viaje, derivada de la agudización de una enfermedad preexistente, hasta un sublímite de US$ 500.00 en el Plan Esencial y US$ 1,500.00 en el Plan Global, siempre que dicha agudización ponga en riesgo inminente la vida del ASEGURADO. Este sublímite no comprende hospitalización posterior a las veinticuatro (24) horas, intervenciones quirúrgicas, controles, medicamentos de uso continuo ni repatriación sanitaria.",
+        "referencia": "Art. 4.2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Gastos odontológicos de urgencia",
+        "texto_claro": "Cubre tratamiento urgente por dolor, infección o traumatismo dental hasta US$ 300, no incluye tratamientos complejos.",
+        "cita_literal": "4.3. GASTOS ODONTOLÓGICOS DE URGENCIA. Tratamiento de dolor agudo, infección o traumatismo dental, hasta US$ 300.00 por viaje. No incluye tratamientos de conducto, prótesis, coronas, implantes ni ortodoncia.",
+        "referencia": "Art. 4.3",
+        "importancia": "media"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Traslado y repatriación sanitaria",
+        "texto_claro": "Cubre traslado o repatriación sanitaria hasta US$ 30,000 cuando sea médicamente necesario y autorizado.",
+        "cita_literal": "4.4. TRASLADO, EVACUACIÓN Y REPATRIACIÓN SANITARIA. Cuando la CENTRAL DE ASISTENCIA, en coordinación con el médico tratante, lo considere médicamente necesario, LA COMPAÑÍA organizará y asumirá el costo del traslado del ASEGURADO al centro médico más cercano y adecuado o su repatriación al Perú, hasta US$ 30,000.00. La decisión sobre el medio de transporte, la oportunidad y el destino corresponde exclusivamente al equipo médico de la CENTRAL DE ASISTENCIA. Si el ASEGURADO se niega a ser repatriado cuando ello ha sido indicado, cesará la responsabilidad de LA COMPAÑÍA por los gastos posteriores.",
+        "referencia": "Art. 4.4",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Cancelación e interrupción de viaje",
+        "texto_claro": "Reembolsa hasta US$ 3,000 por cancelación o interrupción por causas específicas, con deducible del 15%.",
+        "cita_literal": "4.5. CANCELACIÓN E INTERRUPCIÓN DE VIAJE. LA COMPAÑÍA reembolsará los montos no reembolsables pagados por el ASEGURADO por concepto de pasajes y servicios turísticos contratados a través de VuelaPerú S.A., hasta US$ 1,500.00 (Plan Esencial) o US$ 3,000.00 (Plan Global), siempre que la cancelación o interrupción se deba única y exclusivamente a alguna de las siguientes causas, ocurridas con posterioridad a la contratación del seguro y fuera del período de carencia: ... Se aplica un deducible de quince por ciento (15%) sobre el monto reconocido.",
+        "referencia": "Art. 4.5",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Demora de equipaje",
+        "texto_claro": "Si tu equipaje facturado demora más de 12 horas, te reembolsan hasta US$ 200 por artículos de primera necesidad.",
+        "cita_literal": "4.6. DEMORA DE EQUIPAJE. Si el equipaje facturado no es entregado al ASEGURADO en el aeropuerto de destino en el extranjero dentro de las doce (12) horas siguientes a su llegada, LA COMPAÑÍA reembolsará la compra de artículos de primera necesidad hasta US$ 200.00, contra presentación de comprobantes de pago. No aplica en el vuelo de retorno al Perú.",
+        "referencia": "Art. 4.6",
+        "importancia": "media"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Pérdida de equipaje",
+        "texto_claro": "Si pierdes tu equipaje facturado, te pagan US$ 30 por kilo hasta US$ 1,200, solo después que la aerolínea pague su indemnización.",
+        "cita_literal": "4.7. PÉRDIDA DE EQUIPAJE. En caso de pérdida total del equipaje facturado, ocurrida mientras se encontraba bajo custodia de la aerolínea y debidamente reconocida por esta, LA COMPAÑÍA pagará una compensación complementaria de US$ 30.00 por kilogramo, hasta un máximo de US$ 1,200.00, adicional a la indemnización que pague la aerolínea. Esta cobertura es complementaria y solo procede una vez que la aerolínea haya efectuado su propia liquidación.",
+        "referencia": "Art. 4.7",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Demora de vuelo",
+        "texto_claro": "Si tu vuelo se demora más de 6 horas, te reembolsan hasta US$ 150 por alimentación y hospedaje, salvo huelgas anunciadas.",
+        "cita_literal": "4.8. DEMORA DE VUELO. Si el vuelo en que viaja el ASEGURADO sufre una demora superior a seis (6) horas, LA COMPAÑÍA reembolsará gastos de alimentación y hospedaje hasta US$ 150.00, siempre que la demora no se deba a huelga anunciada con anterioridad a la compra del pasaje.",
+        "referencia": "Art. 4.8",
+        "importancia": "media"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Muerte e invalidez por accidente",
+        "texto_claro": "Indemnizan US$ 20,000 por muerte o invalidez total por accidente en transporte público, y hasta US$ 3,000 para sepelio de menores.",
+        "cita_literal": "4.9. MUERTE E INVALIDEZ PERMANENTE TOTAL POR ACCIDENTE EN TRANSPORTE PÚBLICO. Indemnización de US$ 20,000.00 en caso de fallecimiento o invalidez permanente total del ASEGURADO como consecuencia directa de un accidente sufrido mientras viajaba como pasajero de un medio de transporte público autorizado, ocurrida dentro de los noventa (90) días siguientes al accidente. Para menores de dieciocho (18) años, la cobertura de muerte se limita a gastos de sepelio hasta US$ 3,000.00.",
+        "referencia": "Art. 4.9",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Repatriación de restos",
+        "texto_claro": "Cubre traslado de restos al Perú hasta US$ 15,000, no incluye gastos de sepelio ni ataúd definitivo.",
+        "cita_literal": "4.10. REPATRIACIÓN DE RESTOS. En caso de fallecimiento del ASEGURADO durante el VIAJE, LA COMPAÑÍA organizará y asumirá los gastos de traslado de los restos hasta el lugar de inhumación en el Perú, hasta US$ 15,000.00, no incluyendo los gastos de sepelio ni de ataúd definitivo.",
+        "referencia": "Art. 4.10",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Enfermedades preexistentes",
+        "texto_claro": "No cubre enfermedades preexistentes, crónicas o congénitas, salvo la primera urgencia en emergencia que pone en riesgo la vida.",
+        "cita_literal": "5.1. Quedan excluidos de la presente póliza los gastos, prestaciones e indemnizaciones derivados directa o indirectamente de: a) Enfermedades preexistentes, crónicas, congénitas o recurrentes, conforme a la definición del numeral 2.5, así como sus consecuencias, agudizaciones y complicaciones, salvo el sublímite previsto en el numeral 4.2. Esta exclusión aplica aun cuando el ASEGURADO desconociera la existencia de la enfermedad al momento de contratar el seguro.",
+        "referencia": "Art. 5.1 a)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Embarazo avanzado",
+        "texto_claro": "No cubre embarazo después de la semana 24, parto, aborto ni controles prenatales.",
+        "cita_literal": "5.1. Quedan excluidos de la presente póliza los gastos, prestaciones e indemnizaciones derivados directa o indirectamente de: b) Embarazo a partir de la semana veinticuatro (24) de gestación, parto, aborto y sus complicaciones; así como controles prenatales en cualquier etapa.",
+        "referencia": "Art. 5.1 b)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Deportes de riesgo y aventura",
+        "texto_claro": "No cubre deportes de riesgo o aventura, salvo esquí recreativo en pistas señalizadas solo en Plan Global.",
+        "cita_literal": "5.1. Quedan excluidos de la presente póliza los gastos, prestaciones e indemnizaciones derivados directa o indirectamente de: d) Práctica de deportes de riesgo o de aventura, tales como andinismo o escalada a más de tres mil quinientos (3,500) metros sobre el nivel del mar, esquí y snowboard fuera de pistas señalizadas, paracaidismo, parapente, ala delta, buceo a más de diez (10) metros de profundidad, rafting, bungee jumping, motociclismo, deportes de combate y cualquier deporte practicado de manera profesional o en competencia. Se precisa que el esquí recreativo en pistas señalizadas solo se encuentra cubierto en el Plan Global.",
+        "referencia": "Art. 5.1 d)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Viajes con fines médicos",
+        "texto_claro": "No cubre viajes con fines de tratamiento médico o contra recomendación médica.",
+        "cita_literal": "5.1. Quedan excluidos de la presente póliza los gastos, prestaciones e indemnizaciones derivados directa o indirectamente de: c) Viajes realizados con el propósito, total o parcial, de recibir tratamiento médico, o en contra de la recomendación médica.",
+        "referencia": "Art. 5.1 c)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Siniestros en Perú o cerca",
+        "texto_claro": "No cubre siniestros ocurridos en Perú o dentro de 100 km del domicilio habitual, salvo cancelación de viaje.",
+        "cita_literal": "5.1. Quedan excluidos de la presente póliza los gastos, prestaciones e indemnizaciones derivados directa o indirectamente de: i) Siniestros ocurridos dentro del territorio de la República del Perú o, en general, dentro de un radio de cien (100) kilómetros del domicilio habitual del ASEGURADO, salvo los supuestos de cancelación de viaje previstos en el numeral 4.5.",
+        "referencia": "Art. 5.1 i)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Gastos sin autorización previa",
+        "texto_claro": "No cubre gastos médicos o de traslado sin autorización previa, salvo emergencia médica comunicada en 48 horas.",
+        "cita_literal": "5.1. Quedan excluidos de la presente póliza los gastos, prestaciones e indemnizaciones derivados directa o indirectamente de: h) Gastos médicos, de traslado o de cualquier naturaleza incurridos sin la autorización previa de la CENTRAL DE ASISTENCIA, salvo emergencia médica debidamente acreditada y comunicada dentro del plazo previsto en el numeral 9.2.",
+        "referencia": "Art. 5.1 h)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Pérdida o daño de equipaje de mano",
+        "texto_claro": "No cubre pérdida, robo o daño de equipaje de mano, dinero, joyas, documentos ni equipos electrónicos.",
+        "cita_literal": "5.1. Quedan excluidos de la presente póliza los gastos, prestaciones e indemnizaciones derivados directa o indirectamente de: p) Pérdida, robo o daño de equipaje de mano, dinero, joyas, documentos, equipos electrónicos, cámaras fotográficas o teléfonos celulares, aun cuando se encuentren en el equipaje facturado.",
+        "referencia": "Art. 5.1 p)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Demora o pérdida sin reporte a aerolínea",
+        "texto_claro": "No cubre demora o pérdida de equipaje no reportada a la aerolínea con formulario PIR antes de salir del aeropuerto.",
+        "cita_literal": "5.1. Quedan excluidos de la presente póliza los gastos, prestaciones e indemnizaciones derivados directa o indirectamente de: q) Demora o pérdida de equipaje que no haya sido reportada a la aerolínea mediante el formulario Property Irregularity Report (PIR) antes de abandonar el aeropuerto.",
+        "referencia": "Art. 5.1 q)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Viajes a zonas con alerta",
+        "texto_claro": "No cubre viajes a países o zonas con alerta de viaje o en guerra emitida antes del viaje.",
+        "cita_literal": "5.1. Quedan excluidos de la presente póliza los gastos, prestaciones e indemnizaciones derivados directa o indirectamente de: k) Viajes a países o zonas respecto de los cuales el Ministerio de Relaciones Exteriores del Perú haya emitido una alerta de viaje o recomendación de no viajar con anterioridad al inicio del viaje, así como zonas en guerra o conflicto armado.",
+        "referencia": "Art. 5.1 k)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Epidemias y pandemias",
+        "texto_claro": "No cubre cuarentenas ni gastos por restricciones sanitarias en epidemias, salvo gastos médicos hasta US$ 10,000.",
+        "cita_literal": "5.1. Quedan excluidos de la presente póliza los gastos, prestaciones e indemnizaciones derivados directa o indirectamente de: l) Epidemias o pandemias declaradas por la Organización Mundial de la Salud, en lo que respecta a cuarentenas, aislamientos, y gastos de hospedaje derivados de restricciones sanitarias; sin perjuicio de la cobertura de gastos médicos por la enfermedad propiamente dicha hasta US$ 10,000.00.",
+        "referencia": "Art. 5.1 l)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "montos",
+        "titulo": "Deducibles y franquicias",
+        "texto_claro": "Deducible de US$ 100 por evento médico, 15% deducible en cancelación y franquicia de 12 horas en demora de equipaje.",
+        "cita_literal": "6.2. A cada evento médico se aplicará un deducible de US$ 100.00, que será asumido por el ASEGURADO directamente ante el prestador o descontado del reembolso.",
+        "referencia": "Art. 6.2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "montos",
+        "titulo": "Deducible en cancelación",
+        "texto_claro": "Cancelación de viaje tiene un deducible del 15% del monto reconocido.",
+        "cita_literal": "4.5. ... Se aplica un deducible de quince por ciento (15%) sobre el monto reconocido.",
+        "referencia": "Art. 4.5",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "montos",
+        "titulo": "Franquicia en demora de equipaje",
+        "texto_claro": "Demora de equipaje tiene franquicia de 12 horas para aplicar la cobertura.",
+        "cita_literal": "6.1. ... Demora de equipaje: franquicia de doce (12) horas.",
+        "referencia": "Art. 6.1",
+        "importancia": "media"
+      },
+      {
+        "seccion": "plazos",
+        "titulo": "Plazo para aviso de emergencia médica",
+        "texto_claro": "Debes avisar a la Central de Asistencia antes o dentro de 48 horas de la emergencia médica.",
+        "cita_literal": "8.1. ... La atención deberá ser coordinada y autorizada previamente por la CENTRAL DE ASISTENCIA, salvo en los casos de emergencia médica en que el ASEGURADO se encuentre imposibilitado de comunicarse, debiendo en tal caso darse aviso dentro de las cuarenta y ocho (48) horas siguientes, conforme al numeral 9.2.",
+        "referencia": "Art. 8.1 y 4.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "plazos",
+        "titulo": "Plazo para aviso de cancelación",
+        "texto_claro": "Debes avisar la cancelación a VuelaPerú y a la aseguradora dentro de 72 horas de la causa que la motiva.",
+        "cita_literal": "9.3. Cancelación de viaje: el ASEGURADO deberá comunicar la cancelación a VuelaPerú S.A. y a LA COMPAÑÍA dentro de las setenta y dos (72) horas siguientes a la ocurrencia de la causa que la motiva.",
+        "referencia": "Art. 9.3",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "plazos",
+        "titulo": "Plazo para aviso de demora de equipaje",
+        "texto_claro": "Debes presentar el reclamo a la aerolínea con formulario PIR antes de salir del aeropuerto y avisar a la Central en 24 horas.",
+        "cita_literal": "9.4. Equipaje: el ASEGURADO deberá presentar el reclamo ante la aerolínea mediante el formulario PIR antes de abandonar el aeropuerto, y comunicar el hecho a la CENTRAL DE ASISTENCIA dentro de las veinticuatro (24) horas.",
+        "referencia": "Art. 9.4",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "plazos",
+        "titulo": "Plazo para presentar reembolsos",
+        "texto_claro": "Tienes 30 días calendario desde tu retorno para presentar solicitudes de reembolso.",
+        "cita_literal": "9.5. Solicitudes de reembolso: deberán presentarse dentro de los treinta (30) días calendario siguientes a la fecha de retorno al Perú, a través de reembolsos.viaje@andinaprotege.com.pe o en las oficinas de LA COMPAÑÍA.",
+        "referencia": "Art. 9.5",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Avisar a Central de Asistencia",
+        "texto_claro": "Antes de gastar, llama a la Central de Asistencia 24 horas o escribe por WhatsApp o correo.",
+        "cita_literal": "9.1. Ante cualquier evento que pudiera dar lugar a cobertura, el ASEGURADO deberá, antes de tomar cualquier iniciativa o incurrir en gasto alguno, comunicarse con la CENTRAL DE ASISTENCIA disponible las veinticuatro (24) horas del día, los trescientos sesenta y cinco (365) días del año: Teléfono +51 1 555-0177 (acepta cobro revertido), WhatsApp +51 900 000 177, correo asistencia.viaje@andinaprotege.com.pe, indicando su nombre, número de certificado, lugar donde se encuentra, teléfono de contacto y descripción del problema.",
+        "referencia": "Art. 9.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Avisar en emergencia médica",
+        "texto_claro": "Si no pudiste avisar antes, llama a la Central dentro de 48 horas desde la atención médica.",
+        "cita_literal": "9.2. En caso de emergencia médica que impida la comunicación previa, el ASEGURADO o un acompañante deberá comunicarse con la CENTRAL DE ASISTENCIA dentro de las cuarenta y ocho (48) horas siguientes al inicio de la atención.",
+        "referencia": "Art. 9.2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Avisar cancelación a VuelaPerú y aseguradora",
+        "texto_claro": "Comunica la cancelación a VuelaPerú y a la aseguradora dentro de 72 horas de la causa.",
+        "cita_literal": "9.3. Cancelación de viaje: el ASEGURADO deberá comunicar la cancelación a VuelaPerú S.A. y a LA COMPAÑÍA dentro de las setenta y dos (72) horas siguientes a la ocurrencia de la causa que la motiva.",
+        "referencia": "Art. 9.3",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Reportar demora o pérdida de equipaje",
+        "texto_claro": "Presenta reclamo a la aerolínea con formulario PIR antes de salir y avisa a la Central en 24 horas.",
+        "cita_literal": "9.4. Equipaje: el ASEGURADO deberá presentar el reclamo ante la aerolínea mediante el formulario PIR antes de abandonar el aeropuerto, y comunicar el hecho a la CENTRAL DE ASISTENCIA dentro de las veinticuatro (24) horas.",
+        "referencia": "Art. 9.4",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Presentar solicitudes de reembolso",
+        "texto_claro": "Envía tu solicitud de reembolso dentro de 30 días calendario tras tu retorno al correo o en oficinas.",
+        "cita_literal": "9.5. Solicitudes de reembolso: deberán presentarse dentro de los treinta (30) días calendario siguientes a la fecha de retorno al Perú, a través de reembolsos.viaje@andinaprotege.com.pe o en las oficinas de LA COMPAÑÍA.",
+        "referencia": "Art. 9.5",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Documentos para reembolso",
+        "texto_claro": "Debes presentar documentos como certificado de seguro, pasajes, facturas, informes médicos y formularios según el caso.",
+        "cita_literal": "10.1. Documentos generales: formulario de solicitud de reembolso, copia del documento de identidad y pasaporte con sellos migratorios o reporte de movimiento migratorio, Certificado de Seguro, pases de abordar y comprobante de compra del pasaje.",
+        "referencia": "Art. 10.1",
+        "importancia": "media"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "Prima y forma de pago",
+        "texto_claro": "La prima es US$ 68.40 y se paga en un solo cargo con la compra del pasaje aéreo.",
+        "cita_literal": "7.2. La prima se paga en una sola cuota, mediante cargo en el mismo medio de pago y en la misma transacción en que el ASEGURADO adquiere el pasaje aéreo en VuelaPerú S.A., y se muestra de manera diferenciada en el comprobante.",
+        "referencia": "Art. 7.2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "Derecho de arrepentimiento",
+        "texto_claro": "Puedes cancelar el seguro en 15 días calendario desde que recibes el certificado, si no iniciaste el viaje ni usaste la cobertura.",
+        "cita_literal": "11.1. Al haber sido comercializado a través de un comercializador y por medios a distancia, el ASEGURADO podrá resolver el contrato sin expresión de causa ni penalidad dentro de los quince (15) días calendario siguientes a la recepción del Certificado de Seguro, siempre que el VIAJE no se haya iniciado y no se haya presentado solicitud de cobertura.",
+        "referencia": "Art. 11.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "Devolución de prima por arrepentimiento",
+        "texto_claro": "La aseguradora devolverá la prima pagada dentro de 30 días calendario tras tu solicitud de cancelación.",
+        "cita_literal": "11.2. El ASEGURADO podrá ejercer este derecho a través de los mismos medios utilizados para la contratación. LA COMPAÑÍA devolverá la totalidad de la prima pagada dentro de los treinta (30) días calendario siguientes a la solicitud.",
+        "referencia": "Art. 11.2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "Cancelación antes del viaje",
+        "texto_claro": "Puedes cancelar el seguro antes del viaje con 48 horas de aviso y te devuelven la prima menos la parte usada y gastos de emisión.",
+        "cita_literal": "12.1. El ASEGURADO podrá resolver el contrato sin expresión de causa en cualquier momento antes del inicio del VIAJE, comunicándolo con al menos cuarenta y ocho (48) horas de anticipación a la fecha de salida. En tal caso, LA COMPAÑÍA devolverá la prima pagada descontando la parte proporcional correspondiente al período de cobertura de cancelación transcurrido y los gastos de emisión, que no excederán de US$ 5.00.",
+        "referencia": "Art. 12.1",
+        "importancia": "media"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "No hay devolución tras inicio del viaje",
+        "texto_claro": "Si ya iniciaste el viaje, no te devuelven la prima del seguro.",
+        "cita_literal": "12.1. ... Iniciado el VIAJE, no procede devolución de prima.",
+        "referencia": "Art. 12.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "contactos",
+        "titulo": "Central de Asistencia 24 horas",
+        "texto_claro": "Llama al +51 1 555-0177 (cobro revertido), WhatsApp +51 900 000 177 o escribe a asistencia.viaje@andinaprotege.com.pe.",
+        "cita_literal": "9.1. ... comunicarse con la CENTRAL DE ASISTENCIA disponible las veinticuatro (24) horas del día, los trescientos sesenta y cinco (365) días del año: Teléfono +51 1 555-0177 (acepta cobro revertido), WhatsApp +51 900 000 177, correo asistencia.viaje@andinaprotege.com.pe.",
+        "referencia": "Art. 9.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "contactos",
+        "titulo": "Reclamos y Defensoría",
+        "texto_claro": "Para reclamos llama al (01) 555-0100 o escribe a reclamos@andinaprotege.com.pe. También puedes acudir a la Defensoría del Asegurado.",
+        "cita_literal": "13.1. Reclamos ante LA COMPAÑÍA: Central (01) 555-0100, correo reclamos@andinaprotege.com.pe, Libro de Reclamaciones virtual en www.andinaprotege.com.pe u oficinas de LA COMPAÑÍA.",
+        "referencia": "Art. 13.1",
+        "importancia": "media"
+      },
+      {
+        "seccion": "contactos",
+        "titulo": "Superintendencia y Indecopi",
+        "texto_claro": "Puedes acudir a la SBS al 0-800-10840 o a INDECOPI como consumidor para resolver controversias.",
+        "cita_literal": "13.3. Superintendencia de Banca, Seguros y AFP: Plataforma de Atención al Usuario, línea gratuita 0-800-10840, www.sbs.gob.pe. 13.4. INDECOPI: en su calidad de consumidor, conforme al Código de Protección y Defensa del Consumidor.",
+        "referencia": "Art. 13.3 y 13.4",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Siniestro",
+        "texto_claro": "Siniestro es cuando ocurre un evento cubierto durante la vigencia del seguro.",
+        "cita_literal": "2.11. SINIESTRO: Realización de alguno de los riesgos cubiertos durante la vigencia del seguro.",
+        "referencia": "Art. 2.11",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Deducible",
+        "texto_claro": "Deducible es el monto que pagas tú en cada siniestro antes de que el seguro pague.",
+        "cita_literal": "2.10. DEDUCIBLE / FRANQUICIA: Monto, porcentaje o período de tiempo que, en cada siniestro, queda a cargo del ASEGURADO.",
+        "referencia": "Art. 2.10",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Suma asegurada",
+        "texto_claro": "Suma asegurada es el máximo que la aseguradora pagará por cada cobertura.",
+        "cita_literal": "6.1. Las sumas aseguradas y sublímites por cobertura son los que figuran en el Cuadro de Beneficios de las Condiciones Particulares.",
+        "referencia": "Art. 6.1",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Carencia",
+        "texto_claro": "Carencia es el tiempo que debes esperar para que una cobertura empiece a funcionar.",
+        "cita_literal": "2.13. CARENCIA: Período durante el cual el ASEGURADO no goza de cobertura. Para la cobertura de cancelación de viaje se establece la carencia indicada en el numeral 8.3.",
+        "referencia": "Art. 2.13",
+        "importancia": "media"
+      }
+    ],
+    "notas_para_legal": [
+      "No se especifica teléfono directo para reclamos aparte del general de la aseguradora.",
+      "No se detalla procedimiento para devolución de prima en caso de resolución anticipada salvo lo indicado en Art. 12.1.",
+      "No se menciona explícitamente si el cliente debe enviar documentos en idioma distinto al español con traducción para reclamos, solo que la aseguradora puede solicitarla."
+    ]
+  },
+  "meta": {
+    "modelo": "Azure OpenAI · gpt-4.1-mini-2025-04-14",
+    "prompt": "v1.2-2026-11-24",
+    "segundos": 44,
+    "tokens_entrada": 9943,
+    "tokens_salida": 6713,
+    "precalculado": false
+  }
+}

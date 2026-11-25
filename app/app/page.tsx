@@ -1,0 +1,639 @@
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import Link from "next/link";
+import { ClientDoc, DOC_CSS, type Approval, type Partner } from "@/components/ClientDoc";
+import { SECCIONES, SECCION_TITULO, type Resumen } from "@/lib/schema";
+import { indexSource, validateItem, findClauses, readability, anchorToSource } from "@/lib/validate";
+import { isBlocking, type Meta, type ReviewItem } from "@/lib/types";
+
+const MAX_CHARS = 150_000;
+
+const SAMPLES = [
+  { id: "celular", label: "Protección de celular · TecnoMax", partner: { nombre: "TecnoMax", color: "#d9480f" } },
+  { id: "viaje", label: "Asistencia en viaje · VuelaPerú", partner: { nombre: "VuelaPerú", color: "#0b7285" } },
+  { id: "tarjeta", label: "Protección de tarjeta · Banco Horizonte", partner: { nombre: "Banco Horizonte", color: "#5f3dc4" } },
+];
+
+type Step = "input" | "loading" | "result";
+
+function ss(key: string, value?: string): string | null {
+  try {
+    if (value === undefined) return sessionStorage.getItem(key);
+    sessionStorage.setItem(key, value);
+  } catch {}
+  return null;
+}
+
+async function sha256(text: string): Promise<string> {
+  try {
+    const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+    return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("");
+  } catch {
+    return "no-disponible";
+  }
+}
+
+export default function Home() {
+  const [step, setStep] = useState<Step>("input");
+  const [source, setSource] = useState("");
+  const [sampleId, setSampleId] = useState<string | null>(null);
+  const [tono, setTono] = useState<"tu" | "usted">("tu");
+  const [partner, setPartner] = useState<Partner>({ nombre: "", color: "#0b5cad", logo: null });
+  const [error, setError] = useState<string | null>(null);
+  const [progress, setProgress] = useState(0);
+  const [elapsed, setElapsed] = useState(0);
+  const [accessCode, setAccessCode] = useState("");
+  const [needCode, setNeedCode] = useState(false);
+
+  const [resumen, setResumen] = useState<Resumen | null>(null);
+  const [meta, setMeta] = useState<Meta | null>(null);
+  const [items, setItems] = useState<ReviewItem[]>([]);
+  const [hash, setHash] = useState("");
+  const [tab, setTab] = useState<"cliente" | "legal">("legal");
+  const [sel, setSel] = useState<string | null>(null);
+  const [revisor, setRevisor] = useState("");
+  const [approval, setApproval] = useState<Approval | null>(null);
+  const [onlyIssues, setOnlyIssues] = useState(false);
+  const [pdfInfo, setPdfInfo] = useState<string | null>(null);
+  const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    setAccessCode(ss("pc-code") ?? "");
+  }, []);
+
+  const fuente = useMemo(() => indexSource(source), [source]);
+
+  // ---------- Entrada ----------
+  async function loadSample(id: string) {
+    setError(null);
+    const s = SAMPLES.find((x) => x.id === id)!;
+    const r = await fetch(`/samples/${id}.txt`);
+    if (!r.ok) return setError("No se pudo cargar la póliza de ejemplo.");
+    setSource(await r.text());
+    setSampleId(id);
+    setPdfInfo(null);
+    setPartner((p) => ({ ...p, ...s.partner }));
+  }
+
+  async function onPdf(file: File) {
+    setError(null);
+    setPdfInfo("Extrayendo texto del PDF…");
+    const fd = new FormData();
+    fd.append("file", file);
+    const r = await fetch("/api/extract", { method: "POST", body: fd });
+    const j = await r.json().catch(() => ({ error: "Error leyendo el PDF." }));
+    if (!r.ok) {
+      setPdfInfo(null);
+      return setError(j.error);
+    }
+    setSource(j.text);
+    setSampleId(null);
+    setPdfInfo(`${file.name}: ${j.pages} páginas, ${j.text.length.toLocaleString("es-PE")} caracteres extraídos${j.truncated ? " (recortado al límite)" : ""}. Revisa el texto antes de generar.`);
+  }
+
+  function onLogo(file: File) {
+    const reader = new FileReader();
+    reader.onload = () => setPartner((p) => ({ ...p, logo: String(reader.result) }));
+    reader.readAsDataURL(file);
+  }
+
+  // ---------- Resultado ----------
+  function buildItems(r: Resumen, src: string): ReviewItem[] {
+    const idx = indexSource(src);
+    const order = (s: string) => SECCIONES.indexOf(s as (typeof SECCIONES)[number]);
+    return r.items
+      .map((it, n) => {
+        let cita = it.cita_literal;
+        let citaModelo: string | null = null;
+        let v = validateItem(idx, it.texto_claro, cita);
+        if (v.cita !== "verificada") {
+          const anchored = anchorToSource(idx, cita);
+          if (anchored) {
+            const v2 = validateItem(idx, it.texto_claro, anchored);
+            if (v2.cita === "verificada") {
+              citaModelo = cita;
+              cita = anchored;
+              v = v2;
+            }
+          }
+        }
+        return {
+          ...it,
+          cita_literal: cita,
+          id: `i${n}`,
+          estado: "pendiente" as const,
+          editado: false,
+          override: false,
+          original: { texto_claro: it.texto_claro, cita_literal: cita },
+          citaModelo,
+          v,
+        };
+      })
+      .sort((a, b) => order(a.seccion) - order(b.seccion));
+  }
+
+  async function accept(r: Resumen, m: Meta, src: string) {
+    setResumen(r);
+    setMeta(m);
+    setItems(buildItems(r, src));
+    setHash(await sha256(src));
+    setApproval(null);
+    setSel(null);
+    setTab("legal");
+    setStep("result");
+  }
+
+  async function generate() {
+    setError(null);
+    if (source.trim().length < 500) return setError("Carga o pega una póliza (mínimo 500 caracteres).");
+    if (source.length > MAX_CHARS) return setError(`El texto supera ${MAX_CHARS.toLocaleString("es-PE")} caracteres. Recórtalo a las condiciones relevantes.`);
+    setStep("loading");
+    setProgress(0);
+    setElapsed(0);
+    const t0 = Date.now();
+    timer.current = setInterval(() => setElapsed(Math.round((Date.now() - t0) / 1000)), 500);
+    const ac = new AbortController();
+    abortRef.current = ac;
+    try {
+      const res = await fetch("/api/simplify", {
+        signal: ac.signal,
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-access-code": accessCode },
+        body: JSON.stringify({ text: source, tono }),
+      });
+      if (!res.ok || !res.body) {
+        const j = await res.json().catch(() => ({}));
+        if (j.needCode) setNeedCode(true);
+        throw new Error(j.error ?? `Error ${res.status}`);
+      }
+      const reader = res.body.getReader();
+      const dec = new TextDecoder();
+      let buf = "";
+      let done = false;
+      while (!done) {
+        const chunk = await reader.read();
+        done = chunk.done;
+        buf += dec.decode(chunk.value ?? new Uint8Array(), { stream: !done });
+        const lines = buf.split("\n");
+        buf = lines.pop() ?? "";
+        for (const line of lines) {
+          if (!line.trim()) continue;
+          const ev = JSON.parse(line);
+          if (ev.type === "progress") setProgress(ev.chars);
+          if (ev.type === "error") throw new Error(ev.error);
+          if (ev.type === "result") {
+            await accept(ev.resumen, ev.meta, source);
+            return;
+          }
+        }
+      }
+      throw new Error("La conexión terminó sin resultado.");
+    } catch (e) {
+      if (ac.signal.aborted) {
+        setStep((s) => (s === "loading" ? "input" : s));
+        return;
+      }
+      setError((e as Error).message);
+      setStep("input");
+    } finally {
+      if (timer.current) clearInterval(timer.current);
+    }
+  }
+
+  async function usePrecomputed() {
+    if (!sampleId) return;
+    setError(null);
+    const r = await fetch(`/samples/${sampleId}.json`);
+    if (!r.ok) return setError("No hay resultado precalculado para esta póliza.");
+    const j = await r.json();
+    await accept(j.resumen, { ...j.meta, precalculado: true }, source);
+  }
+
+  // ---------- Revisión ----------
+  function update(id: string, patch: Partial<ReviewItem>) {
+    setApproval(null);
+    setItems((list) =>
+      list.map((i) => {
+        if (i.id !== id) return i;
+        const n = { ...i, ...patch };
+        if ("texto_claro" in patch || "cita_literal" in patch) {
+          n.editado = n.texto_claro !== i.original.texto_claro || n.cita_literal !== i.original.cita_literal;
+          n.v = validateItem(fuente, n.texto_claro, n.cita_literal);
+          n.override = false;
+        }
+        return n;
+      }),
+    );
+  }
+
+  const stats = useMemo(() => {
+    const vis = items.filter((i) => i.estado !== "descartado");
+    const ver = vis.filter((i) => i.v.cita === "verificada").length;
+    const cifrasOk = vis.filter((i) => i.v.cifrasSinRespaldo.length === 0).length;
+    const blocking = items.filter(isBlocking).length;
+    const noCubre = vis.filter((i) => i.seccion === "no_cubre").length;
+    const faltantes = (["cubre", "montos", "como_reclamar", "contactos"] as const).filter((s) => !vis.some((i) => i.seccion === s));
+    const clauses = findClauses(source);
+    const covered = clauses.filter((c, k) => {
+      const end = clauses[k + 1]?.index ?? source.length;
+      return vis.some((i) => i.v.rango && i.v.rango[0] >= c.index && i.v.rango[0] < end);
+    });
+    const plain = [resumen?.en_una_frase ?? "", ...vis.map((i) => `${i.titulo}. ${i.texto_claro}`)].join("\n");
+    return {
+      total: vis.length,
+      ver,
+      pct: vis.length ? Math.round((ver / vis.length) * 100) : 0,
+      cifrasOk,
+      blocking,
+      noCubre,
+      faltantes,
+      clauses,
+      covered,
+      legSrc: readability(source),
+      legOut: readability(plain),
+    };
+  }, [items, source, resumen]);
+
+  const selItem = items.find((i) => i.id === sel);
+
+  useEffect(() => {
+    if (!sel) return;
+    document.getElementById("hl-current")?.scrollIntoView({ block: "center", behavior: "smooth" });
+  }, [sel]);
+
+  function approve() {
+    if (!revisor.trim() || stats.blocking > 0) return;
+    setApproval({
+      revisor: revisor.trim(),
+      fecha: new Date().toLocaleString("es-PE", { dateStyle: "long", timeStyle: "short" }),
+    });
+  }
+
+  function exportHtml() {
+    if (!resumen || !meta) return;
+    const body = renderToStaticMarkup(
+      <ClientDoc resumen={resumen} items={items} partner={partner} approval={approval} sourceHash={hash} modelo={meta.modelo} showBadges={false} />,
+    );
+    const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${resumen.producto.nombre} – Resumen claro</title><style>body{margin:0;padding:16px;background:#f6f7f9}${DOC_CSS}</style></head><body>${body}</body></html>`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+    a.download = `resumen-claro-${(resumen.producto.numero_poliza || "poliza").replace(/[^\w-]+/g, "_")}${approval ? "" : "-BORRADOR"}.html`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+  }
+
+  // Fuente con resaltados
+  const sourceView = useMemo(() => {
+    if (step !== "result") return null;
+    const ranges = items
+      .filter((i) => i.v.rango && i.estado !== "descartado")
+      .map((i) => ({ r: i.v.rango as [number, number], id: i.id }))
+      .sort((a, b) => a.r[0] - b.r[0]);
+    // Une rangos solapados para que ninguna cita quede sin dibujar.
+    const groups: { r: [number, number]; ids: string[] }[] = [];
+    for (const { r, id } of ranges) {
+      const last = groups[groups.length - 1];
+      if (last && r[0] < last.r[1]) {
+        last.r[1] = Math.max(last.r[1], r[1]);
+        last.ids.push(id);
+      } else groups.push({ r: [r[0], r[1]], ids: [id] });
+    }
+    const out: React.ReactNode[] = [];
+    let pos = 0;
+    for (const { r, ids } of groups) {
+      const current = sel !== null && ids.includes(sel);
+      out.push(source.slice(pos, r[0]));
+      out.push(
+        <mark key={ids[0]} id={current ? "hl-current" : undefined} className={current ? "" : "cited"} onClick={() => setSel(current ? sel : ids[0])}>
+          {source.slice(r[0], r[1])}
+        </mark>,
+      );
+      pos = r[1];
+    }
+    out.push(source.slice(pos));
+    return out;
+  }, [items, source, sel, step]);
+
+  // ---------- Render ----------
+  return (
+    <>
+      <div className="topbar noprint">
+        <div className="brand">📄 Póliza Clara <small>· prototipo</small></div>
+        <div className="row">
+          {step === "result" && <button className="btn sm" onClick={() => setStep("input")}>← Nueva póliza</button>}
+          <Link href="/acerca" className="small">Cómo funciona e IA usada</Link>
+        </div>
+      </div>
+
+      <div className="wrap">
+        {step !== "result" && (
+          <div className="stack">
+            <div>
+              <h1>De póliza legal a resumen que el cliente entiende</h1>
+              <p className="muted" style={{ margin: 0 }}>
+                La IA redacta, cada frase queda anclada a su cláusula literal, un validador sin IA lo comprueba y Legal aprueba antes de publicar.
+              </p>
+            </div>
+
+            {error && <div className="alert bad">{error}</div>}
+
+            {step === "loading" ? (
+              <div className="card">
+                <div className="row"><div className="spinner" /><b>Generando el resumen claro… {elapsed}s</b></div>
+                <ol className="steps small">
+                  <li className="done">Póliza recibida ({source.length.toLocaleString("es-PE")} caracteres)</li>
+                  <li className={progress > 0 ? "done" : "cur"}>La IA analiza coberturas, exclusiones, montos y plazos</li>
+                  <li className={progress > 0 ? "cur" : ""}>Redactando en lenguaje claro con citas literales{progress > 0 ? ` (${progress.toLocaleString("es-PE")} caracteres)` : ""}</li>
+                  <li>Validación automática de cada cita y cifra contra la póliza</li>
+                </ol>
+                <div className="row">
+                  <span className="small muted">Suele tomar entre 30 y 60 segundos.</span>
+                  <span className="spacer" />
+                  <button className="btn sm" onClick={() => abortRef.current?.abort()}>Cancelar</button>
+                  {sampleId && elapsed >= 20 && (
+                    <button className="btn sm primary" onClick={() => { abortRef.current?.abort(); usePrecomputed(); }}>
+                      Usar resultado precalculado
+                    </button>
+                  )}
+                </div>
+              </div>
+            ) : (
+              <div className="grid2">
+                <div className="card stack">
+                  <h2>1. Carga la póliza</h2>
+                  <div>
+                    <label className="small muted">Póliza de ejemplo (ficticia)</label>
+                    <div className="row" style={{ marginTop: 6 }}>
+                      {SAMPLES.map((s) => (
+                        <button key={s.id} className={"btn sm" + (sampleId === s.id ? " primary" : "")} onClick={() => loadSample(s.id)}>
+                          {s.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                  <div className="drop">
+                    <label style={{ cursor: "pointer" }}>
+                      <b>Subir PDF</b> (con texto, máx. 4 MB)
+                      <input type="file" accept="application/pdf" hidden onChange={(e) => e.target.files?.[0] && onPdf(e.target.files[0])} />
+                    </label>
+                  </div>
+                  {pdfInfo && <div className="alert ok small">{pdfInfo}</div>}
+                  <div>
+                    <div className="row">
+                      <label className="small muted">…o pega el texto de la póliza</label>
+                      <span className="spacer" />
+                      <span className={"small " + (source.length > MAX_CHARS ? "" : "muted")} style={{ color: source.length > MAX_CHARS ? "var(--bad)" : undefined }}>
+                        {source.length.toLocaleString("es-PE")} / {MAX_CHARS.toLocaleString("es-PE")}
+                      </span>
+                    </div>
+                    <textarea
+                      className="src"
+                      value={source}
+                      placeholder="Condiciones generales y particulares…"
+                      onChange={(e) => {
+                        setSource(e.target.value);
+                        setSampleId(null);
+                      }}
+                    />
+                  </div>
+                </div>
+
+                <div className="card stack">
+                  <h2>2. Ajusta y genera</h2>
+                  <div className="row">
+                    <label className="small muted" style={{ width: 120 }}>Trato al cliente</label>
+                    <select className="text" value={tono} onChange={(e) => setTono(e.target.value as "tu" | "usted")}>
+                      <option value="tu">Cercano (tú)</option>
+                      <option value="usted">Formal (usted)</option>
+                    </select>
+                  </div>
+                  <div className="row">
+                    <label className="small muted" style={{ width: 120 }}>Socio comercial</label>
+                    <input className="text" value={partner.nombre} placeholder="Nombre del socio" onChange={(e) => setPartner({ ...partner, nombre: e.target.value })} />
+                    <input type="color" value={partner.color} onChange={(e) => setPartner({ ...partner, color: e.target.value })} title="Color de marca" />
+                  </div>
+                  <div className="row">
+                    <label className="small muted" style={{ width: 120 }}>Logo (opcional)</label>
+                    <input type="file" accept="image/*" onChange={(e) => e.target.files?.[0] && onLogo(e.target.files[0])} />
+                  </div>
+                  {needCode && (
+                    <div className="row">
+                      <label className="small muted" style={{ width: 120 }}>Código de acceso</label>
+                      <input
+                        className="text"
+                        value={accessCode}
+                        onChange={(e) => {
+                          setAccessCode(e.target.value);
+                          ss("pc-code", e.target.value);
+                        }}
+                      />
+                    </div>
+                  )}
+                  <div className="row">
+                    <button className="btn primary" onClick={generate} disabled={!source.trim()}>
+                      Generar resumen claro
+                    </button>
+                    {sampleId && (
+                      <button className="btn ghost sm" onClick={usePrecomputed} title="Para demos sin conexión o si la API está lenta">
+                        Usar resultado precalculado
+                      </button>
+                    )}
+                  </div>
+                  <p className="small muted" style={{ margin: 0 }}>
+                    El texto se envía al servidor y de ahí al modelo de IA configurado, sin guardarse. No cargues pólizas con datos personales reales.
+                  </p>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+
+        {step === "result" && resumen && meta && (
+          <>
+            <div className="metrics noprint">
+              <div className="metric"><div className="v">{meta.segundos}s</div><div className="l">Tiempo de generación{meta.precalculado ? " (precalculado)" : ""}</div></div>
+              <div className="metric"><div className="v" style={{ color: stats.pct === 100 ? "var(--ok)" : "var(--warn)" }}>{stats.pct}%</div><div className="l">Citas verificadas literalmente ({stats.ver}/{stats.total})</div></div>
+              <div className="metric"><div className="v">{stats.cifrasOk}/{stats.total}</div><div className="l">Ítems con cifras respaldadas</div></div>
+              <div className="metric"><div className="v">{stats.legSrc.inflesz} → {stats.legOut.inflesz}</div><div className="l">Legibilidad INFLESZ (póliza → resumen)<br />{stats.legSrc.nivel} → {stats.legOut.nivel}</div></div>
+              <div className="metric"><div className="v">{stats.legSrc.palabras.toLocaleString("es-PE")} → {stats.legOut.palabras.toLocaleString("es-PE")}</div><div className="l">Palabras a leer</div></div>
+              {stats.clauses.length > 0 && <div className="metric"><div className="v">{stats.covered.length}/{stats.clauses.length}</div><div className="l">Artículos de la póliza reflejados</div></div>}
+            </div>
+
+            <div className="tabs noprint">
+              <button className={"tab" + (tab === "legal" ? " active" : "")} onClick={() => setTab("legal")}>
+                Revisión de Legal {stats.blocking > 0 && <span className="chip bad">{stats.blocking} por resolver</span>}
+              </button>
+              <button className={"tab" + (tab === "cliente" ? " active" : "")} onClick={() => setTab("cliente")}>
+                Vista del cliente {approval ? <span className="chip ok">Aprobado</span> : <span className="chip neutral">Borrador</span>}
+              </button>
+            </div>
+
+            {tab === "cliente" && (
+              <div className="stack">
+                <div className="row noprint">
+                  <button className="btn" onClick={exportHtml}>Descargar HTML{approval ? "" : " (borrador)"}</button>
+                  <button className="btn" onClick={() => window.print()}>Imprimir / Guardar PDF</button>
+                  {!approval && <span className="small muted">Mientras Legal no apruebe, todo lo que exportes lleva la marca «BORRADOR – NO PUBLICAR».</span>}
+                </div>
+                <ClientDoc resumen={resumen} items={items} partner={partner} approval={approval} sourceHash={hash} modelo={meta.modelo} />
+                <style>{DOC_CSS}</style>
+              </div>
+            )}
+
+            {tab === "legal" && (
+              <div className="stack noprint">
+                {stats.noCubre === 0 && <div className="alert bad">No se detectaron exclusiones en el resumen: revisar la póliza antes de aprobar.</div>}
+                {stats.faltantes.length > 0 && (
+                  <div className="alert bad">
+                    Faltan secciones clave en el resumen: {stats.faltantes.map((s) => SECCION_TITULO[s].titulo).join(", ")}. Verificar si la póliza las trata antes de aprobar.
+                  </div>
+                )}
+                {resumen.notas_para_legal.length > 0 && (
+                  <div className="alert warn">
+                    <b>Notas de la IA para Legal:</b>
+                    <ul style={{ margin: "4px 0 0", paddingLeft: 20 }}>{resumen.notas_para_legal.map((n, k) => <li key={k}>{n}</li>)}</ul>
+                  </div>
+                )}
+                {stats.clauses.length > stats.covered.length && (
+                  <details className="alert warn">
+                    <summary>
+                      {stats.clauses.length - stats.covered.length} artículos de la póliza no están reflejados en ninguna cita. Ver cuáles.
+                    </summary>
+                    <p className="small" style={{ margin: "6px 0 0" }}>
+                      {stats.clauses.filter((c) => !stats.covered.includes(c)).map((c) => c.ref).join(" · ")}
+                    </p>
+                  </details>
+                )}
+
+                <div className="card row">
+                  <b>Aprobación</b>
+                  <input className="text" placeholder="Nombre del revisor de Legal" value={revisor} onChange={(e) => setRevisor(e.target.value)} />
+                  <button className="btn ok" disabled={stats.blocking > 0 || !revisor.trim() || !!approval} onClick={approve}>
+                    {approval ? "✓ Aprobado" : "Aprobar para publicar"}
+                  </button>
+                  <span className="small muted">
+                    {approval
+                      ? `Aprobado por ${approval.revisor} · ${approval.fecha}`
+                      : stats.blocking > 0
+                        ? `Bloqueado: ${stats.blocking} ítem(s) sin cita o cifra verificada. Corrígelos, descártalos o confírmalos manualmente.`
+                        : "Todas las citas y cifras están verificadas."}
+                  </span>
+                  <span className="spacer" />
+                  <label className="small"><input type="checkbox" checked={onlyIssues} onChange={(e) => setOnlyIssues(e.target.checked)} /> Solo pendientes</label>
+                </div>
+
+                <div className="review">
+                  <div>
+                    {SECCIONES.map((sec) => {
+                      const list = items.filter((i) => i.seccion === sec && (!onlyIssues || isBlocking(i)));
+                      if (!list.length) return null;
+                      return (
+                        <div key={sec}>
+                          <div className="sechead">{SECCION_TITULO[sec].icono} {SECCION_TITULO[sec].titulo}</div>
+                          {list.map((i) => (
+                            <ItemCard key={i.id} i={i} selected={sel === i.id} onSelect={() => setSel(i.id)} onChange={(p) => update(i.id, p)} />
+                          ))}
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="card sourcepane">
+                    <div className="small muted" style={{ fontFamily: "system-ui", marginBottom: 8 }}>
+                      Póliza original · {selItem ? <>resaltado: <b>{selItem.referencia}</b></> : "haz clic en un ítem para ubicar su cita"}
+                    </div>
+                    {sourceView}
+                  </div>
+                </div>
+              </div>
+            )}
+            <p className="small muted noprint" style={{ marginTop: 16 }}>
+              Modelo: {meta.modelo} · Prompt {meta.prompt} · Tokens: {meta.tokens_entrada.toLocaleString("es-PE")} entrada / {meta.tokens_salida.toLocaleString("es-PE")} salida · Huella fuente {hash.slice(0, 12)}…
+            </p>
+          </>
+        )}
+      </div>
+    </>
+  );
+}
+
+function ItemCard({
+  i,
+  selected,
+  onSelect,
+  onChange,
+}: {
+  i: ReviewItem;
+  selected: boolean;
+  onSelect: () => void;
+  onChange: (p: Partial<ReviewItem>) => void;
+}) {
+  const [editing, setEditing] = useState(false);
+  const blocked = isBlocking(i);
+  const citaChip =
+    i.v.cita === "verificada" ? (
+      <span className="chip ok">✓ Cita literal verificada</span>
+    ) : i.v.cita === "aproximada" ? (
+      <span className="chip warn">≈ Cita aproximada ({Math.round(i.v.similitud * 100)}%)</span>
+    ) : (
+      <span className="chip bad">✗ Cita no encontrada</span>
+    );
+
+  return (
+    <div className={"ritem" + (selected ? " sel" : "") + (blocked ? " blocked" : "") + (i.estado === "descartado" ? " discarded" : "")} onClick={onSelect}>
+      <div className="row" style={{ gap: 6 }}>
+        <b style={{ fontSize: 14 }}>{i.titulo}</b>
+        <span className="spacer" />
+        {citaChip}
+        {i.v.cifrasSinRespaldo.length > 0 && <span className="chip bad">Cifra sin respaldo: {i.v.cifrasSinRespaldo.join(", ")}</span>}
+        {i.citaModelo && !i.editado && <span className="chip neutral" title={`Cita propuesta por la IA: “${i.citaModelo}”`}>⚓ Anclada al texto exacto</span>}
+        {i.editado && <span className="chip neutral">Editado por revisor</span>}
+        {i.override && <span className="chip warn">Confirmado manualmente</span>}
+      </div>
+      {editing ? (
+        <div className="stack" style={{ marginTop: 8 }} onClick={(e) => e.stopPropagation()}>
+          <label className="small muted">Texto claro</label>
+          <textarea value={i.texto_claro} onChange={(e) => onChange({ texto_claro: e.target.value })} />
+          <label className="small muted">Cita literal (debe existir en la póliza)</label>
+          <textarea value={i.cita_literal} onChange={(e) => onChange({ cita_literal: e.target.value })} />
+          <div className="row">
+            <button className="btn sm" onClick={() => setEditing(false)}>Listo</button>
+            {i.editado && (
+              <button className="btn sm ghost" onClick={() => onChange({ texto_claro: i.original.texto_claro, cita_literal: i.original.cita_literal })}>
+                Restaurar original
+              </button>
+            )}
+          </div>
+        </div>
+      ) : (
+        <>
+          <div style={{ marginTop: 4 }}>{i.texto_claro}</div>
+          <div className="cita">“{i.cita_literal}” — {i.referencia}</div>
+          {i.citaModelo && (
+            <details className="small muted" style={{ marginTop: 4 }} onClick={(e) => e.stopPropagation()}>
+              <summary>La IA citó con diferencias; el sistema la reemplazó por el texto exacto de la póliza</summary>
+              <div className="cita" style={{ textDecoration: "line-through" }}>“{i.citaModelo}”</div>
+            </details>
+          )}
+        </>
+      )}
+      <div className="row" style={{ marginTop: 8 }} onClick={(e) => e.stopPropagation()}>
+        {!editing && i.estado !== "descartado" && <button className="btn sm" onClick={() => setEditing(true)}>Editar</button>}
+        {i.estado === "descartado" ? (
+          <button className="btn sm" onClick={() => onChange({ estado: "pendiente" })}>Restaurar</button>
+        ) : (
+          <button className="btn sm ghost" onClick={() => onChange({ estado: "descartado" })}>Descartar</button>
+        )}
+        {(i.v.cita !== "verificada" || i.v.cifrasSinRespaldo.length > 0) && i.estado !== "descartado" && (
+          <label className="small">
+            <input type="checkbox" checked={i.override} onChange={(e) => onChange({ override: e.target.checked })} /> Lo revisé contra la póliza y lo confirmo
+          </label>
+        )}
+        <span className="spacer" />
+        <span className="small muted">Importancia {i.importancia}</span>
+      </div>
+    </div>
+  );
+}

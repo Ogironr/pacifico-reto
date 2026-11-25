@@ -1,0 +1,404 @@
+{
+  "resumen": {
+    "producto": {
+      "nombre": "Seguro de Protección de Tarjetas \"Tarjeta Segura Horizonte\"",
+      "aseguradora": "Andina Protege Compañía de Seguros S.A.",
+      "socio_comercial": "Banco Horizonte S.A.",
+      "numero_poliza": "AP-TAR-2026-00093310",
+      "vigencia": "Mensual renovable automáticamente. Inicio: 00:00 horas del 25/11/2026.",
+      "prima": "S/ 14.90 mensuales (incluye IGV). Cargo mensual automático en la tarjeta de crédito terminada en 5523, en la fecha de facturación (día 20 de cada mes)."
+    },
+    "en_una_frase": "Te protege contra fraudes, robos y daños en tus tarjetas de crédito y débito emitidas por Banco Horizonte S.A.",
+    "items": [
+      {
+        "seccion": "cubre",
+        "titulo": "Uso fraudulento de tarjeta",
+        "texto_claro": "Cubre cargos hechos por terceros con tu tarjeta física robada, hurtada o perdida hasta 72 horas antes del bloqueo, sin usar clave secreta.",
+        "cita_literal": "LA COMPAÑÍA indemnizará los cargos efectuados por terceros con la TARJETA ASEGURADA mediante la presentación física del plástico, dentro de las setenta y dos (72) horas anteriores al BLOQUEO, siempre que dichas operaciones no hayan requerido el ingreso de la clave secreta.",
+        "referencia": "Art. 4.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Clonación de tarjeta",
+        "texto_claro": "Cubre cargos hechos con tarjeta clonada hasta 30 días antes del bloqueo, si conservas la tarjeta original al avisar.",
+        "cita_literal": "LA COMPAÑÍA indemnizará los cargos efectuados mediante una tarjeta clonada dentro de los treinta (30) días calendario anteriores al BLOQUEO, siempre que el ASEGURADO conservara en su poder el plástico original al momento del aviso.",
+        "referencia": "Art. 4.2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Robo de efectivo",
+        "texto_claro": "Cubre el robo del dinero que retires con tu tarjeta hasta 2 horas después y en un radio de 1 km del retiro.",
+        "cita_literal": "LA COMPAÑÍA indemnizará el dinero en efectivo retirado por el ASEGURADO con la TARJETA ASEGURADA en cajeros automáticos o ventanillas de Banco Horizonte S.A. o de otras entidades, que le sea robado dentro de las dos (2) horas siguientes al retiro y en un radio no mayor de un (1) kilómetro del lugar donde se efectuó.",
+        "referencia": "Art. 4.3",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Retiro forzado",
+        "texto_claro": "Cubre retiros o compras que te obliguen a hacer bajo amenaza o violencia, incluso con clave secreta, hasta S/ 8,000.",
+        "cita_literal": "LA COMPAÑÍA indemnizará los retiros, transferencias o compras que el ASEGURADO se haya visto obligado a efectuar o permitir conforme a la definición del numeral 2.7, incluyendo aquellos realizados con clave secreta, hasta S/ 3,000.00 (Plan Básico) o S/ 8,000.00 (Plan Plus) por evento, siempre que las operaciones se hayan efectuado dentro de las seis (6) horas siguientes al inicio del hecho delictivo y que la denuncia policial describa expresamente la violencia o amenaza sufrida.",
+        "referencia": "Art. 4.4",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Gastos médicos por retiro forzado",
+        "texto_claro": "En Plan Plus, cubre hasta S/ 2,000 por gastos médicos por lesiones sufridas durante retiro forzado.",
+        "cita_literal": "Se cubren adicionalmente, solo en el Plan Plus, gastos médicos derivados de lesiones sufridas durante el retiro forzado hasta S/ 2,000.00.",
+        "referencia": "Art. 4.4",
+        "importancia": "media"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Robo de documentos y bolso",
+        "texto_claro": "Reembolsa gastos por robo con violencia de documentos, cartera, bolso y llaves hasta S/ 800.",
+        "cita_literal": "LA COMPAÑÍA reembolsará los gastos de reposición de documento nacional de identidad, licencia de conducir y pasaporte, así como el valor de la cartera, billetera o bolso y la reposición de llaves y cerraduras del domicilio, hasta S/ 300.00 (Plan Básico) o S/ 800.00 (Plan Plus) por evento, contra presentación de comprobantes de pago.",
+        "referencia": "Art. 4.5",
+        "importancia": "media"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Compras protegidas (Plan Plus)",
+        "texto_claro": "Cubre robo o daño accidental de compras nuevas hechas con la tarjeta hasta 30 días después, con límite anual de S/ 5,000 y deducible de S/ 50.",
+        "cita_literal": "LA COMPAÑÍA indemnizará el robo o daño accidental de las compras protegidas ocurrido dentro de los treinta (30) días calendario siguientes a la fecha de compra, hasta S/ 2,500.00 por evento y S/ 5,000.00 por año.",
+        "referencia": "Art. 4.6",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Compras por internet no reconocidas",
+        "texto_claro": "Cubre compras por internet no reconocidas sin autenticación, dentro del límite de compras protegidas.",
+        "cita_literal": "se cubrirán las compras por internet no reconocidas por el ASEGURADO, siempre que no hayan sido autenticadas mediante clave secreta, código de verificación o protocolo de autenticación reforzada, y que el ASEGURADO no haya sido víctima de las modalidades descritas en el numeral 2.10.",
+        "referencia": "Art. 4.6",
+        "importancia": "media"
+      },
+      {
+        "seccion": "cubre",
+        "titulo": "Límite de eventos",
+        "texto_claro": "El seguro cubre hasta 2 eventos por año, sumando todas las coberturas y sin pasar el límite anual.",
+        "cita_literal": "La presente póliza otorga cobertura hasta un máximo de dos (2) eventos por año de vigencia, considerando todas las coberturas en conjunto, y sin exceder la suma asegurada anual indicada en las Condiciones Particulares.",
+        "referencia": "Art. 4.7",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Operaciones con clave secreta",
+        "texto_claro": "No cubre operaciones hechas con clave secreta, salvo retiro forzado.",
+        "cita_literal": "LA COMPAÑÍA no indemnizará las pérdidas que sean consecuencia directa o indirecta de: a) Operaciones realizadas con la clave secreta, conforme a la definición del numeral 2.8, cualquiera fuese la forma en que el tercero la hubiese obtenido, salvo en el supuesto de retiro forzado previsto en el numeral 4.4.",
+        "referencia": "Art. 5.1 a)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Fraudes por phishing y similares",
+        "texto_claro": "No cubre fraudes por phishing, smishing, vishing ni fraudes donde diste tus datos voluntariamente.",
+        "cita_literal": "b) Fraudes en los que el ASEGURADO, de manera voluntaria aunque engañado, haya proporcionado a terceros sus datos, claves secretas, códigos de verificación o haya instalado aplicaciones de acceso remoto, incluyendo las modalidades de phishing, smishing y vishing definidas en el numeral 2.10.",
+        "referencia": "Art. 5.1 b)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Operaciones de familiares o convivientes",
+        "texto_claro": "No cubre operaciones hechas por familiares, convivientes o personas que vivan contigo.",
+        "cita_literal": "c) Operaciones realizadas por el cónyuge, conviviente, parientes hasta el cuarto grado de consanguinidad o segundo de afinidad, trabajadores del hogar o cualquier persona que habite con el ASEGURADO, o con su complicidad.",
+        "referencia": "Art. 5.1 c)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Operaciones antes del bloqueo",
+        "texto_claro": "No cubre operaciones hechas más de 72 horas antes del bloqueo (robo, hurto, extravío) o más de 30 días antes (clonación).",
+        "cita_literal": "d) Operaciones efectuadas con más de setenta y dos (72) horas de anticipación al BLOQUEO en los supuestos de robo, hurto o extravío, o con más de treinta (30) días en el caso de clonación.",
+        "referencia": "Art. 5.1 d)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Operaciones después del bloqueo",
+        "texto_claro": "No cubre operaciones hechas después del bloqueo de la tarjeta.",
+        "cita_literal": "e) Operaciones realizadas después del BLOQUEO.",
+        "referencia": "Art. 5.1 e)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Operaciones no cubiertas",
+        "texto_claro": "No cubre transferencias, pagos, recargas, criptoactivos ni apuestas, salvo retiro forzado.",
+        "cita_literal": "f) Transferencias a cuentas propias o de terceros, pagos de servicios, recargas, compras de criptoactivos o apuestas en línea, salvo en el supuesto de retiro forzado.",
+        "referencia": "Art. 5.1 f)",
+        "importancia": "media"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Compras sin tarjeta física",
+        "texto_claro": "No cubre compras por internet o teléfono, salvo las incluidas en compras protegidas del Plan Plus.",
+        "cita_literal": "g) Operaciones de comercio electrónico, comercio telefónico o compras sin presencia física de la tarjeta, salvo lo previsto en el numeral 4.6 para el Plan Plus.",
+        "referencia": "Art. 5.1 g)",
+        "importancia": "media"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Uso en el extranjero sin activación",
+        "texto_claro": "No cubre robos ocurridos en el extranjero si no activaste el uso en el extranjero y no bloqueaste la tarjeta en 24 horas.",
+        "cita_literal": "h) Operaciones realizadas fuera del territorio peruano en los supuestos de robo, hurto o extravío ocurridos en el extranjero, cuando el ASEGURADO no haya activado previamente la opción de \"uso en el extranjero\" en los canales de Banco Horizonte S.A., o cuando el BLOQUEO no se haya efectuado dentro de las veinticuatro (24) horas siguientes al hecho.",
+        "referencia": "Art. 5.1 h)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Robo o hurto de efectivo fuera de condiciones",
+        "texto_claro": "No cubre robo o hurto de efectivo retirado por terceros o fuera del tiempo y lugar indicados.",
+        "cita_literal": "i) Robo de efectivo retirado por un tercero distinto del ASEGURADO, o hurto del efectivo retirado, o robo ocurrido fuera del tiempo o distancia indicados en el numeral 4.3.",
+        "referencia": "Art. 5.1 i)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Falta de custodia",
+        "texto_claro": "No cubre pérdidas por no cuidar bien tu tarjeta o clave secreta, como anotarla en la tarjeta o entregarla a otros.",
+        "cita_literal": "j) Pérdidas derivadas de la falta de custodia diligente de la TARJETA ASEGURADA y de la clave secreta, entendiéndose como tal, entre otros, anotar la clave en la propia tarjeta o en documentos que se porten junto con ella, o entregar la tarjeta a terceros.",
+        "referencia": "Art. 5.1 j)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Cargos financieros y daños morales",
+        "texto_claro": "No cubre intereses, comisiones, penalidades, lucro cesante ni daño moral por fraudes.",
+        "cita_literal": "k) Intereses, comisiones, gastos, penalidades, portes, membresías o cualquier otro cargo financiero generado por las operaciones fraudulentas, así como el lucro cesante y el daño moral.",
+        "referencia": "Art. 5.1 k)",
+        "importancia": "media"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Exclusiones en compras protegidas",
+        "texto_claro": "No cubre joyas, relojes caros, animales, vehículos, celulares, usados o dejados sin vigilancia en compras protegidas.",
+        "cita_literal": "l) Compras protegidas consistentes en dinero, cheques de viaje, joyas, relojes de valor superior a S/ 1,500.00, animales, plantas, vehículos motorizados, bienes perecibles, bienes usados o reacondicionados, teléfonos celulares, y bienes dejados sin vigilancia en lugares públicos o en vehículos.",
+        "referencia": "Art. 5.1 l)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Actos dolosos del asegurado",
+        "texto_claro": "No cubre pérdidas por actos dolosos o fraudes cometidos por ti, ni desconocimiento de operaciones hechas por ti.",
+        "cita_literal": "m) Actos dolosos o fraudulentos del ASEGURADO, incluyendo el desconocimiento de operaciones efectivamente realizadas o autorizadas por este.",
+        "referencia": "Art. 5.1 m)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Eventos por guerra o desastres",
+        "texto_claro": "No cubre pérdidas por guerra, terrorismo, desastres naturales o confiscación por autoridad.",
+        "cita_literal": "n) Guerra, terrorismo, conmoción civil, confiscación por autoridad, reacción nuclear y fenómenos de la naturaleza.",
+        "referencia": "Art. 5.1 n)",
+        "importancia": "media"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Siniestros en carencia o suspensión",
+        "texto_claro": "No cubre siniestros durante la carencia inicial ni si la cobertura está suspendida por falta de pago.",
+        "cita_literal": "o) Siniestros ocurridos durante el período de carencia previsto en el numeral 8.2 o durante la suspensión de cobertura por falta de pago prevista en el numeral 7.3.",
+        "referencia": "Art. 5.1 o)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "no_cubre",
+        "titulo": "Operaciones asumidas por Banco Horizonte",
+        "texto_claro": "No cubre operaciones que Banco Horizonte ya haya asumido o devuelto para evitar doble pago.",
+        "cita_literal": "p) Operaciones que Banco Horizonte S.A. haya asumido o devuelto al ASEGURADO en cumplimiento de su propia responsabilidad como emisor, a fin de evitar una doble indemnización.",
+        "referencia": "Art. 5.1 p)",
+        "importancia": "media"
+      },
+      {
+        "seccion": "montos",
+        "titulo": "Suma asegurada y límites",
+        "texto_claro": "Tu seguro cubre hasta S/ 12,000 por evento y S/ 24,000 al año, con máximo 2 eventos anuales.",
+        "cita_literal": "Suma asegurada por evento: S/ 12,000.00 Suma asegurada anual: S/ 24,000.00 (máximo 2 eventos por año)",
+        "referencia": "Condiciones Particulares",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "montos",
+        "titulo": "Deducibles",
+        "texto_claro": "No hay deducible para uso fraudulento y clonación. Para robo de efectivo y compras protegidas, deducible es S/ 50 por evento.",
+        "cita_literal": "Deducibles: no se aplica deducible a las coberturas de uso fraudulento y clonación. Para las coberturas de robo de dinero en efectivo y compras protegidas se aplicará un deducible de S/ 50.00 por evento.",
+        "referencia": "Art. 6.2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "montos",
+        "titulo": "Prima mensual",
+        "texto_claro": "Pagas S/ 14.90 al mes, incluido IGV, cargado automáticamente en tu tarjeta de crédito el día 20.",
+        "cita_literal": "PRIMA COMERCIAL: S/ 14.90 mensuales (incluye IGV). Cargo mensual automático en la tarjeta de crédito terminada en 5523, en la fecha de facturación (día 20 de cada mes).",
+        "referencia": "Condiciones Particulares",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "plazos",
+        "titulo": "Plazo para aviso",
+        "texto_claro": "Debes bloquear la tarjeta de inmediato, denunciar en 48 horas y avisar a la aseguradora en 10 días hábiles.",
+        "cita_literal": "Bloqueo inmediato de la tarjeta ante Banco Horizonte S.A.; denuncia policial dentro de las cuarenta y ocho (48) horas; aviso a LA COMPAÑÍA dentro de los diez (10) días hábiles.",
+        "referencia": "Resumen de la póliza, punto 8",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "plazos",
+        "titulo": "Carencia",
+        "texto_claro": "Hay carencia de 15 días para todas las coberturas y 30 días para compras protegidas.",
+        "cita_literal": "Se establece un período de carencia de quince (15) días calendario contados desde el inicio de vigencia para todas las coberturas, y de treinta (30) días calendario para la cobertura de compras protegidas.",
+        "referencia": "Art. 8.2",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Bloquea la tarjeta",
+        "texto_claro": "Bloquea tu tarjeta de inmediato llamando al (01) 555-0300 opción 1 o por la banca móvil o internet.",
+        "cita_literal": "Efectuar el BLOQUEO de la TARJETA ASEGURADA de manera inmediata a través de la Banca Telefónica de Banco Horizonte S.A. (01) 555-0300, opción 1, disponible las veinticuatro (24) horas, del aplicativo móvil o de la banca por internet, conservando el código de bloqueo.",
+        "referencia": "Art. 9.1 a)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Denuncia policial",
+        "texto_claro": "Presenta denuncia policial en 48 horas, describiendo violencia o amenaza si hubo robo o retiro forzado.",
+        "cita_literal": "Presentar la denuncia policial dentro de las cuarenta y ocho (48) horas siguientes a la ocurrencia del hecho o a la toma de conocimiento de las operaciones no reconocidas, debiendo describir expresamente la modalidad y, en caso de robo o retiro forzado, la violencia o amenaza sufrida.",
+        "referencia": "Art. 9.1 b)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Reclama a Banco Horizonte",
+        "texto_claro": "Haz el reclamo a Banco Horizonte para que evalúe su responsabilidad en las operaciones no reconocidas.",
+        "cita_literal": "Presentar el reclamo correspondiente ante Banco Horizonte S.A. por las operaciones no reconocidas, a fin de que este determine su propia responsabilidad conforme a la normativa vigente.",
+        "referencia": "Art. 9.1 c)",
+        "importancia": "media"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Aviso a aseguradora",
+        "texto_claro": "Avísale a la aseguradora en 10 días hábiles por teléfono, correo o en agencias de Banco Horizonte.",
+        "cita_literal": "Dar aviso del siniestro a LA COMPAÑÍA dentro de los diez (10) días hábiles siguientes a la ocurrencia o a la toma de conocimiento, a través de la Central de Siniestros (01) 555-0188, de lunes a viernes de 9:00 a 18:00 horas y sábados de 9:00 a 13:00 horas; el correo siniestros.tarjeta@andinaprotege.com.pe; o en cualquier agencia de Banco Horizonte S.A.",
+        "referencia": "Art. 9.1 d)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Entrega documentos",
+        "texto_claro": "Entrega documentos como denuncia, bloqueo, estado de cuenta y comprobantes según el caso para evaluar el siniestro.",
+        "cita_literal": "Para la evaluación del siniestro, el ASEGURADO deberá presentar: a) Formulario de declaración de siniestro firmado. b) Copia del documento de identidad. c) Copia certificada de la denuncia policial. d) Constancia de BLOQUEO con fecha, hora y código. e) Estado de cuenta o reporte de movimientos emitido por Banco Horizonte S.A. en el que figuren las operaciones no reconocidas. f) Respuesta de Banco Horizonte S.A. al reclamo previsto en el literal (c) del numeral 9.1, o constancia de su presentación cuando hubieran transcurrido más de treinta (30) días sin respuesta.",
+        "referencia": "Art. 10.1 a) a f)",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Documentos según cobertura",
+        "texto_claro": "Para robo de efectivo, compras protegidas, documentos o gastos médicos, entrega comprobantes y otros documentos específicos.",
+        "cita_literal": "g) Para robo de efectivo: voucher o constancia del retiro con indicación de hora y lugar. h) Para compras protegidas: comprobante de pago del bien, voucher de la TARJETA ASEGURADA, y en caso de daño, el bien dañado o informe técnico. i) Para documentos y llaves: comprobantes de pago de su reposición. j) Para gastos médicos por retiro forzado: informe médico y comprobantes de pago.",
+        "referencia": "Art. 10.1 g) a j)",
+        "importancia": "media"
+      },
+      {
+        "seccion": "como_reclamar",
+        "titulo": "Respuesta y pago",
+        "texto_claro": "La aseguradora responde en 30 días tras recibir todo y paga en 30 días después de aprobar el siniestro.",
+        "cita_literal": "LA COMPAÑÍA deberá aprobar o rechazar el siniestro dentro de los treinta (30) días calendario siguientes a la recepción completa de la documentación; vencido dicho plazo sin pronunciamiento, el siniestro se entenderá consentido. El pago se efectuará dentro de los treinta (30) días calendario siguientes a la aprobación o consentimiento.",
+        "referencia": "Art. 10.3",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "Derecho de arrepentimiento",
+        "texto_claro": "Puedes cancelar el seguro en 15 días desde que recibes el certificado, si no usaste la cobertura, y te devuelven la prima.",
+        "cita_literal": "el ASEGURADO podrá resolver el contrato sin expresión de causa ni penalidad dentro de los quince (15) días calendario siguientes a la recepción del Certificado de Seguro, siempre que no haya hecho uso de ninguna cobertura.",
+        "referencia": "Art. 11.1",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "Cómo cancelar el seguro",
+        "texto_claro": "Puedes cancelar el seguro en cualquier momento con los mismos medios usados para contratar. La cancelación rige desde el siguiente mes y no hay devolución del mes en curso.",
+        "cita_literal": "El ASEGURADO podrá resolver el contrato en cualquier momento y sin expresión de causa, mediante los mismos medios utilizados para la contratación, incluyendo la banca telefónica y el aplicativo de Banco Horizonte S.A. La resolución surtirá efecto a partir del primer día del mes siguiente a la solicitud, sin que proceda la devolución de la prima del mes en curso.",
+        "referencia": "Art. 12.1",
+        "importancia": "media"
+      },
+      {
+        "seccion": "pagos_y_cancelacion",
+        "titulo": "Suspensión y extinción",
+        "texto_claro": "Si no pagas la prima en 30 días, la cobertura se suspende; si pasan 90 días sin pagar, el contrato termina.",
+        "cita_literal": "Si el cargo no pudiera efectuarse por falta de saldo o de línea disponible, por bloqueo de la cuenta o por cualquier otra causa no imputable a LA COMPAÑÍA, la cobertura quedará suspendida transcurridos treinta (30) días calendario desde el vencimiento de la prima impaga, previa comunicación al ASEGURADO con una anticipación no menor de quince (15) días. Si la prima permanece impaga por noventa (90) días, el contrato se extinguirá.",
+        "referencia": "Art. 7.3",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "contactos",
+        "titulo": "Central de siniestros",
+        "texto_claro": "Para avisar un siniestro llama al (01) 555-0188 o escribe a siniestros.tarjeta@andinaprotege.com.pe.",
+        "cita_literal": "Central de siniestros: (01) 555-0188 / siniestros.tarjeta@andinaprotege.com.pe",
+        "referencia": "Resumen de la póliza, punto 9",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "contactos",
+        "titulo": "Bloqueo de tarjeta 24 horas",
+        "texto_claro": "Para bloquear tu tarjeta llama al (01) 555-0300 opción 1, disponible 24 horas.",
+        "cita_literal": "BLOQUEO DE TARJETAS (24 HORAS): Banca Telefónica Banco Horizonte (01) 555-0300, opción 1.",
+        "referencia": "Condiciones Particulares",
+        "importancia": "alta"
+      },
+      {
+        "seccion": "contactos",
+        "titulo": "Reclamos y defensa",
+        "texto_claro": "Puedes reclamar a la aseguradora, Defensoría del Asegurado, SBS o INDECOPI si tienes problemas.",
+        "cita_literal": "Mecanismos de reclamo: LA COMPAÑÍA, Defensoría del Asegurado, SBS e INDECOPI.",
+        "referencia": "Resumen de la póliza, punto 11",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Siniestro / Evento",
+        "texto_claro": "Siniestro es un hecho cubierto, como un robo o fraude con tu tarjeta.",
+        "cita_literal": "SINIESTRO / EVENTO: Ocurrencia de un hecho cubierto.",
+        "referencia": "Art. 2.12",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Deducible",
+        "texto_claro": "Deducible es la parte que pagas tú en algunos casos antes de que el seguro pague.",
+        "cita_literal": "Deducibles: no se aplica deducible a las coberturas de uso fraudulento y clonación. Para las coberturas de robo de dinero en efectivo y compras protegidas se aplicará un deducible de S/ 50.00 por evento.",
+        "referencia": "Art. 6.2",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Suma asegurada",
+        "texto_claro": "Suma asegurada es el máximo que el seguro paga por evento o por año.",
+        "cita_literal": "Las sumas aseguradas por evento y anuales, así como los sublímites por cobertura, son los establecidos en las Condiciones Particulares.",
+        "referencia": "Art. 6.1",
+        "importancia": "media"
+      },
+      {
+        "seccion": "glosario",
+        "titulo": "Bloqueo",
+        "texto_claro": "Bloqueo es cuando pides anular tu tarjeta para que no se use más.",
+        "cita_literal": "BLOQUEO: Comunicación efectuada por el ASEGURADO a Banco Horizonte S.A. por los canales habilitados para tal efecto, solicitando la anulación de la TARJETA ASEGURADA, que queda registrada con un código de bloqueo, fecha y hora.",
+        "referencia": "Art. 2.9",
+        "importancia": "media"
+      }
+    ],
+    "notas_para_legal": [
+      "No se encontró teléfono directo para atención general de la aseguradora aparte del central (01) 555-0100.",
+      "No se especifica el procedimiento exacto para la devolución de prima tras derecho de arrepentimiento, solo el plazo de 30 días.",
+      "No se menciona explícitamente el teléfono o correo para contacto con INDECOPI, solo se indica que es un mecanismo de reclamo."
+    ]
+  },
+  "meta": {
+    "modelo": "Azure OpenAI · gpt-4.1-mini-2025-04-14",
+    "prompt": "v1.2-2026-11-24",
+    "segundos": 44,
+    "tokens_entrada": 9311,
+    "tokens_salida": 5935,
+    "precalculado": false
+  }
+}

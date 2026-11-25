@@ -1,0 +1,20 @@
+# Secretos
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Documentos originales: no se publican en el repo público
+# (pólizas reales con datos personales y el correo del proceso)
+docs/polizas/
+Reto.docx
+~$*
+
+# Build y dependencias
+node_modules/
+.next/
+.vercel/
+*.tsbuildinfo
+next-env.d.ts

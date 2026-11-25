@@ -1,0 +1,109 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { indexSource, validateItem, extractNumbers, findClauses, readability, anchorToSource } from "./validate.ts";
+
+const SAMPLES = ["celular", "viaje", "tarjeta"].map((n) => readFileSync(`public/samples/${n}.txt`, "utf8"));
+
+function sentences(src: string): string[] {
+  return src
+    .split(/(?<=\.)\s+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 60 && s.length < 400);
+}
+
+test("citas copiadas literalmente se verifican (aunque cambien saltos de línea y mayúsculas)", () => {
+  for (const src of SAMPLES) {
+    const idx = indexSource(src);
+    const ss = sentences(src).slice(0, 40);
+    assert.ok(ss.length > 10);
+    for (const s of ss) {
+      const variant = s.replace(/ /g, "\n").toUpperCase();
+      const v = validateItem(idx, "texto", variant);
+      assert.equal(v.cita, "verificada", s);
+      assert.ok(v.rango);
+      // el rango apunta al texto original correcto
+      const clean = (x: string) => x.replace(/\s+/g, " ").toLowerCase().replace(/^[\s"'“”.,;:()\-]+|[\s"'“”.,;:()\-]+$/g, "");
+      assert.equal(clean(src.slice(v.rango![0], v.rango![1])), clean(s));
+    }
+  }
+});
+
+test("citas inventadas NUNCA se verifican (100%)", () => {
+  const invented = [
+    "La compañía cubrirá el robo sin violencia ocurrido en cualquier lugar del mundo sin límite de monto.",
+    "El asegurado podrá reclamar en cualquier momento sin plazo alguno y sin presentar documentos.",
+    "No existe deducible ni franquicia para ningún tipo de siniestro cubierto por la presente póliza.",
+    "La aseguradora devolverá el doble de la prima pagada si el cliente no utiliza el seguro.",
+    "Se cubren los daños causados intencionalmente por el asegurado o sus familiares directos.",
+  ];
+  for (const src of SAMPLES) {
+    const idx = indexSource(src);
+    for (const c of invented) assert.notEqual(validateItem(idx, "x", c).cita, "verificada", c);
+    // y mezclar dos fragmentos reales no contiguos tampoco pasa como verificada
+    const ss = sentences(src);
+    const frank = ss[3].slice(0, 80) + " " + ss[20].slice(-80);
+    assert.notEqual(validateItem(idx, "x", frank).cita, "verificada");
+  }
+});
+
+test("una palabra cambiada degrada a 'aproximada' o 'no_encontrada', nunca 'verificada'", () => {
+  const src = SAMPLES[0];
+  const idx = indexSource(src);
+  const s = sentences(src).find((x) => / no /.test(x))!;
+  const altered = s.replace(/ no /, " sí ");
+  assert.notEqual(validateItem(idx, "x", altered).cita, "verificada");
+});
+
+test("el anclaje solo devuelve texto literal de la póliza y nunca ancla citas inventadas", () => {
+  for (const src of SAMPLES) {
+    const idx = indexSource(src);
+    const ss = sentences(src);
+    for (let k = 0; k + 1 < Math.min(ss.length, 30); k += 2) {
+      // cita imperfecta: recortada y con "..." en medio
+      const w = ss[k].split(" ");
+      const imperfect = w.slice(1, Math.floor(w.length / 2)).join(" ") + " ... " + w.slice(Math.floor(w.length / 2) + 2).join(" ");
+      const a = anchorToSource(idx, imperfect);
+      if (a) assert.equal(validateItem(idx, "x", a).cita, "verificada", a);
+    }
+    for (const c of [
+      "La compañía cubrirá el robo sin violencia ocurrido en cualquier lugar del mundo sin límite de monto.",
+      "No existe deducible ni franquicia para ningún tipo de siniestro cubierto por la presente póliza.",
+    ])
+      assert.equal(anchorToSource(idx, c), null);
+  }
+});
+
+test("cifras del texto claro deben estar en la cita", () => {
+  const src = "El deducible será de S/ 150.00 por evento y el aviso deberá realizarse dentro de los treinta (30) días calendario.";
+  const idx = indexSource(src);
+  const ok = validateItem(idx, "Pagas S/ 150 por evento y avisas en 30 días.", src);
+  assert.deepEqual(ok.cifrasSinRespaldo, []);
+  const bad = validateItem(idx, "Pagas S/ 200 por evento y avisas en 60 días.", src);
+  assert.deepEqual(bad.cifrasSinRespaldo.sort(), ["200", "60"]);
+});
+
+test("extractNumbers normaliza separadores y decimales .00", () => {
+  assert.deepEqual(extractNumbers("S/ 1,500.00"), ["1500"]);
+  assert.deepEqual(extractNumbers("US$ 1.500"), ["1500"]);
+  assert.deepEqual(extractNumbers("entre 30, 48 y 72 horas"), ["30", "48", "72"]);
+  assert.deepEqual(extractNumbers("S/ 29.90 mensuales"), ["2990"]);
+});
+
+test("citas genéricas muy cortas no cuentan como respaldo", () => {
+  const idx = indexSource(SAMPLES[0]);
+  assert.notEqual(validateItem(idx, "x", "LA COMPAÑÍA").cita, "verificada");
+});
+
+test("'una' en el texto claro no exige la cifra 1", () => {
+  const src = "El asegurado deberá presentar la denuncia policial ante la comisaría correspondiente.";
+  const v = validateItem(indexSource(src), "Presenta una denuncia en la comisaría.", src);
+  assert.deepEqual(v.cifrasSinRespaldo, []);
+});
+
+test("detecta artículos y la legibilidad del resumen supera a la de la póliza", () => {
+  for (const src of SAMPLES) assert.ok(findClauses(src).length >= 5);
+  const legal = readability(SAMPLES[0]).inflesz;
+  const claro = readability("Si te roban el celular con violencia, te pagamos. Avisa en 48 horas. Llama al número de la póliza.").inflesz;
+  assert.ok(claro > legal, `${claro} > ${legal}`);
+});
