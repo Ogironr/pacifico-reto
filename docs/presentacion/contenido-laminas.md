@@ -122,20 +122,21 @@ Los dos dolores están conectados por el socio. Cuando hay un siniestro, el clie
 | Documento | Qué es | Riesgo |
 |---|---|---|
 | Celu Seguro · 17 págs. | **Paquete completo**: carta, resumen, condiciones generales y particulares, solicitud y certificado | ⚠ Datos personales que viajarían al modelo |
-| Viajero Seguro · 13 págs. | **Solo el condicionado**: versión «para landing», sin condiciones particulares completas | ⚠ ¿Es la versión vigente? Nadie lo garantiza |
-| Protección de Tarjeta · 4 págs. | **Ficha comercial, no la póliza**: «Priman los términos y condiciones establecidos en la póliza de seguros» | ⚠ Se rechaza; el condicionado oficial (18 págs.) sí pasa |
+| Viajero Seguro · 13 págs. | **Condicionado «para landing»**: generales y particulares en una versión para la web del canal | ⚠ ¿Es la versión vigente? Nadie lo garantiza |
+| Tarjeta Plus · 18 págs. | **Solo condiciones generales**: 3 capítulos y artículos numerados; remite a las «Condiciones Particulares» | ⚠ Sin montos: suma y prima están en las particulares de cada socio |
 
-**Tensión a revisar por Legal · ficha de tarjeta:**
-- Beneficio: «Cobertura ante uso indebido de las tarjetas por **fraude, incluyendo el "cambiazo"**».
-- Exclusión: «**Fraude o estafa de cualquier tipo**, como el uso no autorizado […] a través de Internet».
-- Un control automático detecta la tensión antes de que el texto llegue al cliente. No es un error a señalar, sino una decisión que corresponde a Legal.
+**Lo que hace la curación con cada uno, antes del modelo:**
+- **Celu:** reemplaza 13 datos personales (nombre, correo, documento, IMEI).
+- **Viajero:** Legal firma que es la versión vigente; sin eso no se genera.
+- **Tarjeta Plus:** 8 de 8 secciones mínimas; los montos y la prima salen de las particulares.
+- Además, la ficha comercial de 4 págs. del mismo seguro se rechaza sola: «Priman los términos y condiciones establecidos en la póliza». No es la póliza.
 
 **Afirmación:** **Sin curación, la IA resume rápido el documento equivocado.** Por eso la solución empieza antes del modelo.
 
 **Pie:** Fuente: documentos públicos de producto · los PDF originales no se publican
 
 **Notas del orador (2 min):**
-Este hallazgo cambió el diseño. Pedí tres pólizas y recibí tres tipos de documento: un paquete contractual con datos personales, un condicionado suelto y una ficha comercial. La tensión de la ficha de tarjeta la presento con cuidado: no es un error de la compañía, es exactamente lo que un control debería llevar a Legal y a Cumplimiento antes de que llegue al cliente.
+Este hallazgo cambió el diseño. Pedí tres pólizas y recibí tres formas distintas de documento: un paquete contractual con datos personales de un asegurado, un condicionado armado para la web de un canal y unas condiciones generales que no traen montos porque los deja a las condiciones particulares de cada socio. Esto último conecta con el dolor 2: lo que cambia por socio vive en otro documento, y la solución tiene que separarlo de la cláusula común. Si preguntan por la ficha comercial: es el resumen de marketing del seguro de tarjeta; el control 1 la rechaza porque ella misma dice que priman los términos de la póliza.
 
 **Fuente:** [`docs/analisis-polizas.md`](../analisis-polizas.md).
 
