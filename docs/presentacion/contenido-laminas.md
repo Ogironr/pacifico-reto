@@ -153,7 +153,9 @@ Los dos dolores están conectados por el socio. Cuando hay un siniestro, el clie
 - **En prototipo:** funciona hoy (`app/lib/observaciones.ts`, sin IA). La curación lista cada caso como una observación; Legal elige un criterio o el socio completa el dato, y las respuestas se firman con la fuente como «anexo de curación». El modelo cita el anexo y el validador lo comprueba.
 - **Pendiente:** solo «cómo se cobra y cómo se cancela en su canal». Es el único que lleva etiqueta en la lámina; los demás no la llevan porque funcionan.
 
-**Afirmación:** **La IA marca, no decide:** la curación detecta cada caso y Legal o el socio lo resuelven. La respuesta se firma con la fuente como «anexo de curación» y el resumen la cita.
+**Afirmación:** **Primero certificamos, después la IA interpreta.** La curación, con código e IA, detecta cada caso; Legal y el socio lo resuelven y firman una versión vigente, con responsable y fecha. La IA solo redacta sobre esa versión.
+
+*Por qué este mensaje:* el error más caro es que la IA interprete bien un documento equivocado, desactualizado o ambiguo. Por eso el gobierno va antes de la IA: cada documento tiene responsable, versión vigente y firma. Detalle técnico (para preguntas): las respuestas se firman con la fuente como «anexo de curación» y el resumen las cita.
 
 **Notas del orador (2 min):**
 Pedí tres pólizas y recibí tres formas distintas de documento: un paquete contractual con datos personales de un asegurado, un condicionado armado para la web de un canal y unas condiciones generales que no traen montos. Al leerlas aparecen dos tipos de problema. El primero son ambigüedades que la IA no debe resolver sola. Por ejemplo, «Tarjetas de Débito y/o Crédito»: si lo resume como «y» o como «o», cambia la cobertura; eso lo decide Legal. El segundo son datos que simplemente no están en la póliza: Tarjeta Plus deja diez plazos en «XX», y ese número lo pone cada socio. Por eso la curación marca, Legal o el socio responden, y la respuesta se firma con la fuente. En la demo se ve: el resumen dice «24 horas» y cita la línea del anexo donde el socio lo fijó. Si preguntan por la ficha comercial: es el resumen de marketing del seguro de tarjeta; el control de tipo de documento la rechaza porque ella misma dice que priman los términos de la póliza.
@@ -391,3 +393,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-25: lámina 3. La tabla de conteos se reemplaza por oportunidades de curación en dos columnas: ambigüedades que decide Legal y datos que completa el socio.
 - 2026-11-25: lámina 4. Se reemplaza «qué decidí hacer y qué no» por el flujo de cinco pasos y el alcance de la demo; se quitan la puntuación y el consejo de asesores.
 - 2026-11-25: el prototipo recorre los cinco pasos. Observaciones con anexo de curación firmado, guía de tono de Marketing y plantillas de socio. Lámina 3: se quitan las etiquetas salvo «Pendiente»; lámina 5: cajas 01 y 02 actualizadas.
+- 2026-11-25: lámina 3, nueva afirmación: «Primero certificamos, después la IA interpreta» (gobierno de documentos, responsables y versiones).
