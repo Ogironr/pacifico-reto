@@ -165,28 +165,28 @@ Pedí tres pólizas y recibí tres formas distintas de documento: un paquete con
 ## 04 · Propuesta y criterio
 
 **Etiqueta:** 02 · Propuesta y criterio
-**Título:** Qué decidí hacer, *qué no* y por qué
+**Título:** Cinco pasos: *la IA prepara, las personas certifican*
 
-**✓ Decidí hacer**
-- **Anclar cada frase a su cláusula literal.** Legal no puede firmar lo que no puede verificar.
-- **Validar con código, sin IA.** El rigor no debe depender del modelo que se use.
-- **Curar la fuente antes de generar.** Las tres pólizas públicas lo exigieron.
-- **Plantilla por socio, hecha una vez.** Diseño y Marketing dejan de trabajar por documento.
+**Flujo de la solución** (cada paso con su responsable y lo que entrega al siguiente):
 
-**✗ Decidí no hacer (todavía)**
-- **Chatbot para el cliente.** Responde en vivo sin revisión de Legal: otro producto, más riesgo.
-- **Multiusuario y auditoría persistente.** Sería ambicioso a medias en 48 horas; va en la etapa 2.
-- **Entrenar un modelo propio.** El valor está en el proceso y el control, no en el modelo.
-- **Prometer «de semanas a horas».** Sin línea base, es la hipótesis que el piloto debe medir.
+| Paso | Responsable | Qué hace | Entrega |
+|---|---|---|---|
+| 1 · Curación y análisis | IA + código | Clasifica, anonimiza y lista las observaciones: ambigüedades y datos faltantes | Observaciones |
+| 2 · Certificación | Legal + socio | Resuelve cada observación y firma la fuente vigente | Fuente certificada |
+| 3 · Generación simple | IA + Marketing | Redacta con la guía de tono; cada frase cita su cláusula y un validador sin IA la comprueba | Borrador verificado |
+| 4 · Aprobación | Legal · revisión humana | Revisa lo marcado y firma. Nada sale sin firma | Versión aprobada |
+| 5 · Plantilla del socio | Diseño | El contenido aprobado se acopla a la plantilla de cada socio | Documento listo |
 
-**Afirmación:** **¿Por qué esta y no otra?** Seguir a mano no escala; un «resumen con ChatGPT» es rápido, pero nadie puede firmar lo que no puede verificar. Esta es la única opción que separa lo que la IA hace bien (redactar claro) de lo que solo una persona puede hacer (firmar).
+**✓ En la demo, de punta a punta:** los cinco pasos con las tres pólizas públicas: observaciones, firmas de Legal con huella del texto, guía de tono y plantillas de socios ficticios.
 
-**Consejo de asesores (8,0):** Puse a prueba la decisión con un **consejo de asesores simulados** (perfiles de Bezos, Buffett, Wickman y Musk, construidos a partir de su obra pública): **8,0/10** para el pipeline mínimo demostrable, frente a **4,9** de solo simplificar y **1,3** del pipeline completo.
+**✗ Fuera de alcance, por ahora:** **la difusión por canal** (web del socio, correo, WhatsApp): depende de cada socio. Tampoco un chatbot sin revisión de Legal ni un modelo propio.
+
+**Afirmación:** **¿Por qué esta y no otra?** Un «resumen con ChatGPT» es rápido, pero nadie puede firmar lo que no puede verificar. Aquí la IA hace lo que hace bien (detectar y redactar) y las personas, lo que solo ellas pueden hacer: decidir y firmar.
 
 **Notas del orador (2 min):**
-El correo pide criterio, y criterio es sobre todo lo que decido no hacer. Lo más importante de la columna derecha es «no prometer de semanas a horas»: no tengo línea base y no la voy a inventar. El consejo de asesores es una simulación construida a partir de la obra pública de esas personas, no sus opiniones reales. Lo usé para cuestionar mi propia decisión antes de comprometer las horas.
+La solución tiene cinco pasos y en cada uno queda claro quién responde. La IA hace dos cosas: detecta lo que hay que resolver y redacta en lenguaje simple. Las personas hacen el resto: Legal resuelve las observaciones (con el socio cuando falta un dato suyo) y firma dos veces, la fuente y el resultado; Marketing pone la voz de la marca y Diseño la plantilla de cada socio, una sola vez. La demo recorre los cinco pasos. Lo único que dejé fuera es la difusión, porque depende del canal de cada socio: no es lo mismo la web de una aerolínea que un correo o un WhatsApp.
 
-**Fuentes:** [`docs/backlog.md`](../backlog.md) (Must, Should, Won't) y el veredicto de roast-room en `C:\Users\Giron\Documents\roast-room\sessions\2026-11-25-poliza-clara-pipeline\verdict.md`. Puntajes: A (lo mínimo) 4,9; B (pipeline mínimo demostrable) 8,0; C (pipeline completo) 1,3. Las 15 citas usadas quedaron verificadas.
+**Fuentes:** [`docs/backlog.md`](../backlog.md) (Must, Should, Won't) y el prototipo en `app/`.
 
 ---
 
@@ -309,7 +309,7 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 **Notas del orador (1 min):**
 Una sola métrica manda: días de ciclo. Las demás la explican. Los corchetes se completan con los datos reales de la aseguradora. No los inventé a propósito.
 
-**Fuentes:** sección de métricas de [`docs/brief.md`](../brief.md) y la condición del consejo de asesores (Musk): ninguna lámina muestra SLAs ni líneas base inventados.
+**Fuentes:** sección de métricas de [`docs/brief.md`](../brief.md). Ninguna lámina muestra SLAs ni líneas base inventados.
 
 ---
 
@@ -367,7 +367,7 @@ Cada etapa tiene un criterio de salida: no paso a la siguiente sin el número de
 
 **Cierre:** Lo que pido: *un producto, un socio y una persona de Legal.*
 **Lema:** LA IA REDACTA · LA CLÁUSULA MANDA · LEGAL FIRMA
-**Herramientas (línea al pie del cuerpo):** Hecho con: Azure OpenAI (motor del prototipo) · Next.js y Docker · Claude Code para construir, con agentes de producto, QA y un consejo de asesores simulados.
+**Herramientas (línea al pie del cuerpo):** Hecho con: Azure OpenAI (motor del prototipo) · Next.js y Docker · Claude Code para construir, con agentes de producto y QA.
 
 **Notas del orador (1 min):**
 Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tiene un dueño y Legal participa desde el día 1, no al final. Repetir la frase: la IA redacta, la cláusula manda, Legal firma.
@@ -389,3 +389,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 
 - 2026-11-25: creación. Contenido extraído de `poliza-clara.html` (versión con diagramas de carriles y línea de tiempo), con las fuentes de cada cifra y las notas del orador.
 - 2026-11-25: lámina 3. La tabla de conteos se reemplaza por oportunidades de curación en dos columnas: ambigüedades que decide Legal y datos que completa el socio.
+- 2026-11-25: lámina 4. Se reemplaza «qué decidí hacer y qué no» por el flujo de cinco pasos y el alcance de la demo; se quitan la puntuación y el consejo de asesores.

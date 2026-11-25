@@ -160,6 +160,17 @@ b{font-weight:600;color:var(--ink)}
 .jdash{stroke-dashoffset:300;transition:stroke-dashoffset 1.6s .5s linear}
 .slide.visible .jdash{stroke-dashoffset:0}
 
+/* Cinco pasos de la solución (lámina 4) */
+.steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:30px}
+.steps5 .st{position:relative;background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-top:8px solid var(--c);padding:18px 20px 16px;display:flex;flex-direction:column;gap:8px}
+.steps5 .st:not(:last-child)::after{content:'→';position:absolute;right:-29px;top:42%;font:700 30px var(--font-body);color:var(--blue)}
+.steps5 .n{font:400 54px/1 var(--font-display);color:var(--c)}
+.steps5 .own{align-self:flex-start;white-space:nowrap;font:600 13px var(--font-mono);letter-spacing:1px;text-transform:uppercase;color:#fff;background:var(--c);padding:3px 8px;border-radius:4px}
+.steps5 b{font:600 26px/1.2 var(--font-body);color:var(--ink)}
+.steps5 p{font:400 20px/1.4 var(--font-body);color:var(--ink-2);flex:1}
+.steps5 .out{font:600 15px var(--font-mono);color:var(--c);letter-spacing:.5px}
+.st.ia{--c:#0099CC}.st.lg{--c:#004C66}.st.mkt{--c:#5235A2}.st.dis{--c:#E02667}
+.scope p{font-size:21px;line-height:1.4}
 /* Oportunidades de curación (lámina 3) */
 .opps{gap:28px}
 .opp-col{background:rgba(255,255,255,.78);border:1.5px solid var(--line);padding:18px 26px 8px}
@@ -416,34 +427,24 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
 <section class="slide" aria-label="Criterio">
   <div class="ruled"></div><div class="margin-line"></div>
   <div class="chrome top"><span>02 · Propuesta y criterio</span><span class="brand">Póliza Clara</span></div>
-  <h2 class="title reveal">Qué decidí hacer, <em>qué no</em> y por qué</h2>
-  <div class="body">
-    <div class="grid2 reveal" style="--i:1;gap:56px">
-      <div>
-        <p class="label ok" style="margin-bottom:18px">✓ Decidí hacer</p>
-        <ul class="ticks yes">
-          <li><span class="m">✓</span><span><b>Anclar cada frase a su cláusula literal</b>Legal no puede firmar lo que no puede verificar.</span></li>
-          <li><span class="m">✓</span><span><b>Validar con código, sin IA</b>El rigor no debe depender del modelo que se use.</span></li>
-          <li><span class="m">✓</span><span><b>Curar la fuente antes de generar</b>Las tres pólizas públicas lo exigieron.</span></li>
-          <li><span class="m">✓</span><span><b>Plantilla por socio, hecha una vez</b>Diseño y Marketing dejan de trabajar por documento.</span></li>
-        </ul>
-      </div>
-      <div>
-        <p class="label mag" style="margin-bottom:18px">✗ Decidí no hacer (todavía)</p>
-        <ul class="ticks no">
-          <li><span class="m">✗</span><span><b>Chatbot para el cliente</b>Responde en vivo sin revisión de Legal: otro producto, más riesgo.</span></li>
-          <li><span class="m">✗</span><span><b>Multiusuario y auditoría persistente</b>Sería ambicioso a medias en 48 horas; va en la etapa 2.</span></li>
-          <li><span class="m">✗</span><span><b>Entrenar un modelo propio</b>El valor está en el proceso y el control, no en el modelo.</span></li>
-          <li><span class="m">✗</span><span><b>Prometer «de semanas a horas»</b>Sin línea base, es la hipótesis que el piloto debe medir.</span></li>
-        </ul>
-      </div>
+  <h2 class="title reveal">Cinco pasos: <em>la IA prepara, las personas certifican</em></h2>
+  <div class="body" style="gap:26px">
+    <!-- Flujo de la solución: cada paso con su responsable y lo que entrega al siguiente -->
+    <ol class="steps5 reveal" style="--i:1">
+      <li class="st ia"><span class="n">1</span><span class="own">IA + código</span><b>Curación y análisis</b><p>Clasifica, anonimiza y lista las observaciones: ambigüedades y datos faltantes.</p><span class="out">→ Observaciones</span></li>
+      <li class="st lg"><span class="n">2</span><span class="own">Legal + socio</span><b>Certificación</b><p>Resuelve cada observación y firma la fuente vigente.</p><span class="out">→ Fuente certificada</span></li>
+      <li class="st mkt"><span class="n">3</span><span class="own">IA + Marketing</span><b>Generación simple</b><p>Redacta con la guía de tono; cada frase cita su cláusula y un validador sin IA la comprueba.</p><span class="out">→ Borrador verificado</span></li>
+      <li class="st lg"><span class="n">4</span><span class="own">Legal · revisión humana</span><b>Aprobación</b><p>Revisa lo marcado y firma. Nada sale sin firma.</p><span class="out">→ Versión aprobada</span></li>
+      <li class="st dis"><span class="n">5</span><span class="own">Diseño</span><b>Plantilla del socio</b><p>El contenido aprobado se acopla a la plantilla de cada socio.</p><span class="out">→ Documento listo</span></li>
+    </ol>
+    <div class="grid2 reveal" style="--i:2;gap:32px">
+      <div class="soft scope in"><span class="label ok">✓ En la demo, de punta a punta</span>
+        <p>Los cinco pasos con las tres pólizas públicas: observaciones, firmas de Legal con huella del texto, guía de tono y plantillas de socios ficticios.</p></div>
+      <div class="soft scope out"><span class="label mag">✗ Fuera de alcance, por ahora</span>
+        <p><b>La difusión por canal</b> (web del socio, correo, WhatsApp): depende de cada socio. Tampoco un chatbot sin revisión de Legal ni un modelo propio.</p></div>
     </div>
-    <div class="statement reveal" style="--i:2">
-      <p><b>¿Por qué esta y no otra?</b> Seguir a mano no escala; un «resumen con ChatGPT» es rápido pero nadie puede firmar lo que no puede verificar. Esta es la única opción que separa lo que la IA hace bien (redactar claro) de lo que solo una persona puede hacer (firmar).</p>
-    </div>
-    <div class="soft reveal" style="--i:3;flex-direction:row;align-items:center;gap:36px">
-      <div style="flex:0 0 auto"><p class="big" style="font-size:80px">8,0</p></div>
-      <p style="font-size:23px;color:var(--ink-2)">Puse a prueba la decisión con un <b>consejo de asesores simulados</b> (perfiles de Bezos, Buffett, Wickman y Musk, construidos desde su obra pública): <b>8,0/10</b> para el pipeline mínimo demostrable, frente a <b>4,9</b> de solo simplificar y <b>1,3</b> del pipeline completo.</p>
+    <div class="statement reveal" style="--i:3;padding:18px 34px">
+      <p><b>¿Por qué esta y no otra?</b> Un «resumen con ChatGPT» es rápido, pero nadie puede firmar lo que no puede verificar. Aquí la IA hace lo que hace bien (detectar y redactar) y las personas, lo que solo ellas pueden hacer: decidir y firmar.</p>
     </div>
   </div>
   <div class="chrome bot"><span></span><span>04 / 10</span></div>
@@ -670,7 +671,7 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
       <p style="font:400 40px/1.2 var(--font-display);color:#fff">Lo que pido: <em style="color:var(--marker)">un producto, un socio y una persona de Legal.</em></p>
       <p style="font:500 20px var(--font-mono);color:#9CC3D1;letter-spacing:2px">LA IA REDACTA · LA CLÁUSULA MANDA · LEGAL FIRMA</p>
     </div>
-    <p class="small reveal" style="--i:4;color:#9CC3D1">Hecho con: Azure OpenAI (motor del prototipo) · Next.js y Docker · Claude Code para construir, con agentes de producto, QA y un consejo de asesores simulados.</p>
+    <p class="small reveal" style="--i:4;color:#9CC3D1">Hecho con: Azure OpenAI (motor del prototipo) · Next.js y Docker · Claude Code para construir, con agentes de producto y QA.</p>
   </div>
   <div class="chrome bot"><span></span><span>10 / 10</span></div>
 </section>
