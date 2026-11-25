@@ -5,13 +5,13 @@
 - **Formato:** 10 láminas, lectura primero (se envían por correo) y exposición de 20 minutos.
 - **Diseño:** estilo «póliza anotada» con la paleta de Pacífico, generado con la skill frontend-slides.
 - **Estructura:** responde a los 6 puntos de «Debe cubrir» y a los 5 de «Qué vamos a valorar» del correo del reto.
+- **Pies de página:** solo el número de página; la portada lleva «Autor: Omar Giron».
 - **Fuentes de las cifras:** [`docs/metricas-prototipo.md`](../metricas-prototipo.md) y [`docs/analisis-polizas.md`](../analisis-polizas.md).
 
 ## Pendientes de completar
 
 | Dónde | Qué falta |
 |---|---|
-| Lámina 1 | Tu apellido: `Omar Giron` |
 | Lámina 7 | Video o enlace de la demo; nombre del `[Socio]` en la maqueta del cliente |
 | Lámina 8 | Metas `[__]`: días de ciclo, horas por versión, mejora en comprensión y socios por versión |
 | Lámina 9 | Meta `[__]` de socios por versión curada |
@@ -47,7 +47,7 @@
 
 ## 01 · Portada
 
-**Etiqueta:** Seguros Embebidos · IA e Innovación
+**Etiqueta (esquina superior izquierda, como en las demás láminas):** Seguros Embebidos · IA e Innovación
 **Título:** Póliza *Clara*
 
 **Texto legal de ejemplo (izquierda, con resaltado):**
@@ -57,7 +57,7 @@
 
 **Subtítulo:** De 40 páginas legales a un documento que el cliente entiende, en minutos, a escala y sin perder rigor: **la IA redacta, la cláusula manda, Legal firma.**
 
-**Pie:** Planteamiento y prototipo · Omar [Apellido] · 26 nov 2026
+**Pie:** Autor: Omar Giron · 01 / 10
 
 **Animación (en secuencia, ~5 s):** aparece el artículo (0,2 s) → se resalta la cláusula (1,1–2,2 s) → se dibuja la conexión (2,3 s) → aparecen «Póliza Clara» y la versión clara (2,8–3,4 s) → «✓ Cita literal verificada» (4,2 s) → subtítulo (4,6 s). Cuenta la tesis sin palabras: primero está la cláusula, la IA la traduce y el sistema la verifica.
 
@@ -137,7 +137,6 @@ Los dos dolores están conectados por el socio. Cuando hay un siniestro, el clie
 
 **Afirmación:** **Sin curación, la IA resume rápido el documento equivocado.** Por eso la solución empieza antes del modelo.
 
-**Pie:** Fuente: documentos públicos de producto · los PDF originales no se publican
 
 **Notas del orador (2 min):**
 Este hallazgo cambió el diseño. Pedí tres pólizas y recibí tres formas distintas de documento: un paquete contractual con datos personales de un asegurado, un condicionado armado para la web de un canal y unas condiciones generales que no traen montos porque los deja a las condiciones particulares de cada socio. Esto último conecta con el dolor 2: lo que cambia por socio vive en otro documento, y la solución tiene que separarlo de la cláusula común. Si preguntan por la ficha comercial: es el resumen de marketing del seguro de tarjeta; el control 1 la rechaza porque ella misma dice que priman los términos de la póliza.
@@ -198,7 +197,6 @@ El correo pide criterio, y criterio es sobre todo lo que decido no hacer. Lo má
 **Linaje:** cada frase apunta a su cláusula y a la huella SHA-256 de la fuente que firmó Legal.
 **Modelos:** proveedor configurable, hoy Azure OpenAI gpt-4.1-mini, temperatura 0. El control no depende del modelo.
 
-**Pie:** Celeste: automático · Naranja: firma de Legal por documento · Morado: se aprueba una vez por producto y socio
 
 **Notas del orador (2 min):**
 Tres carriles con tres ritmos. El celeste es automático: tres controles antes del modelo, la IA y un validador sin IA. El naranja es Legal, que firma dos veces por documento: la fuente y el resultado. El morado es el cambio para Marketing y Diseño: ya no revisan documento por documento; aprueban una vez la guía de tono y la plantilla de cada socio, y todos los documentos las heredan. Ahí se van las idas y vueltas del dolor 2. El ciclo de vida del documento es recibido → curado → fuente validada → borrador → aprobado → publicado → obsoleto al cambiar la versión.
@@ -226,7 +224,6 @@ Tres carriles con tres ritmos. El celeste es automático: tres controles antes d
 **Cumplimiento:** audita una muestra mensual y recibe las tensiones entre material comercial y contrato.
 **Marco:** Ley del Contrato de Seguro (29946), Reglamento de Conducta de Mercado de la SBS y Ley de Protección de Datos Personales (29733).
 
-**Pie:** Probado: una cita inventada nunca sale como verificada
 
 **Notas del orador (2 min):**
 Seré explícito con el límite: verde significa que la cita existe literalmente en la póliza, no que la paráfrasis sea jurídicamente perfecta. Eso lo garantiza la firma de Legal. Lo que sí está probado con pruebas automáticas es que una cita inventada nunca sale como verificada. El contrato de simplificación es lo que convierte a Legal de cuello de botella en dueño del estándar.
@@ -253,12 +250,11 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 
 | Cifra | Texto |
 |---|---|
-| 24–49 s | por póliza, frente a semanas |
-| −91 % | palabras: de ~6.900 a 460–810 |
+| 24–49 s | por póliza, frente a semanas (3 pólizas públicas, 13–18 págs.) |
+| −91 % | palabras (~6.900 → 460–810); legibilidad INFLESZ 41–43 → 57–65 |
 | 91–100 % | citas literales verificadas; el resto se bloquea |
 | 0 | citas inventadas aceptadas |
 
-**Pie:** Legibilidad INFLESZ 41–43 → 57–65 · medido en 3 pólizas públicas (17, 13 y 18 págs.)
 
 **Notas del orador (6 min, demo):**
 1. Elegir una póliza y generar el resumen (unos 40 s; mientras carga, explicar el esquema fijo).
@@ -320,7 +316,6 @@ Una sola métrica manda: días de ciclo. Las demás la explican. Los corchetes s
 |---|---|
 | Legal → Marketing → Diseño → Legal → …: semanas de idas y vueltas, en cadena | La IA redacta, el código verifica y solo firma Legal. La guía y la plantilla ya están aprobadas |
 
-**Pie:** Cada etapa tiene criterio de salida: no se avanza sin el número
 
 **Notas del orador (1 min):**
 Cada etapa tiene un criterio de salida: no paso a la siguiente sin el número de ciclo medido y 95 % o más de citas verificadas. La palanca de escala es reutilizar: una versión curada sirve a N socios. La franja de abajo es el dolor 2 resuelto. Hoy cada producto y cada socio recorre la cadena Legal, Marketing, Diseño y otra vez Legal. Con la propuesta, Marketing y Diseño trabajan una vez (guía y plantilla) y por documento solo firma Legal. Cuánto tiempo ahorra es la hipótesis que mide el piloto.
@@ -355,7 +350,7 @@ Cada etapa tiene un criterio de salida: no paso a la siguiente sin el número de
 
 **Cierre:** Lo que pido: *un producto, un socio y una persona de Legal.*
 **Lema:** LA IA REDACTA · LA CLÁUSULA MANDA · LEGAL FIRMA
-**Pie:** Hecho con: Azure OpenAI · Next.js · Docker · Claude Code (agentes de producto, QA y consejo de asesores)
+**Herramientas (línea al pie del cuerpo):** Hecho con: Azure OpenAI (motor del prototipo) · Next.js y Docker · Claude Code para construir, con agentes de producto, QA y un consejo de asesores simulados.
 
 **Notas del orador (1 min):**
 Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tiene un dueño y Legal participa desde el día 1, no al final. Repetir la frase: la IA redacta, la cláusula manda, Legal firma.
