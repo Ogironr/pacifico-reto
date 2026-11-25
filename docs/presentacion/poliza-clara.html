@@ -163,12 +163,15 @@ b{font-weight:600;color:var(--ink)}
    DIAGRAMA DE CARRILES (lámina 5)
    Carril A: automático (código + IA). Carril B: personas (Legal).
    =========================================== */
-.lanes{position:relative;width:1610px;height:370px;flex:0 0 auto}
-.lane{position:absolute;left:0;width:1610px;height:170px;border:1.5px solid var(--line)}
+.lanes{position:relative;width:1610px;height:460px;flex:0 0 auto}
+.lane{position:absolute;left:0;width:1610px;height:150px;border:1.5px solid var(--line)}
 .lane.a{top:0;background:rgba(232,249,255,.55)}
-.lane.b{top:200px;background:rgba(254,245,238,.7);border-color:#F2C7B3}
+.lane.b{top:170px;background:rgba(254,245,238,.7);border-color:#F2C7B3}
+.lane.c{top:340px;height:120px;background:rgba(82,53,162,.05);border-color:#CFC6EA}
 .lane-l{position:absolute;left:18px;width:140px;font:600 17px/1.35 var(--font-mono);letter-spacing:2px;text-transform:uppercase}
-.lane-l.a{top:20px;color:var(--blue)}.lane-l.b{top:220px;color:var(--warn)}
+.lane-l.a{top:16px;color:var(--blue)}.lane-l.b{top:186px;color:var(--warn)}.lane-l.c{top:354px;color:#5235A2}
+.lbox.asset{border:2px dashed #5235A2;background:#FBFAFE}
+.lbox.asset .k{color:#5235A2}
 .lbox{position:absolute;width:210px;padding:12px 16px;background:#fff;border:2px solid var(--blue);display:flex;flex-direction:column;gap:4px}
 .lbox .k{font:600 15px var(--font-mono);letter-spacing:1.5px;color:var(--blue);text-transform:uppercase}
 .lbox b{font:600 22px/1.15 var(--font-body);color:var(--ink)}
@@ -177,7 +180,7 @@ b{font-weight:600;color:var(--ink)}
 .lbox.gate{border-color:var(--warn);box-shadow:6px 6px 0 var(--warn)}
 .lbox.gate .k{color:var(--warn)}
 .lanes svg{position:absolute;left:0;top:0;pointer-events:none}
-.ret{position:absolute;left:747px;top:210px;width:300px;text-align:center;white-space:nowrap;font:600 16px var(--font-mono);color:var(--magenta);letter-spacing:1px;background:var(--paper);padding:0 6px}
+.ret{position:absolute;left:747px;top:182px;width:300px;text-align:center;white-space:nowrap;font:600 16px var(--font-mono);color:var(--magenta);letter-spacing:1px;background:var(--paper);padding:0 6px}
 .lanes-side .soft{padding:16px 22px}
 .lanes-side .soft p{font-size:21px;line-height:1.38}
 
@@ -384,50 +387,49 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
 <section class="slide" aria-label="Arquitectura">
   <div class="ruled"></div><div class="margin-line"></div>
   <div class="chrome top"><span>03 · Arquitectura a alto nivel</span><span class="brand">Póliza Clara</span></div>
-  <h2 class="title reveal">Un pipeline con <em>dos candados humanos</em></h2>
+  <h2 class="title reveal">Tres carriles, <em>dos firmas de Legal</em></h2>
   <div class="body">
-    <!-- Diagrama de carriles: el flujo baja al carril de Legal en los dos candados -->
+    <!-- Diagrama de carriles: automático (3 controles + IA + validador), Legal (2 firmas por documento)
+         y Marketing/Diseño (2 activos que se aprueban una vez y alimentan a todos los documentos) -->
     <div class="lanes reveal" style="--i:1">
-      <div class="lane a"></div><div class="lane b"></div>
+      <div class="lane a"></div><div class="lane b"></div><div class="lane c"></div>
       <span class="lane-l a">Automático<br>código + IA</span>
-      <span class="lane-l b">Personas<br>Legal</span>
-      <svg viewBox="0 0 1610 370" width="1610" height="370" aria-label="Flujo: curación, validación de Legal, simplificación, validador, aprobación de Legal y publicación">
+      <span class="lane-l b">Legal<br>por documento</span>
+      <span class="lane-l c">Marketing y Diseño<br>una vez</span>
+      <svg viewBox="0 0 1610 460" width="1610" height="460" aria-label="Flujo: curación con 3 controles, fuente validada por Legal, simplificación, validador, aprobación de Legal y publicación; la guía de tono alimenta la simplificación y la plantilla del socio alimenta la publicación">
         <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#0099CC"/></marker>
-        <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E02667"/></marker></defs>
+        <marker id="ahm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#E02667"/></marker>
+        <marker id="ahp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#5235A2"/></marker></defs>
         <g fill="none" stroke="#0099CC" stroke-width="3" marker-end="url(#ah)">
-          <path d="M390 80 H407 V285 H421"/>
-          <path d="M635 285 H652 V80 H666"/>
-          <path d="M880 80 H911"/>
-          <path d="M1125 80 H1142 V285 H1156"/>
-          <path d="M1370 285 H1385 V80 H1396"/>
+          <path d="M390 66 H407 V236 H421"/>
+          <path d="M635 236 H652 V66 H666"/>
+          <path d="M880 66 H911"/>
+          <path d="M1125 66 H1142 V236 H1156"/>
+          <path d="M1370 236 H1385 V66 H1396"/>
         </g>
-        <path d="M1020 140 C1020 205 775 205 775 142" fill="none" stroke="#E02667" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#ahm)"/>
+        <path d="M1020 124 C1020 168 775 168 775 126" fill="none" stroke="#E02667" stroke-width="2.5" stroke-dasharray="6 6" marker-end="url(#ahm)"/>
+        <g fill="none" stroke="#5235A2" stroke-width="2.5" stroke-dasharray="3 7" stroke-linecap="round" marker-end="url(#ahp)">
+          <path d="M745 356 V126"/>
+          <path d="M1470 356 V108"/>
+        </g>
       </svg>
-      <div class="lbox ia" style="left:180px;top:16px"><span class="k">01 · Curación</span><b>PDF a Markdown</b><span>ID por cláusula, tipo, datos personales y completitud</span></div>
-      <div class="lbox gate" style="left:425px;top:216px"><span class="k">02 · Candado</span><b>Fuente validada</b><span>Legal confirma la versión vigente</span></div>
-      <div class="lbox ia" style="left:670px;top:16px"><span class="k">03 · IA</span><b>Simplificación</b><span>Esquema fijo; cada frase trae su cita</span></div>
-      <div class="lbox" style="left:915px;top:16px"><span class="k">04 · Código</span><b>Validador sin IA</b><span>Cita literal, cifras y artículos</span></div>
-      <div class="lbox gate" style="left:1160px;top:216px"><span class="k">05 · Candado</span><b>Aprobación</b><span>Legal firma; nada se publica sin firma</span></div>
-      <div class="lbox ia" style="left:1400px;top:16px"><span class="k">06 · Salida</span><b>Publicación</b><span>HTML o PDF con la marca del socio</span></div>
+      <div class="lbox ia" style="left:180px;top:10px"><span class="k">01 · Curación</span><b>3 controles</b><span>Tipo, datos personales, secciones</span></div>
+      <div class="lbox gate" style="left:425px;top:180px"><span class="k">02 · Legal firma</span><b>Fuente validada</b><span>Versión vigente</span></div>
+      <div class="lbox ia" style="left:670px;top:10px"><span class="k">03 · IA</span><b>Simplificación</b><span>Cada frase trae su cita</span></div>
+      <div class="lbox" style="left:915px;top:10px"><span class="k">04 · Código</span><b>Validador sin IA</b><span>Cita literal y cifras</span></div>
+      <div class="lbox gate" style="left:1160px;top:180px"><span class="k">05 · Legal firma</span><b>Aprobación</b><span>Nada se publica sin firma</span></div>
+      <div class="lbox ia" style="left:1400px;top:10px"><span class="k">06 · Salida</span><b>Publicación</b><span>HTML o PDF del socio</span></div>
+      <div class="lbox asset" style="left:600px;top:356px;width:290px"><span class="k">Marketing + Legal</span><b>Guía de tono y glosario</b></div>
+      <div class="lbox asset" style="left:1320px;top:356px;width:290px"><span class="k">Diseño · por socio</span><b>Plantilla del socio</b></div>
       <span class="ret">↺ sin verificar: se bloquea</span>
     </div>
     <div class="grid3 lanes-side reveal" style="--i:2">
-      <div class="soft"><span class="label">Datos</span><p>Catálogo por producto, versión, registro SBS, socio y estado. La póliza se trata como dato, nunca como instrucción.</p></div>
-      <div class="soft"><span class="label">Linaje</span><p>Cada frase publicada apunta a su cláusula y a la huella SHA-256 de la fuente aprobada.</p></div>
-      <div class="soft"><span class="label">Modelos</span><p>Proveedor configurable: hoy Azure OpenAI gpt-4.1-mini, temperatura 0. Se cambia sin tocar el control.</p></div>
-    </div>
-    <div class="note reveal" style="--i:3;flex-direction:row;align-items:center;gap:22px;flex-wrap:wrap">
-      <span class="label" style="margin-right:6px">Ciclo de vida</span>
-      <span style="font-size:23px">Recibido</span><span style="color:var(--cyan)">→</span>
-      <span style="font-size:23px">Curado</span><span style="color:var(--cyan)">→</span>
-      <span style="font-size:23px;color:var(--warn);font-weight:600">Fuente validada</span><span style="color:var(--cyan)">→</span>
-      <span style="font-size:23px">Borrador IA</span><span style="color:var(--cyan)">→</span>
-      <span style="font-size:23px;color:var(--warn);font-weight:600">Aprobado</span><span style="color:var(--cyan)">→</span>
-      <span style="font-size:23px">Publicado</span><span style="color:var(--cyan)">→</span>
-      <span style="font-size:23px;color:var(--muted)">Obsoleto</span>
+      <div class="soft"><span class="label">Datos</span><p>Catálogo por producto, versión, registro SBS, socio y estado. La póliza es dato, nunca instrucción.</p></div>
+      <div class="soft"><span class="label">Linaje</span><p>Cada frase apunta a su cláusula y a la huella SHA-256 de la fuente que firmó Legal.</p></div>
+      <div class="soft"><span class="label">Modelos</span><p>Proveedor configurable: hoy Azure OpenAI gpt-4.1-mini, temperatura 0. El control no depende del modelo.</p></div>
     </div>
   </div>
-  <div class="chrome bot"><span>Carril naranja: decisión humana obligatoria · Carril celeste: automático</span><span>05 / 10</span></div>
+  <div class="chrome bot"><span>Celeste: automático · Naranja: firma de Legal por documento · Morado: se aprueba una vez por producto y socio</span><span>05 / 10</span></div>
 </section>
 
 <!-- =========================================================
@@ -442,17 +444,21 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
       <table class="tbl">
         <tr><th style="width:40%">Riesgo</th><th>Control</th></tr>
         <tr><td>Dice algo distinto o cambia una cifra</td><td>Cita literal por frase; cada cifra debe estar en su cita.</td></tr>
-        <tr><td>Omite una exclusión</td><td>Sección obligatoria y artículos no reflejados a la vista de Legal.</td></tr>
-        <tr><td>Fuente equivocada o desfasada</td><td>Clasificación, candado de Legal y huella SHA-256.</td></tr>
+        <tr><td>Omite una exclusión</td><td>Checklist de secciones mínimas; si falta, Legal debe confirmarlo y queda firmado.</td></tr>
+        <tr><td>Fuente equivocada o desfasada</td><td>Control de tipo de documento, firma de Legal sobre la fuente y huella SHA-256.</td></tr>
         <tr><td>Datos personales al modelo</td><td>Anonimización antes de cualquier llamada; sin entrenamiento con datos.</td></tr>
         <tr><td>Texto con instrucciones ocultas</td><td>La póliza es dato, no instrucción; salida con esquema estricto.</td></tr>
         <tr><td>Paráfrasis imprecisa</td><td>Verde = la cita existe. La fidelidad la garantiza la firma de Legal.</td></tr>
       </table>
     </div>
-    <div class="reveal" style="--i:2;width:562px;display:flex;flex-direction:column;gap:22px">
+    <div class="reveal" style="--i:2;width:562px;display:flex;flex-direction:column;gap:16px">
       <div class="note">
-        <span class="label">Legal</span>
-        <p>Valida la fuente, firma el <b>contrato de simplificación</b> (qué se parafrasea, qué va literal, glosario) y aprueba cada resumen. No puede aprobar con citas sin verificar.</p>
+        <span class="label">Legal · por documento</span>
+        <p>Valida la fuente y aprueba cada resumen. No puede aprobar con citas sin verificar.</p>
+      </div>
+      <div class="note">
+        <span class="label" style="color:#5235A2">Marketing y Diseño · una vez</span>
+        <p>Marketing co-firma con Legal la <b>guía de tono y glosario</b>; Diseño aprueba la <b>plantilla de cada socio</b>. No revisan documento por documento.</p>
       </div>
       <div class="note">
         <span class="label">Cumplimiento</span>
@@ -541,6 +547,17 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
       <div class="soft">
         <span class="label">Socios para producción</span>
         <p>Canales que muestran el resumen al comprar (checkout, correo, app) · proveedor de IA con contrato de datos sin entrenamiento · TI y Seguridad.</p>
+      </div>
+    </div>
+    <!-- Antes / después del dolor 2: el trabajo por documento deja de ser una cadena entre áreas -->
+    <div class="grid2 reveal" style="--i:3">
+      <div class="soft" style="padding:14px 22px;border-left:6px solid var(--warn)">
+        <span class="label" style="color:var(--warn)">Hoy · por cada producto × socio</span>
+        <p style="font-size:22px">Legal → Marketing → Diseño → Legal → …: semanas de idas y vueltas, en cadena.</p>
+      </div>
+      <div class="soft" style="padding:14px 22px;border-left:6px solid var(--success)">
+        <span class="label ok">Con Póliza Clara · por documento</span>
+        <p style="font-size:22px">La IA redacta, el código verifica y solo firma Legal. Guía y plantilla ya están aprobadas.</p>
       </div>
     </div>
   </div>

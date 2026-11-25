@@ -152,31 +152,33 @@ El correo pide criterio, y criterio es sobre todo lo que decido no hacer. Lo má
 ## 05 · Arquitectura
 
 **Etiqueta:** 03 · Arquitectura a alto nivel
-**Título:** Un pipeline con *dos candados humanos*
+**Título:** Tres carriles, *dos firmas de Legal*
+
+**Terminología usada en toda la presentación:** **3 controles automáticos** (tipo de documento, datos personales y secciones mínimas) + **2 firmas de Legal** (fuente validada y aprobación final) + **2 activos que se aprueban una vez** (guía de tono y glosario; plantilla del socio).
 
 **Diagrama de carriles:**
 
 | Paso | Carril | Qué hace |
 |---|---|---|
-| 01 · Curación | Automático | PDF a Markdown: ID por cláusula, tipo de documento, datos personales y completitud |
-| 02 · Candado | **Legal** | Fuente validada: Legal confirma la versión vigente |
-| 03 · IA | Automático | Simplificación: esquema fijo; cada frase trae su cita |
-| 04 · Código | Automático | Validador sin IA: cita literal, cifras y artículos. Si algo no se verifica, **se bloquea** y vuelve |
-| 05 · Candado | **Legal** | Aprobación: Legal firma; nada se publica sin firma |
-| 06 · Salida | Automático | Publicación: HTML o PDF con la marca del socio |
+| 01 · Curación | Automático | **3 controles**: tipo de documento (rechaza material comercial), datos personales (anonimiza antes del modelo) y secciones mínimas (si falta una crítica, Legal debe confirmarlo) |
+| 02 · Legal firma | **Legal, por documento** | Fuente validada: confirma la versión vigente. Registro firmado con la huella del texto; sin esto no se genera |
+| 03 · IA | Automático | Simplificación: esquema fijo; cada frase trae su cita. Aplica la guía de tono y glosario |
+| 04 · Código | Automático | Validador sin IA: cita literal y cifras. Si algo no se verifica, **se bloquea** y vuelve |
+| 05 · Legal firma | **Legal, por documento** | Aprobación: nada se publica sin firma |
+| 06 · Salida | Automático | Publicación: HTML o PDF con la plantilla del socio |
+| Activo | **Marketing + Legal, una vez** | **Guía de tono y glosario** (parte del contrato de simplificación). Alimenta la simplificación |
+| Activo | **Diseño, una vez por socio** | **Plantilla del socio** (marca, logo y accesibilidad). Alimenta la publicación |
 
-**Datos:** catálogo por producto, versión, registro SBS, socio y estado. La póliza se trata como dato, nunca como instrucción.
-**Linaje:** cada frase publicada apunta a su cláusula y a la huella SHA-256 de la fuente aprobada.
-**Modelos:** proveedor configurable, hoy Azure OpenAI gpt-4.1-mini, temperatura 0. Se cambia sin tocar el control.
+**Datos:** catálogo por producto, versión, registro SBS, socio y estado. La póliza es dato, nunca instrucción.
+**Linaje:** cada frase apunta a su cláusula y a la huella SHA-256 de la fuente que firmó Legal.
+**Modelos:** proveedor configurable, hoy Azure OpenAI gpt-4.1-mini, temperatura 0. El control no depende del modelo.
 
-**Ciclo de vida:** Recibido → Curado → **Fuente validada** → Borrador IA → **Aprobado** → Publicado → Obsoleto
-
-**Pie:** Carril naranja: decisión humana obligatoria · Carril celeste: automático
+**Pie:** Celeste: automático · Naranja: firma de Legal por documento · Morado: se aprueba una vez por producto y socio
 
 **Notas del orador (2 min):**
-Los dos candados naranjas son humanos y están en el código: sin fuente validada no se genera, y sin firma no se publica. El modelo es intercambiable porque la garantía la da el validador determinístico, no la IA. Hoy corre con Azure OpenAI; mañana puede ser otro proveedor sin cambiar el control.
+Tres carriles con tres ritmos. El celeste es automático: tres controles antes del modelo, la IA y un validador sin IA. El naranja es Legal, que firma dos veces por documento: la fuente y el resultado. El morado es el cambio para Marketing y Diseño: ya no revisan documento por documento; aprueban una vez la guía de tono y la plantilla de cada socio, y todos los documentos las heredan. Ahí se van las idas y vueltas del dolor 2. El ciclo de vida del documento es recibido → curado → fuente validada → borrador → aprobado → publicado → obsoleto al cambiar la versión.
 
-**Fuentes:** el código en `app/lib/llm.ts` (proveedores), `app/lib/validate.ts` (validador) y `app/app/api/simplify/route.ts`. Los candados de curación (pasos 01 y 02) están en construcción; ver el backlog.
+**Fuentes:** el código en `app/lib/curate.ts` (controles de tipo y secciones), `app/lib/anonimizar.ts` (datos personales), `app/lib/validacion.ts` y `app/app/api/validate-source/route.ts` (firma de la fuente), `app/lib/validate.ts` (validador) y `app/lib/llm.ts` (proveedores). Los 3 controles y la firma de la fuente están **construidos y probados** (29 pruebas automáticas y pruebas de punta a punta en Docker; ver [`docs/metricas-prototipo.md`](../metricas-prototipo.md)). En el prototipo, los dos activos son configuración: el trato tú/usted y el glosario del esquema (tono) y el nombre, color y logo del socio (plantilla). La aprobación formal de esos activos por Marketing y Diseño está en la etapa 2.
 
 ---
 
@@ -188,13 +190,14 @@ Los dos candados naranjas son humanos y están en el código: sin fuente validad
 | Riesgo | Control |
 |---|---|
 | Dice algo distinto o cambia una cifra | Cita literal por frase; cada cifra debe estar en su cita |
-| Omite una exclusión | Sección obligatoria y artículos no reflejados a la vista de Legal |
-| Fuente equivocada o desfasada | Clasificación, candado de Legal y huella SHA-256 |
+| Omite una exclusión | Checklist de secciones mínimas; si falta, Legal debe confirmarlo y queda firmado |
+| Fuente equivocada o desfasada | Control de tipo de documento, firma de Legal sobre la fuente y huella SHA-256 |
 | Datos personales al modelo | Anonimización antes de cualquier llamada; sin entrenamiento con datos |
 | Texto con instrucciones ocultas | La póliza es dato, no instrucción; salida con esquema estricto |
 | Paráfrasis imprecisa | Verde = la cita existe. La fidelidad la garantiza la firma de Legal |
 
-**Legal:** valida la fuente, firma el **contrato de simplificación** (qué se parafrasea, qué va literal, glosario) y aprueba cada resumen. No puede aprobar con citas sin verificar.
+**Legal · por documento:** valida la fuente y aprueba cada resumen. No puede aprobar con citas sin verificar.
+**Marketing y Diseño · una vez:** Marketing co-firma con Legal la **guía de tono y glosario**; Diseño aprueba la **plantilla de cada socio**. No revisan documento por documento.
 **Cumplimiento:** audita una muestra mensual y recibe las tensiones entre material comercial y contrato.
 **Marco:** Ley del Contrato de Seguro (29946), Reglamento de Conducta de Mercado de la SBS y Ley de Protección de Datos Personales (29733).
 
@@ -286,10 +289,16 @@ Una sola métrica manda: días de ciclo. Las demás la explican. Los corchetes s
 **La palanca de escala:** **1 versión curada × N socios.** La cláusula aprobada se reutiliza; cada socio solo cambia la marca y las condiciones particulares.
 **Socios para producción:** canales que muestran el resumen al comprar (checkout, correo, app) · proveedor de IA con contrato de datos sin entrenamiento · TI y Seguridad.
 
+**Antes y después (dolor 2):**
+
+| Hoy · por cada producto × socio | Con Póliza Clara · por documento |
+|---|---|
+| Legal → Marketing → Diseño → Legal → …: semanas de idas y vueltas, en cadena | La IA redacta, el código verifica y solo firma Legal. La guía y la plantilla ya están aprobadas |
+
 **Pie:** Cada etapa tiene criterio de salida: no se avanza sin el número
 
 **Notas del orador (1 min):**
-Cada etapa tiene un criterio de salida. No paso a la siguiente sin el número de ciclo medido y 95 % o más de citas verificadas. La palanca de escala es reutilizar: una versión curada sirve a N socios.
+Cada etapa tiene un criterio de salida: no paso a la siguiente sin el número de ciclo medido y 95 % o más de citas verificadas. La palanca de escala es reutilizar: una versión curada sirve a N socios. La franja de abajo es el dolor 2 resuelto. Hoy cada producto y cada socio recorre la cadena Legal, Marketing, Diseño y otra vez Legal. Con la propuesta, Marketing y Diseño trabajan una vez (guía y plantilla) y por documento solo firma Legal. Cuánto tiempo ahorra es la hipótesis que mide el piloto.
 
 ---
 
