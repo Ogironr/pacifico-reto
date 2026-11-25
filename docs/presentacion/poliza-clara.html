@@ -702,10 +702,19 @@ const deck=new SlidePresentation();
    los cambios se guardan en este navegador; Ctrl+S descarga el HTML editado.
    =========================================== */
 const editor={
-  isActive:false,key:'poliza-clara-edits-v1',
+  isActive:false,key:'poliza-clara-edits-v2',sig:'',
   targets(){return[...document.querySelectorAll('.slide h1,.slide h2,.slide h3,.slide h4,.slide p,.slide li,.slide td,.slide .label,.slide .legal-col')]},
-  restore(){try{const saved=JSON.parse(localStorage.getItem(this.key)||'{}');this.targets().forEach((el,i)=>{if(saved[i]!=null)el.innerHTML=saved[i]})}catch(e){}},
-  save(){try{const data={};this.targets().forEach((el,i)=>data[i]=el.innerHTML);localStorage.setItem(this.key,JSON.stringify(data))}catch(e){}},
+  /* Firma del archivo original: si el HTML cambia (se reordenan o reescriben láminas),
+     las ediciones guardadas ya no corresponden a sus posiciones y se descartan. */
+  firma(){let h=5381;const s=this.targets().map(el=>el.innerHTML).join('\u0001');for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))|0;return String(h>>>0)},
+  restore(){
+    this.sig=this.firma();
+    try{localStorage.removeItem('poliza-clara-edits-v1')}catch(e){}
+    try{const saved=JSON.parse(localStorage.getItem(this.key)||'null');
+      if(!saved||saved.sig!==this.sig){localStorage.removeItem(this.key);return}
+      this.targets().forEach((el,i)=>{if(saved.data[i]!=null)el.innerHTML=saved.data[i]})}catch(e){}
+  },
+  save(){try{const data={};this.targets().forEach((el,i)=>data[i]=el.innerHTML);localStorage.setItem(this.key,JSON.stringify({sig:this.sig,data}))}catch(e){}},
   toggleEditMode(){
     this.isActive=!this.isActive;document.body.classList.toggle('editing',this.isActive);
     this.targets().forEach(el=>{if(this.isActive)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});
