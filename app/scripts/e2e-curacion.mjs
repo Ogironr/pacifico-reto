@@ -31,6 +31,17 @@ for (const f of readdirSync(dir).filter((x) => x.toLowerCase().endsWith(".pdf"))
     linea += `\n  nombre del asegurado en el texto curado: ${filtra ? "PRESENTE (¡falla!)" : "ausente ✓"}`;
     if (filtra) fallas++;
   }
+  if (!c.bloquea) {
+    // Candado 3 (sin llamar al modelo): sin validación → 428; texto alterado → 409; firma falsa → 403.
+    const post = (url, b) => fetch(`${base}${url}`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(b) });
+    const sinVal = await post("/api/simplify", { text: cur.texto });
+    const val = await (await post("/api/validate-source", { text: ex.text, revisor: "Prueba e2e" })).json();
+    const alterado = await post("/api/simplify", { text: val.texto + "\nCLÁUSULA AÑADIDA DESPUÉS DE VALIDAR.", validacion: val.validacion });
+    const falsa = await post("/api/simplify", { text: val.texto, validacion: { ...val.validacion, revisor: "Otra persona" } });
+    const ok = sinVal.status === 428 && alterado.status === 409 && falsa.status === 403 && val.validacion?.huella;
+    linea += `\n  candado 3: sin validar → ${sinVal.status} · texto alterado → ${alterado.status} · firma falsa → ${falsa.status} ${ok ? "✓" : "(¡falla!)"}`;
+    if (!ok) fallas++;
+  }
   if (c.bloquea) {
     const res = await fetch(`${base}/api/simplify`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: ex.text, tono: "tu" }) });
     linea += `\n  /api/simplify → HTTP ${res.status} ${res.status === 422 ? "(bloqueado en el servidor, sin llamar al modelo)" : "(¡debería ser 422!)"}`;

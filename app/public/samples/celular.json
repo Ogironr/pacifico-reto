@@ -5,10 +5,10 @@
       "aseguradora": "Andina Protege Compañía de Seguros S.A.",
       "socio_comercial": "TecnoMax S.A.C.",
       "numero_poliza": "AP-CEL-2026-00048213",
-      "vigencia": "Desde las 00:00 horas del 04/11/2026 hasta las 24:00 horas del 03/12/2026, con renovación automática mensual hasta un máximo de 36 meses (hasta el 03/11/2029)",
-      "prima": "S/ 29.90 mensuales (incluye IGV). Prima neta: S/ 24.35. IGV: S/ 4.56. Derecho de emisión: S/ 0.99. Cargo mensual automático en tarjeta de crédito terminada en 4417, el día 3 de cada mes."
+      "vigencia": "Desde las 00:00 horas del 04/11/2026 hasta las 24:00 horas del 03/12/2026, con renovación automática mensual hasta un máximo de 36 meses (hasta el 03/11/2029).",
+      "prima": "S/ 29.90 mensuales (incluye IGV). Prima neta: S/ 24.35. IGV: S/ 4.56. Derecho de emisión: S/ 0.99."
     },
-    "en_una_frase": "Cubre daños accidentales, robo con violencia y daño por líquidos en tu celular comprado en TecnoMax.",
+    "en_una_frase": "Cubre daños accidentales, robo con violencia y daño por líquidos de tu celular comprado en TecnoMax.",
     "items": [
       {
         "seccion": "cubre",
@@ -21,7 +21,7 @@
       {
         "seccion": "cubre",
         "titulo": "Robo con violencia",
-        "texto_claro": "Cubre la reposición de tu celular si te lo roban con violencia o amenaza, siempre que denuncies y bloquees el IMEI a tiempo.",
+        "texto_claro": "Cubre la reposición de tu celular si te lo roban con violencia o amenaza, siempre que cumplas con los requisitos de denuncia y bloqueo.",
         "cita_literal": "COBERTURA DE ROBO. LA COMPAÑÍA cubre la reposición del EQUIPO ASEGURADO en caso de robo, conforme a la definición del numeral 2.5, siempre que el ASEGURADO haya cumplido con las cargas establecidas en el Artículo 9, en particular la presentación de la denuncia policial dentro del plazo de veinticuatro (24) horas y el bloqueo del IMEI dentro del plazo de cuarenta y ocho (48) horas.",
         "referencia": "Art. 4.2",
         "importancia": "alta"
@@ -29,7 +29,7 @@
       {
         "seccion": "cubre",
         "titulo": "Daño por líquidos",
-        "texto_claro": "Si contrataste esta cobertura, el seguro cubre daños por líquidos si tu celular tiene certificación IP67 o superior y se cumplen condiciones específicas.",
+        "texto_claro": "Si contrataste esta cobertura, el seguro cubre daños por líquidos solo si tu celular tiene certificación de resistencia al agua y se cumplen condiciones específicas.",
         "cita_literal": "Solo en caso que en las Condiciones Particulares figure expresamente como contratada, LA COMPAÑÍA cubrirá el daño por líquidos, siempre que concurran de manera conjunta las siguientes condiciones: (a) que el EQUIPO ASEGURADO cuente, según la ficha técnica del fabricante, con certificación de resistencia al agua igual o superior a IP67; (b) que el equipo no presente fisuras, roturas o reparaciones previas que hubieran comprometido su hermeticidad; (c) que el contacto con el líquido haya sido accidental y no producto de uso recreativo bajo el agua, tales como fotografía subacuática, buceo, natación o deportes acuáticos; y (d) que el líquido no sea agua salada, cloro, sustancias químicas o corrosivas.",
         "referencia": "Art. 4.3",
         "importancia": "alta"
@@ -37,7 +37,7 @@
       {
         "seccion": "cubre",
         "titulo": "Límites de eventos",
-        "texto_claro": "Puedes reclamar hasta 2 daños accidentales o por líquidos y 1 robo por año. Un robo o pérdida total termina la cobertura para ese equipo.",
+        "texto_claro": "Puedes reclamar hasta 2 siniestros por daño accidental o líquidos y 1 por robo al año. Un robo o pérdida total termina la cobertura para ese equipo.",
         "cita_literal": "Durante cada período anual de vigencia, LA COMPAÑÍA atenderá como máximo dos (2) siniestros por daño accidental o daño por líquidos y un (1) siniestro por robo. La atención de un siniestro de robo o de un siniestro calificado como pérdida total producirá la terminación automática de la cobertura respecto del EQUIPO ASEGURADO.",
         "referencia": "Art. 4.4",
         "importancia": "alta"
@@ -45,79 +45,79 @@
       {
         "seccion": "no_cubre",
         "titulo": "Hurto simple y robo sin violencia",
-        "texto_claro": "No cubre robos sin violencia ni hurto simple, como robos sin que notes o sin fuerza en cosas.",
-        "cita_literal": "Hurto simple, extravío, pérdida o desaparición misteriosa del equipo; robo sin violencia;",
-        "referencia": "Resumen, numeral 4",
+        "texto_claro": "No cubre hurto simple ni robo sin violencia o amenaza, como robos sin agresión física o sin forzamiento visible.",
+        "cita_literal": "Hurto simple, extravío, pérdida o desaparición misteriosa del equipo; robo sin violencia; daños estéticos que no afecten la funcionalidad; daños por líquidos cuando el equipo no cuente con certificación de resistencia al agua o cuando no se haya contratado la cobertura adicional; siniestros ocurridos fuera del territorio peruano, salvo lo señalado en el numeral 5.1 literal (r); equipos con IMEI alterado o no registrado; entre otras detalladas en el Artículo 5.",
+        "referencia": "Resumen de la póliza, numeral 4 y Art. 5",
         "importancia": "alta"
       },
       {
         "seccion": "no_cubre",
-        "titulo": "Daños estéticos",
-        "texto_claro": "No cubre daños estéticos que no afecten la funcionalidad, como rayaduras o abolladuras.",
-        "cita_literal": "daños estéticos que no afecten la funcionalidad;",
-        "referencia": "Resumen, numeral 4",
+        "titulo": "Daños estéticos y desgaste",
+        "texto_claro": "No cubre daños estéticos que no afecten el funcionamiento ni fallas internas, defectos de fábrica o desgaste natural.",
+        "cita_literal": "Daños estéticos tales como rayaduras, raspaduras, abolladuras, decoloración o cualquier otro daño superficial que no afecte el normal funcionamiento del equipo; se precisa que la rotura de la pantalla que no impida el uso táctil o la visualización se considerará daño estético para efectos de la presente exclusión, salvo que comprometa más del treinta por ciento (30%) de la superficie de la pantalla.",
+        "referencia": "Art. 5.1 f)",
         "importancia": "media"
       },
       {
         "seccion": "no_cubre",
-        "titulo": "Daños por líquidos sin cobertura",
-        "texto_claro": "No cubre daños por líquidos si no contrataste la cobertura adicional o si el equipo no tiene certificación de resistencia al agua.",
-        "cita_literal": "daños por líquidos cuando el equipo no cuente con certificación de resistencia al agua o cuando no se haya contratado la cobertura adicional;",
-        "referencia": "Resumen, numeral 4",
-        "importancia": "alta"
+        "titulo": "Daños por software y manipulaciones",
+        "texto_claro": "No cubre daños causados por virus, software malicioso, modificaciones no autorizadas ni reparaciones fuera de talleres autorizados.",
+        "cita_literal": "Daños ocasionados por virus informáticos, software malicioso, actualizaciones del sistema operativo, aplicaciones no oficiales, desbloqueo de sistema (\"root\" o \"jailbreak\"), o cualquier modificación del software original. Daños causados por reparaciones, aperturas o manipulaciones efectuadas por personas o talleres no autorizados por LA COMPAÑÍA.",
+        "referencia": "Art. 5.1 h) e)",
+        "importancia": "media"
       },
       {
         "seccion": "no_cubre",
-        "titulo": "Siniestros fuera del Perú",
-        "texto_claro": "No cubre siniestros fuera del Perú, salvo daño accidental si estuviste máximo 30 días y la reparación será solo en Perú.",
-        "cita_literal": "siniestros ocurridos fuera del territorio peruano, salvo lo señalado en el numeral 5.1 literal (r);",
-        "referencia": "Resumen, numeral 4",
+        "titulo": "Uso indebido y dolo",
+        "texto_claro": "No cubre daños por uso indebido, dolo o culpa grave, como dejar el equipo en lugares de riesgo o dañarlo intencionalmente.",
+        "cita_literal": "Dolo o culpa inexcusable del ASEGURADO, entendiéndose como tal, entre otros supuestos, dejar el equipo expuesto en lugares de alto riesgo evidente, arrojarlo o someterlo intencionalmente a impactos.",
+        "referencia": "Art. 5.1 k)",
         "importancia": "alta"
       },
       {
         "seccion": "no_cubre",
         "titulo": "IMEI alterado o no registrado",
-        "texto_claro": "No cubre equipos con IMEI alterado, duplicado, borrado o no registrado conforme a la ley.",
-        "cita_literal": "equipos con IMEI alterado o no registrado;",
-        "referencia": "Resumen, numeral 4",
+        "texto_claro": "No cubre equipos con IMEI alterado, duplicado, borrado o no registrado conforme a la normativa vigente.",
+        "cita_literal": "Equipos cuyo IMEI haya sido alterado, duplicado, borrado o que no coincida con el consignado en el Certificado de Seguro, o equipos no registrados ante el operador conforme a la normativa vigente.",
+        "referencia": "Art. 5.1 l)",
         "importancia": "alta"
       },
       {
         "seccion": "no_cubre",
-        "titulo": "Exclusiones detalladas",
-        "texto_claro": "No cubre hurto simple, extravío, robo sin violencia, daños estéticos, daños por líquidos sin cobertura, siniestros fuera del Perú, IMEI alterado, daños por virus, reparaciones no autorizadas, dolo, entre otros.",
-        "cita_literal": "LA COMPAÑÍA no será responsable por pérdidas o daños que, en su origen o extensión, sean causados directa o indirectamente por, o sean consecuencia de: a) Hurto simple... b) Extravío... c) Robo en vehículo sin ocupantes salvo forzamiento... d) Robo o daño en poder de terceros no autorizados... e) Daño por líquidos salvo cobertura adicional... f) Daños estéticos... g) Fallas mecánicas, eléctricas o electrónicas internas... h) Daños por virus informáticos... i) Daños por reparaciones no autorizadas... j) Daños por variaciones de voltaje o cargadores no originales... k) Dolo o culpa inexcusable... l) Equipos con IMEI alterado... m) Siniestros en carencia... n) Confiscación o decomiso... o) Guerra, terrorismo, conmoción civil... p) Fenómenos naturales salvo caída por sismo... q) Radiación nuclear... r) Siniestros fuera del Perú salvo daño accidental con límite... s) Lucro cesante, pérdida de información... t) Uso comercial o en actividades riesgosas... u) Aviso fuera de plazo que impida verificación.",
-        "referencia": "Art. 5.1",
+        "titulo": "Siniestros fuera de plazo y en el extranjero",
+        "texto_claro": "No cubre siniestros fuera de los plazos de aviso ni robos ocurridos fuera del Perú. Daños accidentales en el extranjero solo si la estadía es menor a 30 días.",
+        "cita_literal": "Siniestros cuyo aviso a LA COMPAÑÍA se efectúe fuera de los plazos previstos en el Artículo 9, cuando dicho incumplimiento haya impedido o dificultado a LA COMPAÑÍA verificar las circunstancias del siniestro. Siniestros ocurridos fuera del territorio de la República del Perú, salvo que el ASEGURADO acredite mediante su pasaporte o registro migratorio que la permanencia en el extranjero no excedía de treinta (30) días calendario consecutivos al momento de la ocurrencia, en cuyo caso la cobertura se limitará únicamente al daño accidental y la reparación o reposición se efectuará exclusivamente en el Perú. El robo ocurrido en el extranjero no se encuentra cubierto en ningún caso.",
+        "referencia": "Art. 5.1 u) y r)",
         "importancia": "alta"
       },
       {
         "seccion": "montos",
         "titulo": "Suma asegurada",
         "texto_claro": "La suma asegurada es el valor de compra de tu celular, hasta un máximo de S/ 6,500 por equipo y año.",
-        "cita_literal": "La suma asegurada es el valor de compra del EQUIPO ASEGURADO consignado en el comprobante de pago, con un tope máximo de S/ 6,500.00 por equipo y por vigencia anual.",
+        "cita_literal": "La suma asegurada es el valor de compra del EQUIPO ASEGURADO consignado en el comprobante de pago, con un tope máximo de S/ 6,500.00 (Seis mil quinientos y 00/100 Soles) por equipo y por vigencia anual.",
         "referencia": "Art. 6.1",
         "importancia": "alta"
       },
       {
         "seccion": "montos",
         "titulo": "Deducibles",
-        "texto_claro": "Deducible para daño accidental: 20% mínimo S/150; robo: 25% mínimo S/250; líquidos: 30% mínimo S/200. Segundo siniestro aumenta 10%.",
-        "cita_literal": "Los deducibles aplicables a cada siniestro son los siguientes: Daño accidental: veinte por ciento (20%) del monto indemnizable, con un mínimo de S/ 150.00. Robo: veinticinco por ciento (25%) del monto indemnizable, con un mínimo de S/ 250.00. Daño por líquidos: treinta por ciento (30%) del monto indemnizable, con un mínimo de S/ 200.00. Segundo siniestro en el mismo período anual: el deducible aplicable se incrementará en diez (10) puntos porcentuales.",
+        "texto_claro": "Para cada siniestro pagas un deducible: 20% mínimo S/150 por daño accidental, 25% mínimo S/250 por robo, 30% mínimo S/200 por daño por líquidos.",
+        "cita_literal": "Los deducibles aplicables a cada siniestro son los siguientes: Daño accidental: veinte por ciento (20%) del monto indemnizable, con un mínimo de S/ 150.00. Robo: veinticinco por ciento (25%) del monto indemnizable, con un mínimo de S/ 250.00. Daño por líquidos: treinta por ciento (30%) del monto indemnizable, con un mínimo de S/ 200.00.",
         "referencia": "Art. 6.2",
         "importancia": "alta"
       },
       {
         "seccion": "montos",
-        "titulo": "Pago del deducible",
-        "texto_claro": "Debes pagar el deducible antes de recibir la reparación o reposición. Si no pagas en 30 días, la compañía puede cancelar la cobertura.",
-        "cita_literal": "El deducible deberá ser abonado por el ASEGURADO de manera previa a la entrega del equipo reparado o del equipo de reposición, mediante los canales que LA COMPAÑÍA ponga a su disposición. La falta de pago del deducible dentro de los treinta (30) días calendario siguientes a la comunicación de aprobación del siniestro facultará a LA COMPAÑÍA a dar por desistida la solicitud de cobertura.",
-        "referencia": "Art. 6.3",
-        "importancia": "alta"
+        "titulo": "Deducible incrementado",
+        "texto_claro": "Si tienes un segundo siniestro en el mismo año, el deducible aumenta 10 puntos porcentuales.",
+        "cita_literal": "Segundo siniestro en el mismo período anual: el deducible aplicable se incrementará en diez (10) puntos porcentuales.",
+        "referencia": "Art. 6.2",
+        "importancia": "media"
       },
       {
         "seccion": "montos",
         "titulo": "Depreciación",
-        "texto_claro": "La indemnización se reduce según la antigüedad: 0% hasta 6 meses, 15% hasta 12 meses, 35% hasta 24 meses, 55% más de 24 meses.",
+        "texto_claro": "La indemnización se reduce según la antigüedad del celular: 0% hasta 6 meses, 15% hasta 12 meses, 35% hasta 24 meses, 55% después.",
         "cita_literal": "Para efectos de determinar el monto indemnizable en caso de pérdida total o pago en dinero, se aplicará al valor de compra la siguiente depreciación, según el tiempo transcurrido desde la fecha de compra hasta la fecha del siniestro: Hasta seis (6) meses: 0%. Más de seis (6) meses y hasta doce (12) meses: 15%. Más de doce (12) meses y hasta veinticuatro (24) meses: 35%. Más de veinticuatro (24) meses: 55%.",
         "referencia": "Art. 6.4",
         "importancia": "alta"
@@ -132,18 +132,18 @@
       },
       {
         "seccion": "como_reclamar",
-        "titulo": "Denuncia y bloqueo por robo",
+        "titulo": "Denuncia y bloqueo en robo",
         "texto_claro": "Si te roban el celular, denuncia en la policía en 24 horas y bloquea el IMEI en 48 horas.",
         "cita_literal": "En caso de robo: (i) formular la denuncia policial ante la comisaría de la jurisdicción donde ocurrieron los hechos dentro de las veinticuatro (24) horas siguientes, describiendo expresamente la violencia o amenaza sufrida; (ii) solicitar al operador de telefonía el bloqueo de la línea y del IMEI dentro de las cuarenta y ocho (48) horas siguientes;",
-        "referencia": "Art. 9.1 a",
+        "referencia": "Art. 9.1 a)",
         "importancia": "alta"
       },
       {
         "seccion": "como_reclamar",
         "titulo": "Aviso a la aseguradora",
-        "texto_claro": "Debes avisar a la aseguradora en 7 días si es robo, o en 10 días si es daño accidental o por líquidos.",
-        "cita_literal": "(iii) dar aviso a LA COMPAÑÍA dentro de los siete (7) días calendario siguientes a la ocurrencia. b) En caso de daño accidental o daño por líquidos: dar aviso a LA COMPAÑÍA dentro de los diez (10) días calendario siguientes a la ocurrencia,",
-        "referencia": "Art. 9.1 a y b",
+        "texto_claro": "Avísale a la aseguradora en 7 días si es robo, o en 10 días si es daño accidental o por líquidos.",
+        "cita_literal": "(iii) dar aviso a LA COMPAÑÍA dentro de los siete (7) días calendario siguientes a la ocurrencia. En caso de daño accidental o daño por líquidos: dar aviso a LA COMPAÑÍA dentro de los diez (10) días calendario siguientes a la ocurrencia,",
+        "referencia": "Art. 9.1 a) y b)",
         "importancia": "alta"
       },
       {
@@ -151,7 +151,7 @@
         "titulo": "Entrega del equipo",
         "texto_claro": "Entrega el equipo dañado en un taller autorizado o tienda TecnoMax dentro de 15 días después de avisar.",
         "cita_literal": "entregar el equipo en un taller autorizado o tienda TecnoMax dentro de los quince (15) días calendario siguientes al aviso.",
-        "referencia": "Art. 9.1 b",
+        "referencia": "Art. 9.1 b)",
         "importancia": "alta"
       },
       {
@@ -181,16 +181,16 @@
       {
         "seccion": "pagos_y_cancelacion",
         "titulo": "Prima y pago",
-        "texto_claro": "La prima es S/ 29.90 mensuales con IGV, cargada automáticamente en tu tarjeta cada mes.",
-        "cita_literal": "La prima comercial es la indicada en las Condiciones Particulares y en el Certificado de Seguro, e incluye el Impuesto General a las Ventas. La prima será cargada, según la modalidad elegida por el ASEGURADO, (ii) de manera mensual y automática en la tarjeta de crédito o débito registrada al momento de la compra, el mismo día calendario de cada mes en que se efectuó la compra.",
+        "texto_claro": "Pagas S/ 29.90 al mes con IGV, cargado automáticamente en tu tarjeta el día de compra cada mes.",
+        "cita_literal": "La prima comercial es la indicada en las Condiciones Particulares y en el Certificado de Seguro, e incluye el Impuesto General a las Ventas. La prima será cargada, según la modalidad elegida por el ASEGURADO, (i) en el comprobante de pago de la compra del EQUIPO ASEGURADO, en caso de pago único; o (ii) de manera mensual y automática en la tarjeta de crédito o débito registrada al momento de la compra, el mismo día calendario de cada mes en que se efectuó la compra.",
         "referencia": "Art. 7.1 y 7.2",
         "importancia": "alta"
       },
       {
         "seccion": "pagos_y_cancelacion",
         "titulo": "Suspensión por falta de pago",
-        "texto_claro": "Si no pagas la prima en 30 días, la cobertura se suspende. Si no pagas en 90 días, el contrato termina.",
-        "cita_literal": "el incumplimiento en el pago de la prima origina la suspensión automática de la cobertura una vez transcurridos treinta (30) días calendario desde la fecha de vencimiento de la obligación... Si transcurridos noventa (90) días desde el vencimiento LA COMPAÑÍA no reclama el pago de la prima, se entenderá extinguido el contrato.",
+        "texto_claro": "Si no pagas la prima en 30 días, la cobertura se suspende; si no pagas en 90 días, el contrato termina.",
+        "cita_literal": "El incumplimiento en el pago de la prima origina la suspensión automática de la cobertura una vez transcurridos treinta (30) días calendario desde la fecha de vencimiento de la obligación, siempre que LA COMPAÑÍA haya comunicado al ASEGURADO, con una anticipación no menor a quince (15) días, el incumplimiento y sus consecuencias. Si transcurridos noventa (90) días desde el vencimiento LA COMPAÑÍA no reclama el pago de la prima, se entenderá extinguido el contrato.",
         "referencia": "Art. 7.3",
         "importancia": "alta"
       },
@@ -205,31 +205,31 @@
       {
         "seccion": "pagos_y_cancelacion",
         "titulo": "Cancelación y devolución",
-        "texto_claro": "Puedes cancelar el seguro con 30 días de aviso. La aseguradora devuelve la prima no usada en 30 días.",
+        "texto_claro": "Puedes cancelar el seguro en cualquier momento con 30 días de aviso. Te devuelven la prima no usada en 30 días.",
         "cita_literal": "El ASEGURADO podrá resolver el contrato sin expresión de causa en cualquier momento, mediante comunicación escrita o por los mismos medios utilizados para la contratación, con una anticipación no menor a treinta (30) días calendario. LA COMPAÑÍA tendrá derecho a la prima devengada por el tiempo transcurrido, debiendo devolver la prima no devengada dentro de los treinta (30) días siguientes.",
         "referencia": "Art. 12.1",
         "importancia": "media"
       },
       {
         "seccion": "contactos",
-        "titulo": "Central de siniestros",
+        "titulo": "Aviso de siniestro",
         "texto_claro": "Para avisar un siniestro llama al (01) 555-0199 opción 2 o escribe a siniestros.celular@andinaprotege.com.pe.",
         "cita_literal": "Central de siniestros (01) 555-0199, opción 2; correo siniestros.celular@andinaprotege.com.pe; o cualquier tienda TecnoMax.",
-        "referencia": "Resumen, numeral 9",
+        "referencia": "Resumen de la póliza, numeral 9",
         "importancia": "alta"
       },
       {
         "seccion": "contactos",
         "titulo": "Reclamos y defensa",
-        "texto_claro": "Puedes reclamar a la aseguradora, Defensoría del Asegurado, SBS o INDECOPI si tienes problemas.",
+        "texto_claro": "Puedes reclamar a la aseguradora, Defensoría del Asegurado, SBS o INDECOPI si tienes problemas con el seguro.",
         "cita_literal": "El ASEGURADO podrá presentar reclamos de forma verbal o escrita a través de la Central de Atención (01) 555-0100, el correo reclamos@andinaprotege.com.pe, el Libro de Reclamaciones virtual en www.andinaprotege.com.pe, o en las oficinas de LA COMPAÑÍA. El ASEGURADO podrá acudir a la Defensoría del Asegurado... La ASEGURADO podrá presentar su denuncia o consulta ante la Plataforma de Atención al Usuario de la SBS... El ASEGURADO podrá acudir al Instituto Nacional de Defensa de la Competencia y de la Protección de la Propiedad Intelectual (INDECOPI)...",
-        "referencia": "Art. 14.1 a 14.4",
+        "referencia": "Art. 14",
         "importancia": "media"
       },
       {
         "seccion": "glosario",
         "titulo": "Siniestro",
-        "texto_claro": "Siniestro es el evento cubierto que causa daño o pérdida y da derecho a indemnización.",
+        "texto_claro": "Siniestro es el evento cubierto que causa daño o pérdida al celular y da derecho a indemnización.",
         "cita_literal": "SINIESTRO: Ocurrencia de alguno de los riesgos cubiertos por la presente póliza durante su vigencia, que da origen a la obligación de indemnizar a cargo de LA COMPAÑÍA, siempre que no se encuentre comprendido en alguna de las exclusiones previstas en el Artículo 5.",
         "referencia": "Art. 2.3",
         "importancia": "media"
@@ -237,7 +237,7 @@
       {
         "seccion": "glosario",
         "titulo": "Deducible",
-        "texto_claro": "Deducible es la parte del costo que tú pagas en cada siniestro antes de la indemnización.",
+        "texto_claro": "Deducible es la parte del costo del siniestro que tú pagas antes de que la aseguradora pague el resto.",
         "cita_literal": "DEDUCIBLE: Monto o porcentaje del importe indemnizable que, en cada siniestro, queda a cargo del ASEGURADO y que se descuenta de la indemnización o se paga directamente al taller autorizado, según corresponda.",
         "referencia": "Art. 2.9",
         "importancia": "media"
@@ -245,28 +245,37 @@
       {
         "seccion": "glosario",
         "titulo": "Suma asegurada",
-        "texto_claro": "Suma asegurada es el máximo valor que cubre el seguro, basado en el precio de compra de tu celular.",
+        "texto_claro": "Suma asegurada es el máximo valor que la aseguradora pagará por tu celular en caso de siniestro.",
         "cita_literal": "SUMA ASEGURADA: el valor de compra del EQUIPO ASEGURADO consignado en el comprobante de pago emitido por TecnoMax S.A.C., con un tope máximo de S/ 6,500.00 por equipo, aplicándose la depreciación descrita en el numeral 6.4.",
-        "referencia": "Resumen, numeral 5",
+        "referencia": "Resumen de la póliza, numeral 5",
         "importancia": "media"
       },
       {
         "seccion": "glosario",
         "titulo": "IMEI",
-        "texto_claro": "IMEI es el número único que identifica tu celular y debe estar registrado para que el seguro funcione.",
+        "texto_claro": "IMEI es un código único que identifica tu celular y debe estar registrado para que el seguro funcione.",
         "cita_literal": "IMEI (International Mobile Equipment Identity) consignado en el Certificado de Seguro.",
         "referencia": "Art. 2.2",
         "importancia": "media"
       }
     ],
-    "notas_para_legal": []
+    "notas_para_legal": [
+      "No se menciona un teléfono específico para reclamos aparte del central de siniestros y correo electrónico.",
+      "No se especifica el procedimiento exacto para la devolución de prima en caso de cancelación anticipada en modalidad mensual, salvo que no se devuelve la prima del mes en curso.",
+      "No se detalla si hay un monto máximo para reclamos en la Defensoría del Asegurado, solo se menciona que existe un límite según su reglamento."
+    ]
   },
   "meta": {
     "modelo": "Azure OpenAI · gpt-4.1-mini-2025-04-14",
     "prompt": "v1.2-2026-11-24",
-    "segundos": 36,
-    "tokens_entrada": 10023,
-    "tokens_salida": 4553,
-    "precalculado": false
+    "segundos": 43,
+    "tokens_entrada": 10020,
+    "tokens_salida": 4809,
+    "precalculado": false,
+    "fuente": {
+      "revisor": "Precálculo de demo",
+      "fecha": "2026-11-25T17:40:39.316Z",
+      "huella": "44a477afd95407b74defa721101fb30c4eb3c723d79cbaf478b2354e4f3f1559"
+    }
   }
 }

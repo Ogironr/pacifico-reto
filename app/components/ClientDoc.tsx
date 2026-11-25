@@ -61,6 +61,7 @@ export function ClientDoc({
   approval,
   sourceHash,
   modelo,
+  fuente,
   showBadges = true,
 }: {
   resumen: Resumen;
@@ -69,6 +70,8 @@ export function ClientDoc({
   approval: Approval | null;
   sourceHash: string;
   modelo: string;
+  /** candado 3: validación de la fuente por Legal */
+  fuente?: { revisor: string; fecha: string; huella: string };
   showBadges?: boolean;
 }) {
   const visibles = items.filter((i) => i.estado !== "descartado");
@@ -145,7 +148,11 @@ export function ClientDoc({
             : "Borrador pendiente de aprobación de Legal."}
         </p>
         <p>
-          Generado con asistencia de IA ({modelo}){approval ? " y revisado por Legal" : "; pendiente de revisión de Legal"}. Huella del documento fuente (SHA-256): {sourceHash.slice(0, 16)}…
+          Generado con asistencia de IA ({modelo}){approval ? " y revisado por Legal" : "; pendiente de revisión de Legal"}.
+          {fuente
+            ? ` Fuente validada por ${fuente.revisor} el ${new Date(fuente.fecha).toLocaleDateString("es-PE", { dateStyle: "long" })}.`
+            : ""}{" "}
+          Huella del documento fuente (SHA-256): {sourceHash.slice(0, 16)}…
         </p>
       </div>
     </div>

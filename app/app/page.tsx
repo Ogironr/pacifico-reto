@@ -71,6 +71,32 @@ export default function Home() {
   // Candado 2: anonimización. Se aplica al cargar (PDF o ejemplo) y otra vez antes de generar,
   // de modo que el texto que se valida es exactamente el que recibió el modelo.
   const [anon, setAnon] = useState<Pick<Anonimizacion, "total" | "reemplazos"> | null>(null);
+  // Candado 3: validación de la fuente por Legal (registro firmado por el servidor)
+  const [revisorFuente, setRevisorFuente] = useState("");
+  const [validacion, setValidacion] = useState<{ huella: string; revisor: string; fecha: string; firma: string; texto: string } | null>(null);
+  const [validando, setValidando] = useState(false);
+  const fuenteValida = !!validacion && validacion.texto === source;
+
+  async function validarFuente() {
+    setError(null);
+    setValidando(true);
+    try {
+      const r = await fetch("/api/validate-source", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ text: source, revisor: revisorFuente }),
+      });
+      const j = await r.json();
+      if (!r.ok) throw new Error(j.error ?? `Error ${r.status}`);
+      setSource(j.texto);
+      setValidacion({ ...j.validacion, texto: j.texto });
+    } catch (e) {
+      setError((e as Error).message);
+    } finally {
+      setValidando(false);
+    }
+  }
+
   function cargarTexto(raw: string) {
     const a = anonimizar(raw);
     setSource(a.texto);
@@ -156,7 +182,7 @@ export default function Home() {
     setResumen(r);
     setMeta(m);
     setItems(buildItems(r, src));
-    setHash(await sha256(src));
+    setHash(m.fuente?.huella ?? (await sha256(src)));
     setApproval(null);
     setSel(null);
     setTab("legal");
@@ -166,6 +192,7 @@ export default function Home() {
   async function generate() {
     setError(null);
     if (source.trim().length < 500) return setError("Carga o pega una póliza (mínimo 500 caracteres).");
+    if (!fuenteValida) return setError("Legal debe validar la fuente antes de generar.");
     if (source.length > MAX_CHARS) return setError(`El texto supera ${MAX_CHARS.toLocaleString("es-PE")} caracteres. Recórtalo a las condiciones relevantes.`);
     // Texto pegado o editado: se anonimiza aquí, antes de que salga del navegador.
     const a = anonimizar(source);
@@ -190,7 +217,11 @@ export default function Home() {
         signal: ac.signal,
         method: "POST",
         headers: { "Content-Type": "application/json", "x-access-code": accessCode },
-        body: JSON.stringify({ text: texto, tono }),
+        body: JSON.stringify({
+          text: texto,
+          tono,
+          validacion: validacion && { huella: validacion.huella, revisor: validacion.revisor, fecha: validacion.fecha, firma: validacion.firma },
+        }),
       });
       if (!res.ok || !res.body) {
         const j = await res.json().catch(() => ({}));
@@ -303,7 +334,7 @@ export default function Home() {
   function exportHtml() {
     if (!resumen || !meta) return;
     const body = renderToStaticMarkup(
-      <ClientDoc resumen={resumen} items={items} partner={partner} approval={approval} sourceHash={hash} modelo={meta.modelo} showBadges={false} />,
+      <ClientDoc resumen={resumen} items={items} partner={partner} approval={approval} sourceHash={hash} modelo={meta.modelo} fuente={meta.fuente} showBadges={false} />,
     );
     const html = `<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${resumen.producto.nombre} – Resumen claro</title><style>body{margin:0;padding:16px;background:#f6f7f9}${DOC_CSS}</style></head><body>${body}</body></html>`;
     const a = document.createElement("a");
@@ -484,6 +515,32 @@ export default function Home() {
                           <span className="chip neutral">No se detectaron en campos del asegurado</span>
                         )}
                       </div>
+                      {!curacion.clasif.bloquea && (
+                        <div className="validacion">
+                          <b className="small">Validación de la fuente · Legal</b>
+                          {fuenteValida ? (
+                            <div className="row small" style={{ gap: 6, marginTop: 4 }}>
+                              <span className="chip ok">🔒 Fuente validada por {validacion!.revisor}</span>
+                              <span className="muted">
+                                {new Date(validacion!.fecha).toLocaleString("es-PE", { dateStyle: "medium", timeStyle: "short" })} · huella {validacion!.huella.slice(0, 12)}…
+                              </span>
+                            </div>
+                          ) : (
+                            <>
+                              {validacion && <div className="alert warn small" style={{ marginTop: 4 }}>El texto cambió después de la validación: hay que validarlo de nuevo.</div>}
+                              <div className="row" style={{ marginTop: 6, gap: 8 }}>
+                                <input className="text" placeholder="Nombre del revisor de Legal" value={revisorFuente} onChange={(e) => setRevisorFuente(e.target.value)} />
+                                <button className="btn sm" disabled={validando || revisorFuente.trim().length < 3} onClick={validarFuente}>
+                                  {validando ? "Validando…" : "Validar fuente"}
+                                </button>
+                              </div>
+                              <p className="small muted" style={{ margin: "6px 0 0" }}>
+                                Confirma que es la versión vigente del condicionado. Sin esta validación no se genera nada. (Prototipo: en producción, inicio de sesión con rol de Legal).
+                              </p>
+                            </>
+                          )}
+                        </div>
+                      )}
                       {curacion.clasif.bloquea && (
                         <div className="alert bad small" style={{ marginTop: 8 }}>
                           Generación bloqueada: solo se resumen pólizas (condiciones generales y particulares). Carga el documento contractual.
@@ -516,7 +573,7 @@ export default function Home() {
                     </div>
                   )}
                   <div className="row">
-                    <button className="btn primary" onClick={generate} disabled={!source.trim() || !!curacion?.clasif.bloquea}>
+                    <button className="btn primary" onClick={generate} disabled={!source.trim() || !!curacion?.clasif.bloquea || !fuenteValida} title={fuenteValida ? "" : "Primero Legal debe validar la fuente"}>
                       Generar resumen claro
                     </button>
                     {sampleId && (
@@ -561,7 +618,7 @@ export default function Home() {
                   <button className="btn" onClick={() => window.print()}>Imprimir / Guardar PDF</button>
                   {!approval && <span className="small muted">Mientras Legal no apruebe, todo lo que exportes lleva la marca «BORRADOR – NO PUBLICAR».</span>}
                 </div>
-                <ClientDoc resumen={resumen} items={items} partner={partner} approval={approval} sourceHash={hash} modelo={meta.modelo} />
+                <ClientDoc resumen={resumen} items={items} partner={partner} approval={approval} sourceHash={hash} modelo={meta.modelo} fuente={meta.fuente} />
                 <style>{DOC_CSS}</style>
               </div>
             )}

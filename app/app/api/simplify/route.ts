@@ -4,6 +4,7 @@ import { checkAccess, MAX_CHARS } from "@/lib/guard";
 import { generateJson, isConfigured, LlmError } from "@/lib/llm";
 import { clasificarDocumento } from "@/lib/curate";
 import { anonimizar } from "@/lib/anonimizar";
+import { verificarValidacion, type ValidacionFuente } from "@/lib/validacion";
 
 export const runtime = "nodejs";
 export const maxDuration = 300;
@@ -12,7 +13,7 @@ export async function POST(req: Request) {
   const denied = checkAccess(req);
   if (denied) return denied;
 
-  let body: { text?: string; tono?: Tono };
+  let body: { text?: string; tono?: Tono; validacion?: Partial<ValidacionFuente> };
   try {
     body = await req.json();
   } catch {
@@ -34,6 +35,10 @@ export async function POST(req: Request) {
   if (clasif.bloquea) {
     return Response.json({ error: `${clasif.etiqueta}: ${clasif.razon}`, bloqueado: true }, { status: 422 });
   }
+  // Candado 3: solo se genera sobre una fuente que Legal validó, y con el texto exacto validado.
+  const ver = verificarValidacion(text, body.validacion);
+  if (!ver.ok) return Response.json({ error: ver.error, requiereValidacion: true }, { status: ver.status });
+  const fuente = { revisor: body.validacion!.revisor!, fecha: body.validacion!.fecha!, huella: body.validacion!.huella! };
   if (!isConfigured()) {
     return Response.json({ error: "El servidor no tiene configurado el proveedor de IA." }, { status: 500 });
   }
@@ -98,6 +103,7 @@ export async function POST(req: Request) {
             tokens_entrada: r.tokens_entrada,
             tokens_salida: r.tokens_salida,
             precalculado: false,
+            fuente,
           },
         });
       } catch (err) {
