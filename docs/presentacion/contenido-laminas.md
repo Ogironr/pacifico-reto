@@ -274,7 +274,7 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 - 🧭 **Qué hacer si te pasa algo:** 1. Bloquea tu línea · 2. Denuncia el robo · 3. Avisa a la aseguradora
 - Pie: Este resumen no reemplaza tu póliza. Aprobado por Legal.
 
-**Marco de la demo:** «Ver el video de la demo ↗» (OneDrive: https://1drv.ms/v/c/d0b986e866222164/IQDzllcfCbvpQaS652qkGkZIAfFX4rodAgDnrTeCKovL6RI?e=sRDMk3) · «o pruébalo en vivo: poliza-clara-five.vercel.app». El botón de reproducir y el texto abren el video en otra pestaña.
+**Marco de la demo:** el video se reproduce dentro de la lámina (`docs/presentacion/Demo_Pacifico_1.mp4`, 2:39, 1920×1080; miniatura en el segundo 15). Debajo: «verla en OneDrive ↗» (https://1drv.ms/v/c/d0b986e866222164/IQDzllcfCbvpQaS652qkGkZIAfFX4rodAgDnrTeCKovL6RI?e=sRDMk3) y «o pruébalo en vivo: poliza-clara-five.vercel.app». Con el foco en el video, las teclas controlan el video; al cambiar de lámina se pausa. `npm run sync:presentacion` copia el video al publicar.
 
 **Resultados medidos** (encabezado: «3 pólizas públicas de 13 a 18 páginas · 9 corridas»). Cuatro tarjetas: cifra, qué mide y una lectura sencilla.
 
@@ -465,3 +465,4 @@ Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la
 - 2026-11-26: lámina 7. Enlace al video de la demo (OneDrive) y al prototipo en vivo.
 - 2026-11-26: lámina 7. Resultados en cuatro tarjetas con cifra, qué mide y lectura sencilla; legibilidad separada de las palabras.
 - 2026-11-26: lámina 7. Nuevo enlace del video de la demo (Demo_Pacifico_1.mp4).
+- 2026-11-26: lámina 7. Video de la demo reproducible dentro de la lámina (mp4 publicado junto a la presentación).

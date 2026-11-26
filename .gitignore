@@ -18,3 +18,6 @@ node_modules/
 .vercel/
 *.tsbuildinfo
 next-env.d.ts
+
+# El video publicado es una copia generada por sync:presentacion (la fuente está en docs/presentacion/)
+app/public/presentacion/*.mp4
