@@ -321,8 +321,8 @@ La lámina no lleva cifras. En cada columna, la métrica principal (★) y tres 
 
 | Métrica | Cómo se mide |
 |---|---|
-| ★ Lead time del contenido simple | De nueva versión de la póliza a resumen publicado en el socio |
-| Horas de trabajo por versión | Por rol: Legal, Marketing y Diseño |
+| ★ Lead time del contenido simple | De la póliza (o nueva versión) al resumen aprobado entregado al socio |
+| Esfuerzo por póliza | Horas de Legal, Marketing y Diseño en cada resumen |
 | Vueltas a Legal | Por documento, en cada cambio |
 | Socios por versión certificada | Una certificación, varios socios |
 
@@ -340,7 +340,7 @@ La lámina no lleva cifras. En cada columna, la métrica principal (★) y tres 
 **Afirmación:** **Negocio y cliente se miden con A/B testing.** Un grupo sigue como hoy (A) y otro usa Póliza Clara (B), al mismo tiempo. Así sabemos que la mejora viene de la solución y no de otra causa, y el grupo A nos da la línea base para fijar las metas.
 
 **Notas del orador (1 min):**
-Tres niveles. El primero es el proceso: la precisión del agente, que se mide sola en cada documento. Los otros dos se miden con A/B testing. En negocio, la métrica que manda es el lead time: cuánto tarda una nueva versión de la póliza en llegar como resumen publicado al socio. En cliente, la cantidad de reclamos; si preguntan, se puede abrir por motivo, y el que más debería bajar es «no sabía que no cubría». ¿Por qué A/B? Porque compara dos grupos en el mismo período: si el grupo B mejora y el A no, la mejora es de la solución y no de la temporada o de otra campaña. Y el grupo A es la línea base: por eso no pongo metas inventadas. En negocio, los grupos se arman por producto o por socio, no por documento, para que el mismo equipo no trabaje con los dos flujos a la vez.
+Tres niveles. El primero es el proceso: la precisión del agente, que se mide sola en cada documento. Los otros dos se miden con A/B testing. En negocio, la métrica que manda es el lead time: cuánto tarda en salir el contenido simplificado de una póliza, desde que llega hasta que el resumen aprobado se entrega al socio. Termina en la entrega y no en la publicación, porque publicar depende del canal del socio, que queda fuera de alcance. El esfuerzo por póliza lo explica: si bajan el lead time y las horas, el ahorro es real. En cliente, la cantidad de reclamos; si preguntan, se puede abrir por motivo, y el que más debería bajar es «no sabía que no cubría». ¿Por qué A/B? Porque compara dos grupos en el mismo período: si el grupo B mejora y el A no, la mejora es de la solución y no de la temporada o de otra campaña. Y el grupo A es la línea base: por eso no pongo metas inventadas. En negocio, los grupos se arman por producto o por socio, no por documento, para que el mismo equipo no trabaje con los dos flujos a la vez.
 
 **Fuentes:** dolores de la lámina 2; cifras de hoy en [`docs/metricas-prototipo.md`](../metricas-prototipo.md) (citas verificadas 91–100 %, INFLESZ 41–43 → 57–65). Ninguna lámina muestra SLAs ni líneas base inventados.
 
@@ -436,3 +436,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-26: lámina 9. DEV abarca todos los productos y estilos de socios; el piloto, varios productos y socios. Tarjetas con alcance, lista y criterio de paso.
 - 2026-11-26: lámina 9. «Cambio en el equipo» con etiquetas HOY y DESPUÉS.
 - 2026-11-26: lámina 8. Tres niveles (proceso, negocio con lead time, cliente con cantidad de reclamos); la afirmación explica el A/B testing.
+- 2026-11-26: lámina 8. Lead time hasta la entrega del resumen aprobado al socio; «Horas de trabajo por versión» pasa a «Esfuerzo por póliza».
