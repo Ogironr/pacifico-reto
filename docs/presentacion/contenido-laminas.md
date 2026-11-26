@@ -274,7 +274,7 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 - 🧭 **Qué hacer si te pasa algo:** 1. Bloquea tu línea · 2. Denuncia el robo · 3. Avisa a la aseguradora
 - Pie: Este resumen no reemplaza tu póliza. Aprobado por Legal.
 
-**Marco de la demo:** «Ver el video de la demo ↗» (OneDrive: https://1drv.ms/v/c/d0b986e866222164/IQDs49rdHMiTQYbQidQHaZI5AYFWb_TR1NwQelmBP7rC01w?e=hMubbG) · «o pruébalo en vivo: poliza-clara-five.vercel.app». El botón de reproducir y el texto abren el video en otra pestaña.
+**Marco de la demo:** «Ver el video de la demo ↗» (OneDrive: https://1drv.ms/v/c/d0b986e866222164/IQDzllcfCbvpQaS652qkGkZIAfFX4rodAgDnrTeCKovL6RI?e=sRDMk3) · «o pruébalo en vivo: poliza-clara-five.vercel.app». El botón de reproducir y el texto abren el video en otra pestaña.
 
 **Resultados medidos** (encabezado: «3 pólizas públicas de 13 a 18 páginas · 9 corridas»). Cuatro tarjetas: cifra, qué mide y una lectura sencilla.
 
@@ -464,3 +464,4 @@ Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la
 - 2026-11-26: curación a Markdown (sin índice ni maquetación). El INFLESZ de la póliza se mide ahora sobre el texto limpio: 47–48 (antes 42–44, distorsionado por los cortes de línea del PDF y el índice). Lámina 7 actualizada.
 - 2026-11-26: lámina 7. Enlace al video de la demo (OneDrive) y al prototipo en vivo.
 - 2026-11-26: lámina 7. Resultados en cuatro tarjetas con cifra, qué mide y lectura sencilla; legibilidad separada de las palabras.
+- 2026-11-26: lámina 7. Nuevo enlace del video de la demo (Demo_Pacifico_1.mp4).
