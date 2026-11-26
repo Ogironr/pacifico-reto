@@ -377,33 +377,34 @@ Siete meses en tres ambientes. Tres meses de desarrollo sobre lo que ya funciona
 **Etiqueta:** 08 · Liderar al equipo que lo construye
 **Título:** Un equipo pequeño, *cada paso con dueño*
 
-**El equipo**
-- **Product Owner**, dueño del número de ciclo
-- **2 ingenieros** de IA y backend
-- **Redactor de contenido** en lenguaje claro
-- **Referente de Legal** con tiempo asignado
-- **Cumplimiento** por muestreo · **Diseño** por plantilla
+**El equipo (tres grupos):**
 
-**Cómo lo lideraría**
+| Grupo | Rol | Qué hace |
+|---|---|---|
+| Dirección | **Sponsor** | Patrocina, asegura el presupuesto y abre la puerta a los socios |
+| Dirección | **Product Owner** | Dueño del backlog y del lead time. Consigue con cada socio sus estilos |
+| Dirección | **Líder técnico** | Guía al equipo y responde por calidad, seguridad y entregas |
+| Equipo técnico | **Desarrollador backend** | Pipeline, validador, APIs y auditoría |
+| Equipo técnico | **Desarrollador frontend** | Pantallas de curación, revisión de Legal y plantillas |
+| Equipo técnico | **Arquitecto** | Integración, ambientes DEV, QA y PROD, y datos seguros |
+| Negocio · con tiempo asignado | **Legal** | Certifica fuentes, fija criterios y aprueba resúmenes |
+| Negocio · con tiempo asignado | **Marketing** | Guía de tono y glosario, una vez |
+| Negocio · con tiempo asignado | **Diseño** | Plantilla de cada socio, con los estilos que trae el PO |
+
+**Cómo lo lideraría:**
 1. **La IA propone, una persona firma.**
 2. **Lo que no se mide, no se promete.**
 3. **Un producto completo** antes que diez a medias.
 4. **Legal es parte del equipo**, no una aprobación al final.
 
-**Primeros 90 días**
+**Herramientas:** API de Azure OpenAI · sin entrenamiento con datos · Next.js y TypeScript · Docker · GitHub y CI · ambientes DEV, QA y PROD.
 
-| Días | Hito |
-|---|---|
-| 1–30 | Contrato de simplificación con Legal y línea base del ciclo |
-| 31–60 | Piloto con 1 producto y 1 socio en producción |
-| 61–90 | Medir, decidir y escalar al siguiente socio |
+**Cierre:** **Lo que pido:** *este equipo y Legal desde el día uno.* · LA IA REDACTA · LA CLÁUSULA MANDA · LEGAL FIRMA
 
-**Cierre:** Lo que pido: *un producto, un socio y una persona de Legal.*
-**Lema:** LA IA REDACTA · LA CLÁUSULA MANDA · LEGAL FIRMA
-**Herramientas (línea al pie del cuerpo):** Hecho con: Azure OpenAI (motor del prototipo) · Next.js y Docker · Claude Code para construir, con agentes de producto y QA.
+**Línea al pie:** Prototipo hecho con: Azure OpenAI · Next.js y Docker · Claude Code para construir, con agentes de producto y QA.
 
 **Notas del orador (1 min):**
-Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tiene un dueño y Legal participa desde el día 1, no al final. Repetir la frase: la IA redacta, la cláusula manda, Legal firma.
+Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la puerta a los socios, el PO es dueño del lead time y consigue con cada socio sus estilos, y el líder técnico responde por la calidad. El equipo técnico es chico: backend, frontend y un arquitecto para los ambientes y la seguridad de datos. Y negocio con tiempo asignado: Legal certifica y aprueba, Marketing hace la guía de tono una vez y Diseño arma la plantilla de cada socio. Las herramientas son las del prototipo, llevadas a tres ambientes. Lo que pido es este equipo y a Legal desde el primer día, no al final.
 
 ---
 
@@ -437,3 +438,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-26: lámina 9. «Cambio en el equipo» con etiquetas HOY y DESPUÉS.
 - 2026-11-26: lámina 8. Tres niveles (proceso, negocio con lead time, cliente con cantidad de reclamos); la afirmación explica el A/B testing.
 - 2026-11-26: lámina 8. Lead time hasta la entrega del resumen aprobado al socio; «Horas de trabajo por versión» pasa a «Esfuerzo por póliza».
+- 2026-11-26: lámina 10. Equipo por roles (Sponsor, PO, Líder técnico; backend, frontend y arquitecto; Legal, Marketing y Diseño), herramientas, y sin rangos de días.

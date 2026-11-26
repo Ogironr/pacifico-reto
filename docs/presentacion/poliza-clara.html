@@ -215,6 +215,22 @@ b{font-weight:600;color:var(--ink)}
 .chg .chgt{font-size:18px;line-height:1.35;color:#D5ECF4}
 .chg .chgt strong{color:#fff}
 .chg .chgl{color:#FFC2D6;font-weight:700}
+/* Equipo y liderazgo (lámina 10) */
+.team3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.tgrp{border-top:4px solid var(--c);background:rgba(255,255,255,.05);padding:14px 20px 8px}
+.tgrp.g1{--c:#AADDEE}.tgrp.g2{--c:#4FC3EE}.tgrp.g3{--c:#E02667}
+.tlab{display:block;font:600 15px var(--font-mono);letter-spacing:2px;text-transform:uppercase;color:var(--marker);margin-bottom:6px}
+.tgrp .tlab{color:var(--c)}
+.role{padding:8px 0;border-bottom:1px solid rgba(170,221,238,.18)}
+.role:last-child{border-bottom:0}
+.role b{display:block;font:600 22px var(--font-body);color:#fff}
+.role span{display:block;font-size:17px;line-height:1.35;color:#C9E3EC;margin-top:2px}
+.lead2{display:grid;grid-template-columns:1.25fr 1fr;gap:40px}
+.princ{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
+.princ li{counter-increment:p;position:relative;padding-left:30px;font-size:19px;line-height:1.35;color:#D7EAF0}
+.princ li::before{content:counter(p);position:absolute;left:0;top:0;font:600 19px var(--font-mono);color:var(--marker)}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+.tools span{font:600 15px var(--font-mono);color:#fff;border:1px solid rgba(170,221,238,.45);background:rgba(170,221,238,.1);padding:6px 12px;border-radius:999px}
 /* Cinco pasos de la solución (lámina 4) */
 .steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:30px}
 .steps5 .st{position:relative;background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-top:8px solid var(--c);padding:18px 20px 16px;display:flex;flex-direction:column;gap:8px}
@@ -734,38 +750,34 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
   <div class="ruled"></div><div class="margin-line"></div>
   <div class="chrome top"><span>08 · Liderar al equipo que lo construye</span><span class="brand">Póliza Clara</span></div>
   <h2 class="title reveal">Un equipo pequeño, <em>cada paso con dueño</em></h2>
-  <div class="body" style="justify-content:space-between">
-    <div class="grid2 reveal" style="--i:1;gap:56px">
+  <div class="body" style="gap:26px">
+    <div class="team3 reveal" style="--i:1">
+      <div class="tgrp g1"><span class="tlab">Dirección</span><div class="role"><b>Sponsor</b><span>Patrocina, asegura el presupuesto y abre la puerta a los socios.</span></div><div class="role"><b>Product Owner</b><span>Dueño del backlog y del lead time. Consigue con cada socio sus estilos.</span></div><div class="role"><b>Líder técnico</b><span>Guía al equipo y responde por calidad, seguridad y entregas.</span></div></div>
+      <div class="tgrp g2"><span class="tlab">Equipo técnico</span><div class="role"><b>Desarrollador backend</b><span>Pipeline, validador, APIs y auditoría.</span></div><div class="role"><b>Desarrollador frontend</b><span>Pantallas de curación, revisión de Legal y plantillas.</span></div><div class="role"><b>Arquitecto</b><span>Integración, ambientes DEV, QA y PROD, y datos seguros.</span></div></div>
+      <div class="tgrp g3"><span class="tlab">Negocio · con tiempo asignado</span><div class="role"><b>Legal</b><span>Certifica fuentes, fija criterios y aprueba resúmenes.</span></div><div class="role"><b>Marketing</b><span>Guía de tono y glosario, una vez.</span></div><div class="role"><b>Diseño</b><span>Plantilla de cada socio, con los estilos que trae el PO.</span></div></div>
+    </div>
+    <div class="lead2 reveal" style="--i:2">
       <div>
-        <p class="label" style="color:var(--marker);margin-bottom:16px">El equipo</p>
-        <ul class="ticks inline" style="gap:14px">
-          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">→</span><span><b>Product Owner</b> dueño del número de ciclo</span></li>
-          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">→</span><span><b>2 ingenieros</b> de IA y backend</span></li>
-          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">→</span><span><b>Redactor de contenido</b> en lenguaje claro</span></li>
-          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">→</span><span><b>Referente de Legal</b> con tiempo asignado</span></li>
-          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">→</span><span><b>Cumplimiento</b> por muestreo · <b>Diseño</b> por plantilla</span></li>
-        </ul>
+        <span class="tlab">Cómo lo lideraría</span>
+        <ol class="princ">
+          <li><b>La IA propone, una persona firma.</b></li>
+          <li><b>Lo que no se mide, no se promete.</b></li>
+          <li><b>Un producto completo</b> antes que diez a medias.</li>
+          <li><b>Legal es parte del equipo</b>, no una aprobación al final.</li>
+        </ol>
       </div>
       <div>
-        <p class="label" style="color:var(--marker);margin-bottom:16px">Cómo lo lideraría</p>
-        <ul class="ticks inline" style="gap:14px">
-          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">1</span><span><b>La IA propone, una persona firma.</b></span></li>
-          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">2</span><span><b>Lo que no se mide, no se promete.</b></span></li>
-          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">3</span><span><b>Un producto completo</b> antes que diez a medias.</span></li>
-          <li style="color:#D7EAF0"><span class="m" style="color:var(--marker)">4</span><span><b>Legal es parte del equipo</b>, no una aprobación al final.</span></li>
-        </ul>
+        <span class="tlab">Herramientas</span>
+        <div class="tools">
+          <span>API de Azure OpenAI</span><span>Sin entrenamiento con datos</span><span>Next.js y TypeScript</span><span>Docker</span><span>GitHub y CI</span><span>Ambientes DEV · QA · PROD</span>
+        </div>
       </div>
     </div>
-    <div class="grid3 reveal" style="--i:2;gap:0">
-      <div style="border-top:3px solid var(--marker);padding:16px 24px 0 0"><span class="label" style="color:var(--marker)">Días 1–30</span><p style="color:#D7EAF0;font-size:23px">Contrato de simplificación con Legal y línea base del ciclo.</p></div>
-      <div style="border-top:3px solid var(--cyan);padding:16px 24px 0 24px"><span class="label" style="color:var(--marker)">Días 31–60</span><p style="color:#D7EAF0;font-size:23px">Piloto con 1 producto y 1 socio en producción.</p></div>
-      <div style="border-top:3px solid #6FB7D0;padding:16px 0 0 24px"><span class="label" style="color:var(--marker)">Días 61–90</span><p style="color:#D7EAF0;font-size:23px">Medir, decidir y escalar al siguiente socio.</p></div>
+    <div class="reveal" style="--i:3;border-top:1px solid rgba(170,221,238,.3);padding-top:18px;display:flex;justify-content:space-between;align-items:baseline;gap:30px">
+      <p style="font:400 38px/1.2 var(--font-display);color:#fff">Lo que pido: <em style="color:var(--marker)">este equipo y Legal desde el día uno.</em></p>
+      <p style="font:500 18px var(--font-mono);color:#9CC3D1;letter-spacing:2px;white-space:nowrap">LA IA REDACTA · LA CLÁUSULA MANDA · LEGAL FIRMA</p>
     </div>
-    <div class="reveal" style="--i:3;border-top:1px solid rgba(170,221,238,.3);padding-top:22px;display:flex;justify-content:space-between;align-items:baseline">
-      <p style="font:400 40px/1.2 var(--font-display);color:#fff">Lo que pido: <em style="color:var(--marker)">un producto, un socio y una persona de Legal.</em></p>
-      <p style="font:500 20px var(--font-mono);color:#9CC3D1;letter-spacing:2px">LA IA REDACTA · LA CLÁUSULA MANDA · LEGAL FIRMA</p>
-    </div>
-    <p class="small reveal" style="--i:4;color:#9CC3D1">Hecho con: Azure OpenAI (motor del prototipo) · Next.js y Docker · Claude Code para construir, con agentes de producto y QA.</p>
+    <p class="small reveal" style="--i:4;color:#9CC3D1">Prototipo hecho con: Azure OpenAI · Next.js y Docker · Claude Code para construir, con agentes de producto y QA.</p>
   </div>
   <div class="chrome bot"><span></span><span>10 / 10</span></div>
 </section>
