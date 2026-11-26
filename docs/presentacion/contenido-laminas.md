@@ -322,7 +322,7 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 
 | Métrica | Cómo se mide |
 |---|---|
-| ★ Reclamos «no sabía que no cubría» | Sobre el total de pólizas vendidas |
+| ★ Cantidad de reclamos | Sobre el total de pólizas vendidas |
 | Comprensión | Preguntas: qué cubre, qué no, qué hacer |
 | Siniestros avisados fuera de plazo | Sobre el total de siniestros |
 | Quejas que llegan al socio | Por socio y producto |
@@ -341,7 +341,7 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 **Afirmación:** **Sin línea base no prometo «de semanas a horas».** El grupo A es la línea base: las metas se fijan con sus datos. Si la precisión baja, no se escala.
 
 **Notas del orador (1 min):**
-Separo las métricas en dos tipos. Las del proceso miden la calidad del agente en cada documento y salen solas: precisión de las citas, cifras con respaldo y legibilidad; la auditoría de Cumplimiento confirma que no haya diferencias con la póliza. Las de impacto se miden con A/B, porque solo comparando sé si el cambio viene de la solución. Con clientes: un grupo recibe solo la póliza y otro la póliza más el resumen; la métrica que manda es cuántos reclaman por «no sabía que no cubría». Con el equipo: unos productos o socios siguen el flujo actual y otros usan Póliza Clara; la métrica que manda es cuánto tarda en publicarse en el socio. El grupo A da la línea base; por eso la lámina no lleva metas ni cifras. Si la precisión baja, no se escala.
+Separo las métricas en dos tipos. Las del proceso miden la calidad del agente en cada documento y salen solas: precisión de las citas, cifras con respaldo y legibilidad; la auditoría de Cumplimiento confirma que no haya diferencias con la póliza. Las de impacto se miden con A/B, porque solo comparando sé si el cambio viene de la solución. Con clientes: un grupo recibe solo la póliza y otro la póliza más el resumen; la métrica que manda es la cantidad de reclamos. Si preguntan, se puede abrir por motivo: el que más debería bajar es «no sabía que no cubría». Con el equipo: unos productos o socios siguen el flujo actual y otros usan Póliza Clara; la métrica que manda es cuánto tarda en publicarse en el socio. El grupo A da la línea base; por eso la lámina no lleva metas ni cifras. Si la precisión baja, no se escala.
 
 **Fuentes:** dolores de la lámina 2; cifras de hoy en [`docs/metricas-prototipo.md`](../metricas-prototipo.md) (citas verificadas 91–100 %, INFLESZ 41–43 → 57–65). Ninguna lámina muestra SLAs ni líneas base inventados.
 
@@ -432,3 +432,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-26: lámina 8. Métricas por dolor (cliente y socio; equipo y socio) y rigor como límite; días de ciclo hasta la publicación en el socio.
 - 2026-11-26: lámina 8. Métricas por tipo: proceso (precisión del agente) y A/B testing (cliente y equipo).
 - 2026-11-26: lámina 8 sin cifras: se quitan metas, valores de hoy y corchetes.
+- 2026-11-26: lámina 8. «Reclamos «no sabía que no cubría»» pasa a «Cantidad de reclamos».
