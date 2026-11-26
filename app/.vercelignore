@@ -1,0 +1,10 @@
+# Nunca subir credenciales ni artefactos locales
+.env
+.env.*
+!.env.example
+node_modules
+.next
+.vercel
+Dockerfile
+Dockerfile.prebuilt
+docker-compose.yml
