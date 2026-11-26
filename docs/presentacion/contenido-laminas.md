@@ -276,14 +276,16 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 
 **Marco de la demo:** «Ver el video de la demo ↗» (OneDrive: https://1drv.ms/v/c/d0b986e866222164/IQDs49rdHMiTQYbQidQHaZI5AYFWb_TR1NwQelmBP7rC01w?e=hMubbG) · «o pruébalo en vivo: poliza-clara-five.vercel.app». El botón de reproducir y el texto abren el video en otra pestaña.
 
-**Cifras:**
+**Resultados medidos** (encabezado: «3 pólizas públicas de 13 a 18 páginas · 9 corridas»). Cuatro tarjetas: cifra, qué mide y una lectura sencilla.
 
-| Cifra | Texto |
-|---|---|
-| 29–48 s | por póliza (3 pólizas públicas, 13–18 págs.) |
-| −90 % | palabras (~7.000 → 480–860); legibilidad INFLESZ 47–48 → 57–68 |
-| 91–100 % | citas literales verificadas; el resto se bloquea |
+| Cifra | Qué mide | Lectura sencilla |
+|---|---|---|
+| 29–48 s | Tiempo por póliza | La IA deja listo el borrador en menos de un minuto; Legal revisa sobre algo ya verificado |
+| −90 % | Texto que hay que leer | De ~7.000 a ~700 palabras: de unos 35 minutos de lectura a unos 4 |
+| Algo difícil → Normal | Legibilidad (INFLESZ 47–48 → 57–68) | Pasa de leerse como un texto especializado a leerse como una noticia |
+| 91–100 % | Citas verificadas al pie de la letra | Lo que no se verifica se bloquea para Legal: nunca llega al cliente |
 
+*Supuestos para responder si preguntan:* los minutos de lectura usan 200 palabras por minuto (lectura atenta de un texto no técnico): ~7.000 palabras ≈ 35 min; 480–860 palabras ≈ 2,5–4,5 min. «~700» es el promedio de los resúmenes medidos (480–860). Fuente: [`docs/metricas-prototipo.md`](../metricas-prototipo.md).
 
 **Notas del orador (6 min, demo):**
 La demo recorre los cinco pasos de la lámina 4 (la barra de arriba de la app los marca en verde a medida que se completan).
@@ -461,3 +463,4 @@ Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la
 - 2026-11-26: lámina 6. Control de «Paráfrasis imprecisa» redactado sin «Verde =».
 - 2026-11-26: curación a Markdown (sin índice ni maquetación). El INFLESZ de la póliza se mide ahora sobre el texto limpio: 47–48 (antes 42–44, distorsionado por los cortes de línea del PDF y el índice). Lámina 7 actualizada.
 - 2026-11-26: lámina 7. Enlace al video de la demo (OneDrive) y al prototipo en vivo.
+- 2026-11-26: lámina 7. Resultados en cuatro tarjetas con cifra, qué mide y lectura sencilla; legibilidad separada de las palabras.

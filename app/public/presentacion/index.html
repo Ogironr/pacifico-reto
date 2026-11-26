@@ -373,6 +373,15 @@ b{font-weight:600;color:var(--ink)}
 .doc .ft{padding:12px 26px;font-size:16px;color:var(--muted);background:#F9FAFB}
 .demo-frame{flex:1;border:3px dashed var(--cyan);background:repeating-linear-gradient(-45deg,rgba(0,153,204,.05) 0 18px,transparent 18px 36px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px}
 .demo-frame .play{width:96px;height:96px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center}
+.kpis{display:flex;flex-direction:column;gap:10px}
+.kpis-h{font:600 var(--fs-chip) var(--font-mono);letter-spacing:1.5px;text-transform:uppercase;color:var(--muted)}
+.kpis-g{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.kpi{background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-left:6px solid var(--c);padding:14px 20px 16px}
+.kpi.k1{--c:#0099CC}.kpi.k2{--c:#004C66}.kpi.k3{--c:#5235A2}.kpi.k4{--c:#1F8A4C}
+.kpi-n{font:400 46px/1 var(--font-display);color:var(--ink)}
+.kpi.k3 .kpi-n{font-size:36px;line-height:1.1}
+.kpi-q{font:600 var(--fs-chip) var(--font-mono);letter-spacing:1px;text-transform:uppercase;color:var(--c);margin-top:8px}
+.kpi-l{font-size:var(--fs-detail);line-height:1.4;color:var(--ink-2);margin-top:4px}
 .demo-frame .play{transition:transform .15s ease,background .15s ease}.demo-frame .play:hover{transform:scale(1.06);background:var(--deep)}
 .demo-frame a.demo-link{color:var(--deep);text-decoration:underline;text-underline-offset:4px}.demo-frame a.demo-link:hover{color:var(--blue)}
 .demo-frame .play::after{content:"";border-left:30px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent;margin-left:8px}
@@ -667,10 +676,14 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
         <p style="font:600 var(--fs-card) var(--font-body);color:var(--ink)"><a class="demo-link" href="https://1drv.ms/v/c/d0b986e866222164/IQDs49rdHMiTQYbQidQHaZI5AYFWb_TR1NwQelmBP7rC01w?e=hMubbG" target="_blank" rel="noopener">Ver el video de la demo ↗</a></p>
         <p class="small">o pruébalo en vivo: <a class="demo-link" href="https://poliza-clara-five.vercel.app" target="_blank" rel="noopener">poliza-clara-five.vercel.app</a></p>
       </div>
-      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
-        <div class="soft"><p class="big" style="font-size:var(--fs-cifra)">29–48 s</p><p>por póliza (3 pólizas públicas, 13–18 págs.)</p></div>
-        <div class="soft"><p class="big" style="font-size:var(--fs-cifra)">−90 %</p><p>palabras (~7.000 → 480–860); legibilidad INFLESZ 47–48 → 57–68</p></div>
-        <div class="soft"><p class="big" style="font-size:var(--fs-cifra)">91–100 %</p><p>citas literales verificadas; el resto se bloquea</p></div>
+      <div class="kpis">
+        <p class="kpis-h">Resultados medidos · 3 pólizas públicas de 13 a 18 páginas · 9 corridas</p>
+        <div class="kpis-g">
+        <div class="kpi k1"><p class="kpi-n">29–48 s</p><p class="kpi-q">Tiempo por póliza</p><p class="kpi-l">La IA deja listo el borrador en menos de un minuto; Legal revisa sobre algo ya verificado.</p></div>
+        <div class="kpi k2"><p class="kpi-n">−90 %</p><p class="kpi-q">Texto que hay que leer</p><p class="kpi-l">De ~7.000 a ~700 palabras: de unos 35 minutos de lectura a unos 4.</p></div>
+        <div class="kpi k3"><p class="kpi-n">Algo difícil → Normal</p><p class="kpi-q">Legibilidad (INFLESZ 47–48 → 57–68)</p><p class="kpi-l">Pasa de leerse como un texto especializado a leerse como una noticia.</p></div>
+        <div class="kpi k4"><p class="kpi-n">91–100 %</p><p class="kpi-q">Citas verificadas al pie de la letra</p><p class="kpi-l">Lo que no se verifica se bloquea para Legal: nunca llega al cliente.</p></div>
+        </div>
       </div>
     </div>
   </div>
