@@ -214,7 +214,7 @@ La solución tiene cinco pasos y en cada uno queda claro quién responde. La IA 
 
 | Paso | Carril | Qué hace |
 |---|---|---|
-| 01 · Curación | Automático | **3 controles + observaciones** (ambigüedades para Legal y datos faltantes para el socio). Controles: tipo de documento (rechaza material comercial), datos personales (anonimiza antes del modelo) y secciones mínimas (si falta una crítica, Legal debe confirmarlo) |
+| 01 · Curación + IA | Automatización + IA | **3 controles + observaciones** (ambigüedades para Legal y datos faltantes para el socio). Controles: tipo de documento (rechaza material comercial), datos personales (anonimiza antes del modelo) y secciones mínimas (si falta una crítica, Legal debe confirmarlo) |
 | 02 · Legal firma | **Legal, por documento, con el socio** | Certificación: resuelve las observaciones y confirma la versión vigente. Las respuestas van como «anexo de curación» dentro del texto firmado (huella); sin esto no se genera |
 | 03 · IA | Automático | Simplificación: esquema fijo; cada frase trae su cita. Aplica la guía de tono y glosario |
 | 04 · Código | Automático | Validador sin IA: cita literal y cifras. Si algo no se verifica, **se bloquea** y vuelve |
@@ -406,3 +406,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-25: el prototipo recorre los cinco pasos. Observaciones con anexo de curación firmado, guía de tono de Marketing y plantillas de socio. Lámina 3: se quitan las etiquetas salvo «Pendiente»; lámina 5: cajas 01 y 02 actualizadas.
 - 2026-11-25: lámina 3, nueva afirmación: «Primero certificamos, después la IA interpreta» (gobierno de documentos, responsables y versiones).
 - 2026-11-25: lámina 3. El bloque de Legal pasa a «Lo que decide Legal», con ambigüedades del texto y gobierno del documento (versión, tipo, secciones y responsable); los datos del socio se acortan.
+- 2026-11-25: lámina 5. Carril «Automatización + IA», caja «01 · Curación + IA» e íconos en Datos, Linaje y Modelos.

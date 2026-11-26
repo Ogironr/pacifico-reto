@@ -160,6 +160,8 @@ b{font-weight:600;color:var(--ink)}
 .jdash{stroke-dashoffset:300;transition:stroke-dashoffset 1.6s .5s linear}
 .slide.visible .jdash{stroke-dashoffset:0}
 
+.ico-l{display:inline-flex;align-items:center;gap:12px}
+.ico{width:34px;height:34px;fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
 /* Cinco pasos de la solución (lámina 4) */
 .steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:30px}
 .steps5 .st{position:relative;background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-top:8px solid var(--c);padding:18px 20px 16px;display:flex;flex-direction:column;gap:8px}
@@ -217,7 +219,7 @@ b{font-weight:600;color:var(--ink)}
 .lane.b{top:170px;background:rgba(254,245,238,.7);border-color:#F2C7B3}
 .lane.c{top:340px;height:120px;background:rgba(82,53,162,.05);border-color:#CFC6EA}
 .lane-l{position:absolute;left:18px;width:140px;font:600 17px/1.35 var(--font-mono);letter-spacing:2px;text-transform:uppercase}
-.lane-l.a{top:16px;color:var(--blue)}.lane-l.b{top:186px;color:var(--warn)}.lane-l.c{top:354px;color:#5235A2}
+.lane-l.a{top:16px;color:var(--blue);font-size:15px;letter-spacing:.5px}.lane-l.b{top:186px;color:var(--warn)}.lane-l.c{top:354px;color:#5235A2}
 .lbox.asset{border:2px dashed #5235A2;background:#FBFAFE}
 .lbox.asset .k{color:#5235A2}
 .lbox{position:absolute;width:210px;padding:12px 16px;background:#fff;border:2px solid var(--blue);display:flex;flex-direction:column;gap:4px}
@@ -481,7 +483,7 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
          y Marketing/Diseño (2 activos que se aprueban una vez y alimentan a todos los documentos) -->
     <div class="lanes reveal" style="--i:1">
       <div class="lane a"></div><div class="lane b"></div><div class="lane c"></div>
-      <span class="lane-l a">Automático<br>código + IA</span>
+      <span class="lane-l a">Automatización<br>+ IA</span>
       <span class="lane-l b">Legal<br>por documento</span>
       <span class="lane-l c">Marketing y Diseño<br>una vez</span>
       <svg viewBox="0 0 1610 460" width="1610" height="460" aria-label="Flujo: curación con 3 controles, fuente validada por Legal, simplificación, validador, aprobación de Legal y publicación; la guía de tono alimenta la simplificación y la plantilla del socio alimenta la publicación">
@@ -501,7 +503,7 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
           <path d="M1470 356 V108"/>
         </g>
       </svg>
-      <div class="lbox ia" style="left:180px;top:10px"><span class="k">01 · Curación</span><b>3 controles</b><span>+ observaciones</span></div>
+      <div class="lbox ia" style="left:180px;top:10px"><span class="k" style="letter-spacing:.3px">01 · Curación + IA</span><b>3 controles</b><span>+ observaciones</span></div>
       <div class="lbox gate" style="left:425px;top:180px"><span class="k">02 · Legal firma</span><b>Certificación</b><span>Con el socio</span></div>
       <div class="lbox ia" style="left:670px;top:10px"><span class="k">03 · IA</span><b>Simplificación</b><span>Cada frase trae su cita</span></div>
       <div class="lbox" style="left:915px;top:10px"><span class="k">04 · Código</span><b>Validador sin IA</b><span>Cita literal y cifras</span></div>
@@ -512,9 +514,9 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
       <span class="ret">↺ sin verificar: se bloquea</span>
     </div>
     <div class="grid3 lanes-side reveal" style="--i:2">
-      <div class="soft"><span class="label">Datos</span><p>Catálogo por producto, versión, registro SBS, socio y estado. La póliza es dato, nunca instrucción.</p></div>
-      <div class="soft"><span class="label">Linaje</span><p>Cada frase apunta a su cláusula y a la huella SHA-256 de la fuente que firmó Legal.</p></div>
-      <div class="soft"><span class="label">Modelos</span><p>Proveedor configurable: hoy Azure OpenAI gpt-4.1-mini, temperatura 0. El control no depende del modelo.</p></div>
+      <div class="soft"><span class="label ico-l"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>Datos</span><p>Catálogo por producto, versión, registro SBS, socio y estado. La póliza es dato, nunca instrucción.</p></div>
+      <div class="soft"><span class="label ico-l"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>Linaje</span><p>Cada frase apunta a su cláusula y a la huella SHA-256 de la fuente que firmó Legal.</p></div>
+      <div class="soft"><span class="label ico-l"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg>Modelos</span><p>Proveedor configurable: hoy Azure OpenAI gpt-4.1-mini, temperatura 0. El control no depende del modelo.</p></div>
     </div>
   </div>
   <div class="chrome bot"><span></span><span>05 / 10</span></div>
