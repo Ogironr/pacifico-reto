@@ -14,7 +14,7 @@
 
 | Dónde | Qué falta |
 |---|---|
-| Lámina 7 | Video o enlace de la demo; nombre del `[Socio]` en la maqueta del cliente |
+| Lámina 7 | Nombre del `[Socio]` en la maqueta del cliente (el video ya está enlazado) |
 
 ## Mapa contra el correo
 
@@ -274,7 +274,7 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 - 🧭 **Qué hacer si te pasa algo:** 1. Bloquea tu línea · 2. Denuncia el robo · 3. Avisa a la aseguradora
 - Pie: Este resumen no reemplaza tu póliza. Aprobado por Legal.
 
-**Marco de la demo:** Demo en vivo · 6 minutos · [Insertar video o enlace del prototipo]
+**Marco de la demo:** «Ver el video de la demo ↗» (OneDrive: https://1drv.ms/v/c/d0b986e866222164/IQDs49rdHMiTQYbQidQHaZI5AYFWb_TR1NwQelmBP7rC01w?e=hMubbG) · «o pruébalo en vivo: poliza-clara-five.vercel.app». El botón de reproducir y el texto abren el video en otra pestaña.
 
 **Cifras:**
 
@@ -460,3 +460,4 @@ Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la
 - 2026-11-26: presentación publicada por enlace junto al prototipo en Vercel (/presentacion).
 - 2026-11-26: lámina 6. Control de «Paráfrasis imprecisa» redactado sin «Verde =».
 - 2026-11-26: curación a Markdown (sin índice ni maquetación). El INFLESZ de la póliza se mide ahora sobre el texto limpio: 47–48 (antes 42–44, distorsionado por los cortes de línea del PDF y el índice). Lámina 7 actualizada.
+- 2026-11-26: lámina 7. Enlace al video de la demo (OneDrive) y al prototipo en vivo.

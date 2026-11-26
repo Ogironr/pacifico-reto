@@ -373,6 +373,8 @@ b{font-weight:600;color:var(--ink)}
 .doc .ft{padding:12px 26px;font-size:16px;color:var(--muted);background:#F9FAFB}
 .demo-frame{flex:1;border:3px dashed var(--cyan);background:repeating-linear-gradient(-45deg,rgba(0,153,204,.05) 0 18px,transparent 18px 36px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:30px}
 .demo-frame .play{width:96px;height:96px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center}
+.demo-frame .play{transition:transform .15s ease,background .15s ease}.demo-frame .play:hover{transform:scale(1.06);background:var(--deep)}
+.demo-frame a.demo-link{color:var(--deep);text-decoration:underline;text-underline-offset:4px}.demo-frame a.demo-link:hover{color:var(--blue)}
 .demo-frame .play::after{content:"";border-left:30px solid #fff;border-top:18px solid transparent;border-bottom:18px solid transparent;margin-left:8px}
 
 /* ===========================================
@@ -659,9 +661,9 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
     </div>
     <div class="reveal" style="--i:2;flex:1;display:flex;flex-direction:column;gap:24px">
       <div class="demo-frame" style="flex:1;height:auto">
-        <div class="play"></div>
-        <p style="font:600 var(--fs-card) var(--font-body);color:var(--ink)">Demo en vivo · 6 minutos</p>
-        <p class="small">[Insertar video o enlace del prototipo]</p>
+        <a class="play" href="https://1drv.ms/v/c/d0b986e866222164/IQDs49rdHMiTQYbQidQHaZI5AYFWb_TR1NwQelmBP7rC01w?e=hMubbG" target="_blank" rel="noopener" aria-label="Ver el video de la demo (se abre en otra pestaña)"></a>
+        <p style="font:600 var(--fs-card) var(--font-body);color:var(--ink)"><a class="demo-link" href="https://1drv.ms/v/c/d0b986e866222164/IQDs49rdHMiTQYbQidQHaZI5AYFWb_TR1NwQelmBP7rC01w?e=hMubbG" target="_blank" rel="noopener">Ver el video de la demo ↗</a></p>
+        <p class="small">o pruébalo en vivo: <a class="demo-link" href="https://poliza-clara-five.vercel.app" target="_blank" rel="noopener">poliza-clara-five.vercel.app</a></p>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px">
         <div class="soft"><p class="big" style="font-size:var(--fs-cifra)">29–48 s</p><p>por póliza (3 pólizas públicas, 13–18 págs.)</p></div>
