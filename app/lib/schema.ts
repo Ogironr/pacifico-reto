@@ -13,15 +13,15 @@ export const SECCIONES = [
 
 export type Seccion = (typeof SECCIONES)[number];
 
-export const SECCION_TITULO: Record<Seccion, { titulo: string; icono: string }> = {
-  cubre: { titulo: "Qué te cubre", icono: "✅" },
-  no_cubre: { titulo: "Qué NO te cubre", icono: "⛔" },
-  montos: { titulo: "Cuánto te cubre (límites y deducibles)", icono: "💰" },
-  como_reclamar: { titulo: "Qué hacer si te pasa algo", icono: "🧭" },
-  plazos: { titulo: "Plazos que no debes olvidar", icono: "⏰" },
-  pagos_y_cancelacion: { titulo: "Pagos, arrepentimiento y cancelación", icono: "🧾" },
-  contactos: { titulo: "A quién llamar", icono: "📞" },
-  glosario: { titulo: "Palabras que conviene entender", icono: "📖" },
+export const SECCION_TITULO: Record<Seccion, { titulo: string; /** nombre del ícono SVG (components/Icon) */ icono: string }> = {
+  cubre: { titulo: "Qué te cubre", icono: "checkCircle" },
+  no_cubre: { titulo: "Qué NO te cubre", icono: "ban" },
+  montos: { titulo: "Cuánto te cubre (límites y deducibles)", icono: "coins" },
+  como_reclamar: { titulo: "Qué hacer si te pasa algo", icono: "compass" },
+  plazos: { titulo: "Plazos que no debes olvidar", icono: "clock" },
+  pagos_y_cancelacion: { titulo: "Pagos, arrepentimiento y cancelación", icono: "receipt" },
+  contactos: { titulo: "A quién llamar", icono: "phone" },
+  glosario: { titulo: "Palabras que conviene entender", icono: "book" },
 };
 
 export const ItemSchema = z.object({

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import Link from "next/link";
 import { ClientDoc, DOC_CSS, type Approval, type Partner } from "@/components/ClientDoc";
+import { Icon, type IconName } from "@/components/Icon";
 import { SECCIONES, SECCION_TITULO, type Resumen } from "@/lib/schema";
 import { indexSource, validateItem, findClauses, readability, anchorToSource } from "@/lib/validate";
 import { clasificarDocumento, detectarTensiones, checklistSecciones } from "@/lib/curate";
@@ -421,15 +422,15 @@ export default function Home() {
     let pos = 0;
     for (const { r, ids } of groups) {
       const current = sel !== null && ids.includes(sel);
-      out.push(source.slice(pos, r[0]));
+      out.push(conTitulos(source, pos, r[0], `t${pos}`));
       out.push(
         <mark key={ids[0]} id={current ? "hl-current" : undefined} className={current ? "" : "cited"} onClick={() => setSel(current ? sel : ids[0])}>
-          {source.slice(r[0], r[1])}
+          {conTitulos(source, r[0], r[1], `m${r[0]}`)}
         </mark>,
       );
       pos = r[1];
     }
-    out.push(source.slice(pos));
+    out.push(conTitulos(source, pos, source.length, `t${pos}`));
     return out;
   }, [items, source, sel, step]);
 
@@ -437,10 +438,10 @@ export default function Home() {
   return (
     <>
       <div className="topbar noprint">
-        <div className="brand">📄 Póliza Clara <small>· prototipo</small></div>
+        <div className="brand"><Icon name="doc" size={20} /> Póliza Clara <small>· prototipo</small></div>
         <div className="row">
           {step === "result" && <button className="btn sm" onClick={() => setStep("input")}>← Nueva póliza</button>}
-          <Link href="/acerca" className="small">Cómo funciona e IA usada</Link>
+          <Link href="/acerca" className="small">Cómo funciona</Link>
         </div>
       </div>
 
@@ -459,9 +460,10 @@ export default function Home() {
         {step !== "result" && (
           <div className="stack">
             <div>
+              <p className="eyebrow" style={{ margin: "0 0 6px" }}>Seguros embebidos · prototipo</p>
               <h1>De póliza legal a resumen que el cliente entiende</h1>
-              <p className="muted" style={{ margin: 0 }}>
-                La IA redacta, cada frase queda anclada a su cláusula literal, un validador sin IA lo comprueba y Legal aprueba antes de publicar.
+              <p className="lede">
+                Primero certificamos, después la IA interpreta: cada frase queda anclada a su cláusula, un validador sin IA lo comprueba y Legal aprueba antes de publicar.
               </p>
             </div>
 
@@ -491,32 +493,35 @@ export default function Home() {
               <div className="grid2">
                 <div className="card stack">
                   <h2>Carga la póliza</h2>
-                  <div>
-                    <label className="small muted">Pólizas públicas de Pacífico Seguros (curadas y anonimizadas)</label>
-                    <div className="row" style={{ marginTop: 6 }}>
+                  <div role="group" aria-labelledby="ejemplos-label">
+                    <p id="ejemplos-label" className="field-label" style={{ margin: 0 }}>Pólizas públicas de Pacífico Seguros</p>
+                    <p className="small muted" style={{ margin: "0 0 8px" }}>Se curan y anonimizan al cargarlas.</p>
+                    <div className="row" style={{ gap: 8 }}>
                       {SAMPLES.map((s) => (
-                        <button key={s.id} className={"btn sm" + (sampleId === s.id ? " primary" : "")} onClick={() => loadSample(s.id)}>
+                        <button key={s.id} className="btn sm pick" aria-pressed={sampleId === s.id} onClick={() => loadSample(s.id)}>
                           {s.label}
                         </button>
                       ))}
                     </div>
                   </div>
                   <div className="drop">
-                    <label style={{ cursor: "pointer" }}>
+                    <label>
                       <b>Subir PDF</b> (con texto, máx. 4 MB)
-                      <input type="file" accept="application/pdf" hidden onChange={(e) => e.target.files?.[0] && onPdf(e.target.files[0])} />
+                      <input type="file" accept="application/pdf" className="sr-only" onChange={(e) => e.target.files?.[0] && onPdf(e.target.files[0])} />
                     </label>
                   </div>
                   {pdfInfo && <div className="alert ok small">{pdfInfo}</div>}
                   <div>
                     <div className="row">
-                      <label className="small muted">…o pega el texto de la póliza</label>
+                      <label className="field-label" htmlFor="poliza-texto" style={{ margin: 0 }}>…o pega el texto de la póliza</label>
                       <span className="spacer" />
-                      <span className={"small " + (source.length > MAX_CHARS ? "" : "muted")} style={{ color: source.length > MAX_CHARS ? "var(--bad)" : undefined }}>
+                      <span className={"small " + (source.length > MAX_CHARS ? "" : "muted")} style={{ color: source.length > MAX_CHARS ? "var(--bad)" : undefined, fontVariantNumeric: "tabular-nums" }}>
                         {source.length.toLocaleString("es-PE")} / {MAX_CHARS.toLocaleString("es-PE")}
                       </span>
                     </div>
+                    <p className="small muted" style={{ margin: "0 0 6px" }}>Tras cargarla se muestra ya curada en Markdown: sin índice, sin «Página N de M» y con los artículos como títulos.</p>
                     <textarea
+                      id="poliza-texto"
                       className="src"
                       value={source}
                       placeholder="Condiciones generales y particulares…"
@@ -559,7 +564,7 @@ export default function Home() {
                         <b>Datos personales:</b>
                         {anon && anon.total > 0 ? (
                           <span className="chip ok" title="Se reemplazan antes de enviar el texto al modelo">
-                            🛡 {anon.total} reemplazados ·{" "}
+                            <Icon name="shield" size={14} /> {anon.total} reemplazados ·{" "}
                             {Object.entries(anon.reemplazos)
                               .map(([k, v]) => `${ETIQUETA_DATO[k as TipoDato]} (${v})`)
                               .join(", ")}
@@ -612,7 +617,7 @@ export default function Home() {
                           <b className="small">Firma de Legal sobre la fuente</b>
                           {fuenteValida ? (
                             <div className="row small" style={{ gap: 6, marginTop: 4 }}>
-                              <span className="chip ok">🔒 Fuente validada por {validacion!.revisor}</span>
+                              <span className="chip ok"><Icon name="lock" size={14} /> Fuente validada por {validacion!.revisor}</span>
                               <span className="muted">
                                 {new Date(validacion!.fecha).toLocaleString("es-PE", { dateStyle: "medium", timeStyle: "short" })} · huella {validacion!.huella.slice(0, 12)}…
                               </span>
@@ -630,8 +635,9 @@ export default function Home() {
                                   no trae: <b>{curacion.checklist.faltanCriticas.join(", ")}</b>. Lo revisé y aun así la valido (queda registrado).
                                 </label>
                               )}
-                              <div className="row" style={{ marginTop: 6, gap: 8 }}>
-                                <input className="text" placeholder="Nombre del revisor de Legal" value={revisorFuente} onChange={(e) => setRevisorFuente(e.target.value)} />
+                              <label className="field-label" htmlFor="revisor-fuente" style={{ marginTop: 10 }}>Revisor de Legal que certifica</label>
+                              <div className="row" style={{ gap: 8 }}>
+                                <input id="revisor-fuente" className="text" placeholder="Nombre del revisor de Legal" autoComplete="name" value={revisorFuente} onChange={(e) => setRevisorFuente(e.target.value)} />
                                 <button
                                   className="btn sm"
                                   disabled={
@@ -690,11 +696,18 @@ export default function Home() {
                       )}
                     </div>
                   )}
+                  {curacion && !curacion.clasif.bloquea && !fuenteValida && (
+                    <div className="locked">
+                      <Icon name="lock" />
+                      <span><b>3 · Generación</b> se habilita cuando Legal certifique la fuente (paso 2).</span>
+                    </div>
+                  )}
+                  {fuenteValida && (<>
                   <div className="curacion paso">
                     <h2>3 · Generación simple <span className="small muted">· IA + Marketing</span></h2>
                     <div className="row small" style={{ gap: 8 }}>
-                      <b>Guía de tono</b>
-                      <select className="text" value={guiaId} onChange={(e) => setGuiaId(e.target.value)}>
+                      <label className="field-label" htmlFor="guia-tono" style={{ margin: 0 }}>Guía de tono</label>
+                      <select id="guia-tono" className="text" value={guiaId} onChange={(e) => setGuiaId(e.target.value)}>
                         {GUIAS.map((g) => (
                           <option key={g.id} value={g.id}>{g.nombre} ({g.trato === "tu" ? "tú" : "usted"})</option>
                         ))}
@@ -709,7 +722,7 @@ export default function Home() {
                     </p>
                   </div>
                   <div className="row">
-                    <button className="btn primary" onClick={generate} disabled={!source.trim() || !!curacion?.clasif.bloquea || !fuenteValida} title={fuenteValida ? "" : "Primero Legal debe validar la fuente"}>
+                    <button className="btn primary" onClick={generate} disabled={!source.trim() || !!curacion?.clasif.bloquea || !fuenteValida}>
                       Generar resumen claro
                     </button>
                     {conPrecalculado && (
@@ -718,8 +731,9 @@ export default function Home() {
                       </button>
                     )}
                   </div>
+                  </>)}
                   <p className="small muted" style={{ margin: 0 }}>
-                    El texto se envía al servidor y de ahí al modelo de IA configurado, sin guardarse. No cargues pólizas con datos personales reales.
+                    El texto se envía al servidor y de ahí al modelo de IA configurado, sin guardarse. Los datos personales se reemplazan antes de enviarlo.
                   </p>
                 </div>
               </div>
@@ -812,7 +826,7 @@ export default function Home() {
 
                 <div className="card row">
                   <b>Aprobación</b>
-                  <input className="text" placeholder="Nombre del revisor de Legal" value={revisor} onChange={(e) => setRevisor(e.target.value)} />
+                  <input className="text" aria-label="Nombre del revisor de Legal que aprueba" placeholder="Nombre del revisor de Legal" autoComplete="name" value={revisor} onChange={(e) => setRevisor(e.target.value)} />
                   <button className="btn ok" disabled={stats.blocking > 0 || !revisor.trim() || !!approval} onClick={approve}>
                     {approval ? "✓ Aprobado" : "Aprobar para publicar"}
                   </button>
@@ -824,7 +838,7 @@ export default function Home() {
                         : "Todas las citas y cifras están verificadas."}
                   </span>
                   <span className="spacer" />
-                  <label className="small"><input type="checkbox" checked={onlyIssues} onChange={(e) => setOnlyIssues(e.target.checked)} /> Solo pendientes</label>
+                  <label className="small check"><input type="checkbox" checked={onlyIssues} onChange={(e) => setOnlyIssues(e.target.checked)} /> Solo pendientes</label>
                 </div>
 
                 <div className="review">
@@ -834,7 +848,7 @@ export default function Home() {
                       if (!list.length) return null;
                       return (
                         <div key={sec}>
-                          <div className="sechead">{SECCION_TITULO[sec].icono} {SECCION_TITULO[sec].titulo}</div>
+                          <div className="sechead"><Icon name={SECCION_TITULO[sec].icono as IconName} /> {SECCION_TITULO[sec].titulo}</div>
                           {list.map((i) => (
                             <ItemCard key={i.id} i={i} selected={sel === i.id} onSelect={() => setSel(i.id)} onChange={(p) => update(i.id, p)} />
                           ))}
@@ -859,6 +873,31 @@ export default function Home() {
       </div>
     </>
   );
+}
+
+// Fuente curada en Markdown: los títulos («## CAPÍTULO…») se muestran como títulos, sin los «#».
+// Los «#» se ocultan con CSS en lugar de borrarlos: así las posiciones del resaltado siguen exactas.
+function conTitulos(src: string, desde: number, hasta: number, clave: string): React.ReactNode {
+  const out: React.ReactNode[] = [];
+  let i = desde;
+  let k = 0;
+  while (i < hasta) {
+    const fin = src.indexOf("\n", i);
+    const finLinea = fin < 0 || fin >= hasta ? hasta : fin + 1;
+    const linea = src.slice(i, finLinea);
+    const inicioDeLinea = i === 0 || src[i - 1] === "\n";
+    const m = inicioDeLinea ? /^(#{1,6})\s/.exec(linea) : null;
+    if (m) {
+      out.push(
+        <span key={`${clave}-${k++}`} className={`md-h md-h${m[1].length}`}>
+          <span className="md-mark">{m[0]}</span>
+          {linea.slice(m[0].length)}
+        </span>,
+      );
+    } else out.push(linea);
+    i = finLinea;
+  }
+  return out;
 }
 
 function ItemCard({
@@ -892,10 +931,10 @@ function ItemCard({
         {i.v.cifrasSinRespaldo.length > 0 && <span className="chip bad">Cifra sin respaldo: {i.v.cifrasSinRespaldo.join(", ")}</span>}
         {i.v.cifrasDelAnexo && i.v.cifrasDelAnexo.length > 0 && (
           <span className="chip neutral" title={i.v.cifrasDelAnexo.map((c) => `${c.cifra}: «${c.linea}»`).join(" · ")}>
-            📎 Cifra del anexo certificado: {i.v.cifrasDelAnexo.map((c) => c.cifra).join(", ")}
+            <Icon name="paperclip" size={14} /> Cifra del anexo certificado: {i.v.cifrasDelAnexo.map((c) => c.cifra).join(", ")}
           </span>
         )}
-        {i.citaModelo && !i.editado && <span className="chip neutral" title={`Cita propuesta por la IA: “${i.citaModelo}”`}>⚓ Anclada al texto exacto</span>}
+        {i.citaModelo && !i.editado && <span className="chip neutral" title={`Cita propuesta por la IA: “${i.citaModelo}”`}><Icon name="anchor" size={14} /> Anclada al texto exacto</span>}
         {i.editado && <span className="chip neutral">Editado por revisor</span>}
         {i.override && <span className="chip warn">Confirmado manualmente</span>}
       </div>
@@ -934,7 +973,7 @@ function ItemCard({
           <button className="btn sm ghost" onClick={() => onChange({ estado: "descartado" })}>Descartar</button>
         )}
         {(i.v.cita !== "verificada" || i.v.cifrasSinRespaldo.length > 0) && i.estado !== "descartado" && (
-          <label className="small">
+          <label className="small check">
             <input type="checkbox" checked={i.override} onChange={(e) => onChange({ override: e.target.checked })} /> Lo revisé contra la póliza y lo confirmo
           </label>
         )}
@@ -959,21 +998,25 @@ function ObsCard({ o, r, onChange }: { o: Observacion; r?: { opcion?: string; va
       </div>
       <p className="small muted" style={{ margin: "4px 0" }}>{o.detalle}</p>
       {o.ejemplos[0] && <div className="cita small">«{o.ejemplos[0].slice(0, 200)}{o.ejemplos[0].length > 200 ? "…" : ""}»</div>}
-      <div className="small" style={{ marginTop: 6 }}><b>{o.pregunta}</b></div>
       {o.opciones && (
-        <div className="stack" style={{ gap: 2, marginTop: 4 }}>
+        <fieldset>
+          <legend>{o.pregunta}</legend>
           {o.opciones.map((op) => (
-            <label key={op} className="small">
-              <input type="radio" name={o.id} checked={r?.opcion === op} onChange={() => onChange({ opcion: op })} /> {op}
-            </label>
+            <div key={op}>
+              <label className="small check">
+                <input type="radio" name={o.id} checked={r?.opcion === op} onChange={() => onChange({ opcion: op })} /> {op}
+              </label>
+            </div>
           ))}
-        </div>
+        </fieldset>
       )}
       {o.campos && (
+        <fieldset>
+          <legend>{o.pregunta}</legend>
         <div className="row" style={{ gap: 8, marginTop: 4, flexWrap: "wrap" }}>
           {o.campos.map((c) => (
             <label key={c.clave} className="small" style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-              <span className="muted">{c.etiqueta}</span>
+              <span className="field-label" style={{ margin: 0 }}>{c.etiqueta}</span>
               <input
                 className="text"
                 inputMode={c.numerico ? "numeric" : undefined}
@@ -984,6 +1027,7 @@ function ObsCard({ o, r, onChange }: { o: Observacion; r?: { opcion?: string; va
             </label>
           ))}
         </div>
+        </fieldset>
       )}
     </div>
   );
@@ -993,11 +1037,11 @@ function ObsCard({ o, r, onChange }: { o: Observacion; r?: { opcion?: string; va
 function Pasos({ hechos, actual }: { hechos: boolean[]; actual: number }) {
   const nombres = ["Curación y análisis", "Certificación · Legal + socio", "Generación · IA + Marketing", "Aprobación · Legal", "Plantilla del socio · Diseño"];
   return (
-    <ol className="pasos noprint">
+    <ol className="pasos noprint" aria-label="Pasos de la solución">
       {nombres.map((n, k) => (
-        <li key={n} className={hechos[k] ? "hecho" : k === actual ? "actual" : ""}>
-          <span className="pn">{hechos[k] ? "✓" : k + 1}</span>
-          {n}
+        <li key={n} className={hechos[k] ? "hecho" : k === actual ? "actual" : ""} aria-current={k === actual ? "step" : undefined} title={n}>
+          <span className="pn" aria-hidden="true">{hechos[k] ? "✓" : k + 1}</span>
+          <span className="pt">{n}{hechos[k] ? <span className="sr-only"> (completado)</span> : null}</span>
         </li>
       ))}
     </ol>

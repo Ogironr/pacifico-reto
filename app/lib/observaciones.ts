@@ -51,7 +51,8 @@ export function separarAnexo(text: string): { base: string; anexo: string } {
 }
 
 function plano(text: string): string {
-  return text.replace(/\s*\n\s*/g, " ").replace(/\s+/g, " ");
+  // sin las marcas de título del Markdown («## INTRODUCCIÓN» → «INTRODUCCIÓN»)
+  return text.replace(/^\s*#{1,6}\s+/gm, "").replace(/\s*\n\s*/g, " ").replace(/\s+/g, " ");
 }
 
 function ejemplosDe(texto: string, re: RegExp, max = 3, ancho = 70): string[] {

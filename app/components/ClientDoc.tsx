@@ -1,5 +1,6 @@
 import { SECCIONES, SECCION_TITULO, type Resumen } from "@/lib/schema";
 import type { ReviewItem } from "@/lib/types";
+import { Icon, type IconName } from "@/components/Icon";
 
 export interface Partner {
   nombre: string;
@@ -117,7 +118,7 @@ export function ClientDoc({
       <div className="pc-body">
         {clave.length > 0 && (
           <div className="pc-key">
-            <h2>⚠️ Lo más importante</h2>
+            <h2><Icon name="alert" size={18} /> Lo más importante</h2>
             <ul>{clave.map((i) => <li key={i.id}><b>{i.titulo}:</b> {i.texto_claro}</li>)}</ul>
           </div>
         )}
@@ -145,7 +146,7 @@ export function ClientDoc({
           );
           return (
             <section className="pc-sec" key={sec}>
-              <h2><span>{icono}</span>{titulo}</h2>
+              <h2><Icon name={icono as IconName} size={20} />{titulo}</h2>
               {sec === "como_reclamar" ? (
                 <ol className="pc-steps">{list.map((i) => <li key={i.id}>{Body(i)}</li>)}</ol>
               ) : (
