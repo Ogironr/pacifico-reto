@@ -434,3 +434,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-26: lámina 8. «Reclamos «no sabía que no cubría»» pasa a «Cantidad de reclamos».
 - 2026-11-26: lámina 9. Flujo DEV (3 meses) → QA piloto (3 meses) → PROD (1 mes); los complementos pasan a una franja «En todo el proceso».
 - 2026-11-26: lámina 9. DEV abarca todos los productos y estilos de socios; el piloto, varios productos y socios. Tarjetas con alcance, lista y criterio de paso.
+- 2026-11-26: lámina 9. «Cambio en el equipo» con etiquetas HOY y DESPUÉS.

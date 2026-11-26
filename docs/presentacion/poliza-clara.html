@@ -208,6 +208,13 @@ b{font-weight:600;color:var(--ink)}
 .envc .gatebox b{color:var(--c)}
 .envc .gatebox.warn{border-left-color:var(--warn);background:#FEF5EE}
 .envc .gatebox.warn b{color:var(--warn)}
+.chg{display:grid;grid-template-columns:86px 1fr;gap:10px;align-items:start;margin-top:8px}
+.chg .tag{font:600 13px var(--font-mono);letter-spacing:1px;text-transform:uppercase;text-align:center;padding:4px 0;border-radius:4px}
+.chg .tag.hoy{background:#E02667;color:#fff}
+.chg .tag.desp{background:#2E9E5B;color:#fff}
+.chg .chgt{font-size:18px;line-height:1.35;color:#D5ECF4}
+.chg .chgt strong{color:#fff}
+.chg .chgl{color:#FFC2D6;font-weight:700}
 /* Cinco pasos de la solución (lámina 4) */
 .steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:30px}
 .steps5 .st{position:relative;background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-top:8px solid var(--c);padding:18px 20px 16px;display:flex;flex-direction:column;gap:8px}
@@ -728,7 +735,10 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
         <div><b>Palanca de escala</b><p>1 versión certificada × N socios: cada socio solo cambia marca y particulares.</p></div>
         <div><b>Gobierno</b><p>Legal y Cumplimiento aprueban cada paso de ambiente.</p></div>
         <div><b>Socios para producción</b><p>Canales del socio, proveedor de IA sin entrenamiento con datos, TI y Seguridad.</p></div>
-        <div><b>Cambio en el equipo</b><p>Hoy: Legal → Marketing → Diseño → Legal ↺. Después: guía y plantilla una vez; solo firma Legal.</p></div>
+        <div><b>Cambio en el equipo</b>
+          <div class="chg"><span class="tag hoy">Hoy</span><span class="chgt">Legal → Marketing → Diseño → Legal <span class="chgl">↺</span></span></div>
+          <div class="chg"><span class="tag desp">Después</span><span class="chgt">Guía y plantilla una vez · <strong>solo firma Legal</strong></span></div>
+        </div>
       </div>
     </div>
   </div>
