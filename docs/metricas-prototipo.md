@@ -67,7 +67,7 @@ Los ajustes del validador conservan la regla central: **una cita inventada nunca
 | **−91 %** de palabras | (7.355 + 4.851 + 8.414) = 20.620 → (462 + 659 + 811) = 1.932; reducción del 90,6 % | Ejemplos publicados |
 | **~6.900 → 460–810** palabras | Promedio de las pólizas: 6.873; rango de los resúmenes: 462–811 | Ejemplos publicados |
 | **91–100 %** de citas verificadas | Mínimo y máximo de las 9 corridas; el resto se bloquea para Legal | Prueba de corte |
-| **0** citas inventadas aceptadas | 5 citas inventadas, mezclas de fragmentos no contiguos, fragmentos fuera de orden o inventados: ninguna sale como verificada | `app/lib/validate.test.ts` (34 de 34 pruebas pasan en total) |
+| **0** citas inventadas aceptadas (ya no va en la lámina; sirve si preguntan) | 5 citas inventadas, mezclas de fragmentos no contiguos, fragmentos fuera de orden o inventados: ninguna sale como verificada | `app/lib/validate.test.ts` (34 de 34 pruebas pasan en total) |
 | **INFLESZ 41–43 → 57–65** | Escala Szigriszt-Pazos / INFLESZ para español | Ejemplos publicados |
 
 ## Candados (pruebas de punta a punta, sin llamar al modelo)

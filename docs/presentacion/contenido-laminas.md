@@ -282,17 +282,16 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 | 24–49 s | por póliza, frente a semanas (3 pólizas públicas, 13–18 págs.) |
 | −91 % | palabras (~6.900 → 460–810); legibilidad INFLESZ 41–43 → 57–65 |
 | 91–100 % | citas literales verificadas; el resto se bloquea |
-| 0 | citas inventadas aceptadas |
 
 
 **Notas del orador (6 min, demo):**
-1. Elegir una póliza y generar el resumen (unos 40 s; mientras carga, explicar el esquema fijo).
-2. Mostrar la vista del cliente: qué cubre, qué no y qué hacer, cada punto con «Lo que dice tu póliza».
-3. Revisión de Legal: hacer clic en un ítem para ver su cita resaltada en la póliza.
-4. Editar una cifra a propósito y mostrar que el validador la marca y bloquea la aprobación.
-5. Aprobar como Legal y exportar con la marca del socio.
-6. Cargar «Ficha comercial de tarjeta · se rechaza» y mostrar el bloqueo con la razón citada y la tensión del «cambiazo»; luego cargar «Protección de Tarjeta Plus» y mostrar que el condicionado oficial sí pasa.
-7. En el panel de curación: datos personales reemplazados (Celu: 13), checklist de secciones y «Validar fuente» (sin validación no se puede generar).
+La demo recorre los cinco pasos de la lámina 4 (la barra de arriba de la app los marca en verde a medida que se completan).
+1. **Curación y análisis:** cargar «Protección de Tarjeta Plus». Mostrar el tipo de documento, el checklist de secciones y las 7 observaciones (2 de Legal, 5 del socio, entre ellas los plazos «XX»).
+2. **Certificación:** resolver una observación a mano (por ejemplo, el plazo «XX horas antes del bloqueo» = 72) y completar el resto con «Completar con respuestas de ejemplo». Escribir el nombre del revisor y «Certificar fuente». Mostrar que el anexo de curación queda al final del texto, firmado con la huella.
+3. **Generación:** elegir la guía de tono «Cercana» (aprobada por Marketing) y generar (unos 30–50 s; si tarda, «Usar resultado precalculado»).
+4. **Aprobación de Legal:** hacer clic en un ítem para ver su cita resaltada; mostrar que «24 horas» cita la línea del anexo. Editar una cifra a propósito y mostrar que el validador la bloquea. Confirmar los ítems marcados y aprobar.
+5. **Plantilla del socio:** cambiar entre «Banco (demo)» y «Aerolínea (demo)» y exportar el HTML.
+6. **Si hay tiempo:** cargar «Ficha comercial de tarjeta · se rechaza» (bloqueo con la razón citada y la tensión del «cambiazo») y «Celu Seguro» (13 datos personales reemplazados antes de llamar al modelo).
 
 **Si preguntan por el 91 % de Viajero:** no es un error que llegue al cliente. Las citas que no se verifican literalmente (el modelo combinó textos de lugares distintos o inventó una «cita» para decir que algo no aparece) quedan bloqueadas para Legal. El porcentaje mide cuánto tiene que tocar Legal, no cuánto se equivoca el documento publicado.
 
@@ -453,3 +452,4 @@ Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la
 - 2026-11-26: lámina 10. Se quitan la etiqueta «Sin entrenamiento con datos» y la palabra «Prototipo» del pie.
 - 2026-11-26: lámina 10. Se quita la línea «Hecho con» (las herramientas usadas siguen declaradas en este archivo).
 - 2026-11-26: escala tipográfica única para las 10 láminas.
+- 2026-11-26: lámina 7. Se quita la cifra «0 citas inventadas aceptadas»; quedan tres cifras en fila. Guion de la demo actualizado a los cinco pasos.
