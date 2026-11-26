@@ -13,7 +13,7 @@
 | Dónde | Qué falta |
 |---|---|
 | Lámina 7 | Video o enlace de la demo; nombre del `[Socio]` en la maqueta del cliente |
-| Lámina 8 | Metas `[__]`: días de ciclo, horas por versión, mejora en comprensión y socios por versión |
+| Lámina 8 | Metas `[__]`: puntos de mejora en comprensión, días de ciclo, horas por versión y socios por versión certificada |
 | Lámina 9 | Meta `[__]` de socios por versión curada |
 
 ## Mapa contra el correo
@@ -306,23 +306,43 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 ## 08 · Cómo medir el éxito
 
 **Etiqueta:** 06 · Cómo medir el éxito
-**Título:** Una métrica manda: *días de ciclo*
+**Título:** Cada dolor con su métrica, *y el rigor como límite*
 
-| Métrica | Dolor | Cómo se mide | Meta del piloto |
-|---|---|---|---|
-| Días desde que llega la póliza hasta la firma de Legal | Interno | Fechas del catálogo de estados | Línea base en semanas 1–2; meta [__] |
-| Horas de trabajo por versión, separadas de la espera | Interno | Registro de tiempo por rol | [__] horas |
-| Frases con cita verificada sin corrección | Rigor | Validador automático | 95 % o más |
-| Clientes que responden bien qué cubre, qué no y qué hacer | Cliente | 5 preguntas: resumen frente a póliza | [__] puntos de mejora |
-| Reclamos y llamadas por «no sabía que no cubría» | Cliente | Tipificación con grupo de control | Baja sostenida |
-| Socios servidos por cada versión curada | Escala | Catálogo | [__] |
+Tres columnas. En cada una, la métrica principal (★) y tres que la explican.
 
-**Afirmación:** **Sin línea base no prometo «de semanas a horas».** Separar el tiempo de ciclo del tiempo de trabajo dice dónde está el valor: si la mayor parte es espera, el valor está en el contrato de simplificación y en los plazos con dueño; si es trabajo, en la herramienta.
+**Dolor 1 · Cliente y socio**
+
+| Métrica | Cómo se mide | Meta del piloto |
+|---|---|---|
+| ★ Comprensión | 5 preguntas: qué cubre, qué no y qué hacer; resumen frente a póliza | +[__] pts |
+| Reclamos «no sabía que no cubría» | Tipificación, con grupo de control | Baja |
+| Siniestros avisados fuera de plazo | % del total de siniestros | Baja |
+| Quejas que llegan al socio | Por socio y producto | Baja |
+
+**Dolor 2 · Equipo y socio**
+
+| Métrica | Cómo se mide | Meta del piloto |
+|---|---|---|
+| ★ Días de ciclo | De nueva versión de la póliza a publicada en todos sus socios | [__] |
+| Vueltas a Legal por documento | Hoy ↺ en cada cambio de tono o formato | 2 firmas (fuente y aprobación) |
+| Horas de trabajo por versión | Por rol: Legal, Marketing y Diseño | [__] h |
+| Socios por versión certificada | Una certificación sirve a varios socios | [__] |
+
+**Rigor · nunca empeora**
+
+| Métrica | Cómo se mide | Meta del piloto |
+|---|---|---|
+| ★ Diferencias resumen–póliza | Auditoría mensual de Cumplimiento, después de publicar | 0 |
+| Frases verificadas sin corrección | Validador; hoy 91–100 % | ≥ 95 % |
+| Observaciones resueltas antes de generar | Legal y el socio; lo exige el sistema | 100 % |
+| Legibilidad INFLESZ | Hoy 41–43 → 57–65 | ≥ 55 |
+
+**Afirmación:** **Sin línea base no prometo «de semanas a horas».** Las semanas 1–2 del piloto miden el proceso actual y ahí se fijan las metas [__]. Si el rigor empeora, no se escala.
 
 **Notas del orador (1 min):**
-Una sola métrica manda: días de ciclo. Las demás la explican. Los corchetes se completan con los datos reales de la aseguradora. No los inventé a propósito.
+Cada dolor tiene su métrica principal. Para el cliente, que entienda: qué cubre, qué no y qué hacer. Para el equipo, los días hasta que el socio publica, no hasta que Legal firma, porque el socio no lanza sin documento. Las otras métricas explican el porqué: si bajan las vueltas a Legal, el ciclo se acorta; si una versión certificada sirve a más socios, escala. La tercera columna es el límite: el rigor no puede empeorar. La métrica más importante ahí es cero diferencias entre el resumen y la póliza, que es justo el riesgo que pide cuidar el reto. Los corchetes se completan con datos reales de la aseguradora; no los invento.
 
-**Fuentes:** sección de métricas de [`docs/brief.md`](../brief.md). Ninguna lámina muestra SLAs ni líneas base inventados.
+**Fuentes:** dolores de la lámina 2; cifras de hoy en [`docs/metricas-prototipo.md`](../metricas-prototipo.md) (citas verificadas 91–100 %, INFLESZ 41–43 → 57–65). Ninguna lámina muestra SLAs ni líneas base inventados.
 
 ---
 
@@ -408,3 +428,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-25: lámina 3. El bloque de Legal pasa a «Lo que decide Legal», con ambigüedades del texto y gobierno del documento (versión, tipo, secciones y responsable); los datos del socio se acortan.
 - 2026-11-25: lámina 5. Carril «Automatización + IA», caja «01 · Curación + IA» e íconos en Datos, Linaje y Modelos.
 - 2026-11-26: lámina 6. Se quita la línea del marco legal; queda en este archivo como respuesta si preguntan.
+- 2026-11-26: lámina 8. Métricas por dolor (cliente y socio; equipo y socio) y rigor como límite; días de ciclo hasta la publicación en el socio.
