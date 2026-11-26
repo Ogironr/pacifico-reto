@@ -353,11 +353,13 @@ Separo las métricas en dos tipos. Las del proceso miden la calidad del agente e
 
 **Línea de tiempo (proporcional):** DEV · mes 1 a 3 → QA · piloto · mes 4 a 6 → PROD · mes 7. Siete meses en total.
 
-| Ambiente | Qué se hace | Criterio de paso |
-|---|---|---|
-| **DEV · Desarrollo · 3 meses** · Construir sobre el prototipo | Catálogo de pólizas y versiones, roles (Legal, socio, Marketing, Diseño), auditoría persistente y curación con IA. Con 1 producto y 1 socio | **Pasa a QA cuando:** el flujo completo funciona con datos reales y Seguridad lo aprueba |
-| **QA · Piloto · 3 meses** · Pilotear con A/B | 1 producto y 1 socio en real. Grupo A: flujo actual; grupo B: Póliza Clara. Se miden las métricas de la lámina 8 | **Pasa a PROD cuando:** la precisión se sostiene, el A/B muestra mejora y Legal y Cumplimiento lo aprueban |
-| **PROD · Producción · 1 mes** · Pasar a operación | Despliegue, monitoreo y traspaso al equipo. Luego, más productos y socios por olas | Solo entra si el piloto funciona; si no, vuelve a DEV |
+Cada tarjeta tiene alcance (chips), qué se hace (lista corta) y criterio de paso (recuadro).
+
+| Ambiente | Alcance | Qué se hace | Criterio de paso |
+|---|---|---|---|
+| **DEV · Desarrollo · 3 meses** · Construir sobre el prototipo | Todos los productos · estilos de todos los socios | Catálogo de pólizas y versiones; roles (Legal, socio, Marketing y Diseño); auditoría persistente; curación con IA | **Pasa a QA si** funciona con datos reales y Seguridad lo aprueba |
+| **QA · Piloto · 3 meses** · Pilotear con A/B | Varios productos · varios socios | En real, con clientes; grupo A: flujo actual; grupo B: Póliza Clara; métricas de la lámina 8 | **Pasa a PROD si** la precisión se sostiene, el A/B mejora y Legal y Cumplimiento aprueban |
+| **PROD · Producción · 1 mes** · Pasar a operación | Por olas | Despliegue; monitoreo; traspaso a operación | **Solo si el piloto funciona;** si no, vuelve a DEV |
 
 **En todo el proceso** (franja inferior):
 - **Palanca de escala:** 1 versión certificada × N socios: cada socio solo cambia marca y particulares.
@@ -366,7 +368,7 @@ Separo las métricas en dos tipos. Las del proceso miden la calidad del agente e
 - **Cambio en el equipo:** hoy Legal → Marketing → Diseño → Legal ↺. Después: guía y plantilla una vez; solo firma Legal.
 
 **Notas del orador (1 min):**
-Siete meses en tres ambientes. Tres meses de desarrollo sobre lo que ya funciona en el prototipo: le faltan catálogo, roles y auditoría persistente. Tres meses de piloto con A/B, con un producto y un socio reales: ahí sale la línea base y se ve si mejora. Y un mes para pasar a producción, solo si el piloto funciona; si no, vuelve a desarrollo. Lo de abajo no es una etapa: corre todo el tiempo. La palanca es reutilizar una versión certificada en muchos socios, Legal y Cumplimiento aprueban cada paso, y el cambio para el equipo es dejar la cadena de idas y vueltas por una sola firma.
+Siete meses en tres ambientes. Tres meses de desarrollo sobre lo que ya funciona en el prototipo, ya con todos los productos embebidos y los estilos de todos los socios: le faltan catálogo, roles y auditoría persistente. Tres meses de piloto con A/B, con varios productos y socios reales: ahí sale la línea base y se ve si mejora. Y un mes para pasar a producción, solo si el piloto funciona; si no, vuelve a desarrollo. Lo de abajo no es una etapa: corre todo el tiempo. La palanca es reutilizar una versión certificada en muchos socios, Legal y Cumplimiento aprueban cada paso, y el cambio para el equipo es dejar la cadena de idas y vueltas por una sola firma.
 
 ---
 
@@ -431,3 +433,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-26: lámina 8 sin cifras: se quitan metas, valores de hoy y corchetes.
 - 2026-11-26: lámina 8. «Reclamos «no sabía que no cubría»» pasa a «Cantidad de reclamos».
 - 2026-11-26: lámina 9. Flujo DEV (3 meses) → QA piloto (3 meses) → PROD (1 mes); los complementos pasan a una franja «En todo el proceso».
+- 2026-11-26: lámina 9. DEV abarca todos los productos y estilos de socios; el piloto, varios productos y socios. Tarjetas con alcance, lista y criterio de paso.
