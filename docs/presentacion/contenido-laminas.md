@@ -252,7 +252,7 @@ Tres carriles con tres ritmos. El celeste es automático: tres controles antes d
 **Legal · por documento:** valida la fuente y aprueba cada resumen. No puede aprobar con citas sin verificar.
 **Marketing y Diseño · una vez:** Marketing co-firma con Legal la **guía de tono y glosario**; Diseño aprueba la **plantilla de cada socio**. No revisan documento por documento.
 **Cumplimiento:** audita una muestra mensual y recibe las tensiones entre material comercial y contrato.
-**Marco:** Ley del Contrato de Seguro (29946), Reglamento de Conducta de Mercado de la SBS y Ley de Protección de Datos Personales (29733).
+**Marco (ya no va en la lámina; solo si preguntan):** Ley del Contrato de Seguro (29946), Reglamento de Conducta de Mercado de la SBS y Ley de Protección de Datos Personales (29733).
 
 
 **Notas del orador (2 min):**
@@ -407,3 +407,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-25: lámina 3, nueva afirmación: «Primero certificamos, después la IA interpreta» (gobierno de documentos, responsables y versiones).
 - 2026-11-25: lámina 3. El bloque de Legal pasa a «Lo que decide Legal», con ambigüedades del texto y gobierno del documento (versión, tipo, secciones y responsable); los datos del socio se acortan.
 - 2026-11-25: lámina 5. Carril «Automatización + IA», caja «01 · Curación + IA» e íconos en Datos, Linaje y Modelos.
+- 2026-11-26: lámina 6. Se quita la línea del marco legal; queda en este archivo como respuesta si preguntan.
