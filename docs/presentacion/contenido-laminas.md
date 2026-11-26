@@ -6,6 +6,7 @@
 - **Diseño:** estilo «póliza anotada» con la paleta de Pacífico, generado con la skill frontend-slides.
 - **Estructura:** responde a los 6 puntos de «Debe cubrir» y a los 5 de «Qué vamos a valorar» del correo del reto.
 - **Pies de página:** solo el número de página; la portada lleva «Autor: Omar Giron».
+- **Tipografía estandarizada:** cuatro fuentes con un papel fijo (Instrument Serif para títulos y cifras, Geist para el texto, Geist Mono para etiquetas y Newsreader solo para simular el texto legal). Los tamaños salen de una escala única definida al inicio de `poliza-clara.html`: título 76 · cifra 64 · afirmación 27 · título de tarjeta 26 · ítem 22 · texto 21 · detalle 17 · etiqueta 17 · chip 14. La cursiva solo va en la parte destacada de cada título. Excepciones a propósito: portada, encabezado de lámina, texto legal simulado y la maqueta del documento del cliente (lámina 7).
 - **Fuentes de las cifras:** [`docs/metricas-prototipo.md`](../metricas-prototipo.md) y [`docs/analisis-polizas.md`](../analisis-polizas.md).
 
 ## Pendientes de completar
@@ -451,3 +452,4 @@ Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la
 - 2026-11-26: lámina 10. Se agregan los stakeholders y pasa al diseño claro de las demás láminas.
 - 2026-11-26: lámina 10. Se quitan la etiqueta «Sin entrenamiento con datos» y la palabra «Prototipo» del pie.
 - 2026-11-26: lámina 10. Se quita la línea «Hecho con» (las herramientas usadas siguen declaradas en este archivo).
+- 2026-11-26: escala tipográfica única para las 10 láminas.
