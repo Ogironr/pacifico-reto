@@ -247,7 +247,7 @@ Tres carriles con tres ritmos. El celeste es automático: tres controles antes d
 | Fuente equivocada o desfasada | Control de tipo de documento, firma de Legal sobre la fuente y huella SHA-256 |
 | Datos personales al modelo | Anonimización antes de cualquier llamada; sin entrenamiento con datos |
 | Texto con instrucciones ocultas | La póliza es dato, no instrucción; salida con esquema estricto |
-| Paráfrasis imprecisa | Verde = la cita existe. La fidelidad la garantiza la firma de Legal |
+| Paráfrasis imprecisa | El código confirma que la cita existe; que la frase diga lo mismo lo confirma Legal al firmar |
 
 **Legal · por documento:** valida la fuente y aprueba cada resumen. No puede aprobar con citas sin verificar.
 **Marketing y Diseño · una vez:** Marketing co-firma con Legal la **guía de tono y glosario**; Diseño aprueba la **plantilla de cada socio**. No revisan documento por documento.
@@ -458,3 +458,4 @@ Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la
 - 2026-11-26: lámina 7 con las cifras de la prueba en vivo (prompt v1.4, 9 corridas por la interfaz): 26–45 s, −90 % de palabras, 89–100 % de citas, INFLESZ 42–44 → 57–67.
 - 2026-11-26: lámina 7 con la segunda prueba en vivo, ya con el validador que acepta cifras del anexo certificado: 29–48 s, −90 %, 91–100 %, INFLESZ 42–44 → 57–68.
 - 2026-11-26: presentación publicada por enlace junto al prototipo en Vercel (/presentacion).
+- 2026-11-26: lámina 6. Control de «Paráfrasis imprecisa» redactado sin «Verde =».
