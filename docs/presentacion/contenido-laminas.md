@@ -13,7 +13,6 @@
 | Dónde | Qué falta |
 |---|---|
 | Lámina 7 | Video o enlace de la demo; nombre del `[Socio]` en la maqueta del cliente |
-| Lámina 9 | Meta `[__]` de socios por versión curada |
 
 ## Mapa contra el correo
 
@@ -230,7 +229,7 @@ La solución tiene cinco pasos y en cada uno queda claro quién responde. La IA 
 **Notas del orador (2 min):**
 Tres carriles con tres ritmos. El celeste es automático: tres controles antes del modelo, la IA y un validador sin IA. El naranja es Legal, que firma dos veces por documento: la fuente y el resultado. El morado es el cambio para Marketing y Diseño: ya no revisan documento por documento; aprueban una vez la guía de tono y la plantilla de cada socio, y todos los documentos las heredan. Ahí se van las idas y vueltas del dolor 2. El ciclo de vida del documento es recibido → curado → fuente validada → borrador → aprobado → publicado → obsoleto al cambiar la versión.
 
-**Fuentes:** el código en `app/lib/curate.ts` (controles de tipo y secciones), `app/lib/anonimizar.ts` (datos personales), `app/lib/validacion.ts` y `app/app/api/validate-source/route.ts` (firma de la fuente), `app/lib/validate.ts` (validador) y `app/lib/llm.ts` (proveedores). Los 3 controles y la firma de la fuente están **construidos y probados** (29 pruebas automáticas y pruebas de punta a punta en Docker; ver [`docs/metricas-prototipo.md`](../metricas-prototipo.md)). En el prototipo, los dos activos son listas cerradas: guías de tono (`app/lib/guia.ts`; el servidor solo acepta una guía por su id, así nadie inyecta instrucciones desde el navegador) y plantillas de socios ficticios (`app/lib/plantillas.ts`). El flujo de aprobación de esos activos por Marketing y Diseño, con usuarios y roles, está en la etapa 2.
+**Fuentes:** el código en `app/lib/curate.ts` (controles de tipo y secciones), `app/lib/anonimizar.ts` (datos personales), `app/lib/validacion.ts` y `app/app/api/validate-source/route.ts` (firma de la fuente), `app/lib/validate.ts` (validador) y `app/lib/llm.ts` (proveedores). Los 3 controles y la firma de la fuente están **construidos y probados** (29 pruebas automáticas y pruebas de punta a punta en Docker; ver [`docs/metricas-prototipo.md`](../metricas-prototipo.md)). En el prototipo, los dos activos son listas cerradas: guías de tono (`app/lib/guia.ts`; el servidor solo acepta una guía por su id, así nadie inyecta instrucciones desde el navegador) y plantillas de socios ficticios (`app/lib/plantillas.ts`). El flujo de aprobación de esos activos por Marketing y Diseño, con usuarios y roles, se construye en DEV (lámina 9).
 
 ---
 
@@ -350,26 +349,24 @@ Separo las métricas en dos tipos. Las del proceso miden la calidad del agente e
 ## 09 · De prototipo a producción
 
 **Etiqueta:** 07 · De prototipo a producción
-**Título:** Un producto, un socio, *luego todos*
+**Título:** DEV, QA y PROD: *producción solo si el piloto funciona*
 
-| Etapa | Qué incluye | Sale cuando |
+**Línea de tiempo (proporcional):** DEV · mes 1 a 3 → QA · piloto · mes 4 a 6 → PROD · mes 7. Siete meses en total.
+
+| Ambiente | Qué se hace | Criterio de paso |
 |---|---|---|
-| **1 · Piloto · 6 semanas** · Probar el ciclo | 1 producto y 1 socio. Contrato de simplificación firmado y línea base medida | Ciclo medido y 95 % o más de citas verificadas |
-| **2 · 3 meses** · Biblioteca viva | Catálogo de versiones, diff por cláusula, roles y auditoría persistente | Una nueva versión se revisa solo en lo que cambió |
-| **3 · 6 meses** · Escala por socio | Todos los productos embebidos, con el resumen en el canal del socio | [__] socios por versión curada |
+| **DEV · Desarrollo · 3 meses** · Construir sobre el prototipo | Catálogo de pólizas y versiones, roles (Legal, socio, Marketing, Diseño), auditoría persistente y curación con IA. Con 1 producto y 1 socio | **Pasa a QA cuando:** el flujo completo funciona con datos reales y Seguridad lo aprueba |
+| **QA · Piloto · 3 meses** · Pilotear con A/B | 1 producto y 1 socio en real. Grupo A: flujo actual; grupo B: Póliza Clara. Se miden las métricas de la lámina 8 | **Pasa a PROD cuando:** la precisión se sostiene, el A/B muestra mejora y Legal y Cumplimiento lo aprueban |
+| **PROD · Producción · 1 mes** · Pasar a operación | Despliegue, monitoreo y traspaso al equipo. Luego, más productos y socios por olas | Solo entra si el piloto funciona; si no, vuelve a DEV |
 
-**La palanca de escala:** **1 versión curada × N socios.** La cláusula aprobada se reutiliza; cada socio solo cambia la marca y las condiciones particulares.
-**Socios para producción:** canales que muestran el resumen al comprar (checkout, correo, app) · proveedor de IA con contrato de datos sin entrenamiento · TI y Seguridad.
-
-**Antes y después (dolor 2):**
-
-| Hoy · por cada producto × socio | Con Póliza Clara · por documento |
-|---|---|
-| Legal → Marketing → Diseño → Legal → …: semanas de idas y vueltas, en cadena | La IA redacta, el código verifica y solo firma Legal. La guía y la plantilla ya están aprobadas |
-
+**En todo el proceso** (franja inferior):
+- **Palanca de escala:** 1 versión certificada × N socios: cada socio solo cambia marca y particulares.
+- **Gobierno:** Legal y Cumplimiento aprueban cada paso de ambiente.
+- **Socios para producción:** canales del socio, proveedor de IA sin entrenamiento con datos, TI y Seguridad.
+- **Cambio en el equipo:** hoy Legal → Marketing → Diseño → Legal ↺. Después: guía y plantilla una vez; solo firma Legal.
 
 **Notas del orador (1 min):**
-Cada etapa tiene un criterio de salida: no paso a la siguiente sin el número de ciclo medido y 95 % o más de citas verificadas. La palanca de escala es reutilizar: una versión curada sirve a N socios. La franja de abajo es el dolor 2 resuelto. Hoy cada producto y cada socio recorre la cadena Legal, Marketing, Diseño y otra vez Legal. Con la propuesta, Marketing y Diseño trabajan una vez (guía y plantilla) y por documento solo firma Legal. Cuánto tiempo ahorra es la hipótesis que mide el piloto.
+Siete meses en tres ambientes. Tres meses de desarrollo sobre lo que ya funciona en el prototipo: le faltan catálogo, roles y auditoría persistente. Tres meses de piloto con A/B, con un producto y un socio reales: ahí sale la línea base y se ve si mejora. Y un mes para pasar a producción, solo si el piloto funciona; si no, vuelve a desarrollo. Lo de abajo no es una etapa: corre todo el tiempo. La palanca es reutilizar una versión certificada en muchos socios, Legal y Cumplimiento aprueban cada paso, y el cambio para el equipo es dejar la cadena de idas y vueltas por una sola firma.
 
 ---
 
@@ -433,3 +430,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-26: lámina 8. Métricas por tipo: proceso (precisión del agente) y A/B testing (cliente y equipo).
 - 2026-11-26: lámina 8 sin cifras: se quitan metas, valores de hoy y corchetes.
 - 2026-11-26: lámina 8. «Reclamos «no sabía que no cubría»» pasa a «Cantidad de reclamos».
+- 2026-11-26: lámina 9. Flujo DEV (3 meses) → QA piloto (3 meses) → PROD (1 mes); los complementos pasan a una franja «En todo el proceso».

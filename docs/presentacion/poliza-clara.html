@@ -181,6 +181,24 @@ b{font-weight:600;color:var(--ink)}
 .mnote{font-size:16px;color:var(--ink-2);margin:10px 0 0}
 .mnote b{color:var(--c)}
 .mcols2 .sub2{gap:28px}
+/* DEV · QA · PROD (lámina 9) */
+.envbar,.env3{display:grid;grid-template-columns:3fr 3fr 1.75fr;gap:44px}
+.envbar .seg{font:600 15px var(--font-mono);letter-spacing:1.5px;text-transform:uppercase;color:#fff;padding:9px 14px;background:var(--c);position:relative}
+.envbar .seg:not(:last-child)::after{content:'';position:absolute;right:-44px;top:50%;width:44px;border-top:3px dotted var(--c)}
+.dev{--c:#0099CC}.qa{--c:#5235A2}.prod{--c:#004C66}
+.envc{position:relative;background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-top:8px solid var(--c);padding:20px 24px;display:flex;flex-direction:column;gap:8px}
+.envc:not(:last-child)::after{content:'→';position:absolute;right:-41px;top:42%;font:700 38px var(--font-body);color:var(--c)}
+.envc .label{color:var(--c);font-size:16px}
+.envc h3{font:600 30px/1.2 var(--font-body);color:var(--ink)}
+.envc p{font-size:21px;line-height:1.42;color:var(--ink-2)}
+.envc .exit{margin-top:auto;padding-top:8px;border-top:1px dashed var(--line);color:var(--ink)}
+.envc .exit b{color:var(--c)}
+.envc .gate{color:var(--warn);font-weight:500}
+.transv{background:var(--deep);padding:20px 28px 24px;border-left:10px solid var(--marker)}
+.transv .label{color:var(--marker);font-size:16px}
+.tv4{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:10px}
+.tv4 b{display:block;font:600 23px var(--font-body);color:#fff;margin-bottom:6px}
+.tv4 p{font-size:19px;line-height:1.42;color:#D5ECF4}
 /* Cinco pasos de la solución (lámina 4) */
 .steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:30px}
 .steps5 .st{position:relative;background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-top:8px solid var(--c);padding:18px 20px 16px;display:flex;flex-direction:column;gap:8px}
@@ -666,32 +684,39 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
 <section class="slide" aria-label="Escala">
   <div class="ruled"></div><div class="margin-line"></div>
   <div class="chrome top"><span>07 · De prototipo a producción</span><span class="brand">Póliza Clara</span></div>
-  <h2 class="title reveal">Un producto, un socio, <em>luego todos</em></h2>
-  <div class="body">
-    <div class="grid3 reveal" style="--i:1">
-      <div class="note"><span class="label">Etapa 1 · Piloto · 6 semanas</span><h3>Probar el ciclo</h3><p>1 producto y 1 socio. Contrato de simplificación firmado y línea base medida.</p><p class="small"><b>Sale cuando:</b> ciclo medido y 95 % o más de citas verificadas.</p></div>
-      <div class="soft"><span class="label">Etapa 2 · 3 meses</span><h3>Biblioteca viva</h3><p>Catálogo de versiones, diff por cláusula, roles y auditoría persistente.</p><p class="small"><b>Sale cuando:</b> una nueva versión se revisa solo en lo que cambió.</p></div>
-      <div class="soft"><span class="label">Etapa 3 · 6 meses</span><h3>Escala por socio</h3><p>Todos los productos embebidos, con el resumen en el canal del socio.</p><p class="small"><b>Sale cuando:</b> <span class="ph">[__]</span> socios por versión curada.</p></div>
+  <h2 class="title reveal">DEV, QA y PROD: <em>producción solo si el piloto funciona</em></h2>
+  <div class="body" style="gap:22px">
+    <!-- Línea de tiempo proporcional: 3 + 3 + 1 meses -->
+    <div class="envbar reveal" style="--i:1">
+      <span class="seg dev">DEV · mes 1 a 3</span><span class="seg qa">QA · piloto · mes 4 a 6</span><span class="seg prod">PROD · mes 7</span>
     </div>
-    <div class="grid2 reveal" style="--i:2">
-      <div class="statement" style="display:flex;flex-direction:column;gap:10px">
-        <span class="label" style="color:var(--marker)">La palanca de escala</span>
-        <p><b>1 versión curada × N socios.</b> La cláusula aprobada se reutiliza; cada socio solo cambia marca y condiciones particulares.</p>
+    <div class="env3 reveal" style="--i:2">
+      <div class="envc dev">
+        <span class="label">Desarrollo · 3 meses</span>
+        <h3>Construir sobre el prototipo</h3>
+        <p>Catálogo de pólizas y versiones, roles (Legal, socio, Marketing, Diseño), auditoría persistente y curación con IA. Con 1 producto y 1 socio.</p>
+        <p class="exit"><b>Pasa a QA cuando:</b> el flujo completo funciona con datos reales y Seguridad lo aprueba.</p>
       </div>
-      <div class="soft">
-        <span class="label">Socios para producción</span>
-        <p>Canales que muestran el resumen al comprar (checkout, correo, app) · proveedor de IA con contrato de datos sin entrenamiento · TI y Seguridad.</p>
+      <div class="envc qa">
+        <span class="label">Piloto · 3 meses</span>
+        <h3>Pilotear con A/B</h3>
+        <p>1 producto y 1 socio en real. Grupo A: flujo actual; grupo B: Póliza Clara. Se miden las métricas de la lámina 8.</p>
+        <p class="exit"><b>Pasa a PROD cuando:</b> la precisión se sostiene, el A/B muestra mejora y Legal y Cumplimiento lo aprueban.</p>
+      </div>
+      <div class="envc prod">
+        <span class="label">Producción · 1 mes</span>
+        <h3>Pasar a operación</h3>
+        <p>Despliegue, monitoreo y traspaso al equipo. Luego, más productos y socios por olas.</p>
+        <p class="exit gate">Solo entra si el piloto funciona; si no, vuelve a DEV.</p>
       </div>
     </div>
-    <!-- Antes / después del dolor 2: el trabajo por documento deja de ser una cadena entre áreas -->
-    <div class="grid2 reveal" style="--i:3">
-      <div class="soft" style="padding:14px 22px;border-left:6px solid var(--warn)">
-        <span class="label" style="color:var(--warn)">Hoy · por cada producto × socio</span>
-        <p style="font-size:22px">Legal → Marketing → Diseño → Legal → …: semanas de idas y vueltas, en cadena.</p>
-      </div>
-      <div class="soft" style="padding:14px 22px;border-left:6px solid var(--success)">
-        <span class="label ok">Con Póliza Clara · por documento</span>
-        <p style="font-size:22px">La IA redacta, el código verifica y solo firma Legal. Guía y plantilla ya están aprobadas.</p>
+    <div class="transv reveal" style="--i:3">
+      <span class="label">En todo el proceso</span>
+      <div class="tv4">
+        <div><b>Palanca de escala</b><p>1 versión certificada × N socios: cada socio solo cambia marca y particulares.</p></div>
+        <div><b>Gobierno</b><p>Legal y Cumplimiento aprueban cada paso de ambiente.</p></div>
+        <div><b>Socios para producción</b><p>Canales del socio, proveedor de IA sin entrenamiento con datos, TI y Seguridad.</p></div>
+        <div><b>Cambio en el equipo</b><p>Hoy: Legal → Marketing → Diseño → Legal ↺. Después: guía y plantilla una vez; solo firma Legal.</p></div>
       </div>
     </div>
   </div>
