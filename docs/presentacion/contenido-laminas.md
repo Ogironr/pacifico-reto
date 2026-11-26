@@ -408,11 +408,11 @@ Siete meses en tres ambientes. Tres meses de desarrollo sobre lo que ya funciona
 3. **Un producto completo** antes que diez a medias.
 4. **Legal es parte del equipo**, no una aprobación al final.
 
-**Herramientas:** API de Azure OpenAI · sin entrenamiento con datos · Next.js y TypeScript · Docker · GitHub y CI · ambientes DEV, QA y PROD.
+**Herramientas:** API de Azure OpenAI · Next.js y TypeScript · Docker · GitHub y CI · ambientes DEV, QA y PROD.
 
 **Cierre:** **Lo que pido:** *este equipo y Legal desde el día uno.* · LA IA REDACTA · LA CLÁUSULA MANDA · LEGAL FIRMA
 
-**Línea al pie:** Prototipo hecho con: Azure OpenAI · Next.js y Docker · Claude Code para construir, con agentes de producto y QA.
+**Línea al pie:** Hecho con: Azure OpenAI · Next.js y Docker · Claude Code para construir, con agentes de producto y QA.
 
 **Notas del orador (1 min):**
 Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la puerta a los socios, el PO es dueño del lead time y consigue con cada socio sus estilos, y el líder técnico responde por la calidad. El equipo técnico es chico: backend, frontend y un arquitecto para los ambientes y la seguridad de datos. Y negocio con tiempo asignado: Legal certifica y aprueba, Marketing hace la guía de tono una vez y Diseño arma la plantilla de cada socio. Afuera del equipo, pero con algo en juego, están los stakeholders: los socios, que dan sus estilos y reciben el resumen; Cumplimiento, que audita; TI y Seguridad, que aprueban los ambientes; y Atención y siniestros, que reciben los reclamos y nos dirán si bajan. Las herramientas son las del prototipo, llevadas a tres ambientes. Lo que pido es este equipo y a Legal desde el primer día, no al final.
@@ -451,3 +451,4 @@ Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la
 - 2026-11-26: lámina 8. Lead time hasta la entrega del resumen aprobado al socio; «Horas de trabajo por versión» pasa a «Esfuerzo por póliza».
 - 2026-11-26: lámina 10. Equipo por roles (Sponsor, PO, Líder técnico; backend, frontend y arquitecto; Legal, Marketing y Diseño), herramientas, y sin rangos de días.
 - 2026-11-26: lámina 10. Se agregan los stakeholders y pasa al diseño claro de las demás láminas.
+- 2026-11-26: lámina 10. Se quitan la etiqueta «Sin entrenamiento con datos» y la palabra «Prototipo» del pie.
