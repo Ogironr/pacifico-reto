@@ -13,7 +13,6 @@
 | Dónde | Qué falta |
 |---|---|
 | Lámina 7 | Video o enlace de la demo; nombre del `[Socio]` en la maqueta del cliente |
-| Lámina 8 | Metas `[__]`: puntos de mejora en comprensión, días para publicar en el socio, horas por versión y socios por versión certificada (salen del grupo A del A/B) |
 | Lámina 9 | Meta `[__]` de socios por versión curada |
 
 ## Mapa contra el correo
@@ -308,39 +307,41 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 **Etiqueta:** 06 · Cómo medir el éxito
 **Título:** Dos tipos de métricas: *calidad del agente e impacto con A/B*
 
-**Proceso · precisión del agente** (en cada documento, automático)
+**Proceso · precisión del agente** (en cada documento, automático). La lámina no lleva cifras.
 
-| Métrica | Cómo se mide | Meta |
-|---|---|---|
-| ★ Precisión de las respuestas | Frases con cita verificada sin corrección; hoy 91–100 % | ≥ 95 % |
-| Cifras con respaldo | Cada monto, plazo o teléfono está en su cita | 100 % |
-| Diferencias resumen–póliza | Auditoría mensual de Cumplimiento | 0 |
-| Legibilidad INFLESZ | Hoy 41–43 → 57–65 | ≥ 55 |
+| Métrica | Cómo se mide |
+|---|---|
+| ★ Precisión de las respuestas | Frases con cita verificada, sin corrección de Legal |
+| Cifras con respaldo | Cada monto, plazo o teléfono está en su cita |
+| Diferencias resumen–póliza | Auditoría periódica de Cumplimiento |
+| Legibilidad | Índice INFLESZ de la póliza frente al resumen |
 
 **A/B testing · impacto**
 
 *Cliente* (A: solo póliza · B: póliza + resumen). Responde al dolor 1.
 
-| Métrica | Cómo se mide | Meta |
-|---|---|---|
-| ★ Reclamos «no sabía que no cubría» | Por cada 1.000 pólizas | Baja |
-| Comprensión | 5 preguntas: qué cubre, qué no, qué hacer | +[__] pts |
-| Siniestros avisados fuera de plazo | % del total | Baja |
-| Quejas que llegan al socio | Por socio y producto | Baja |
+| Métrica | Cómo se mide |
+|---|---|
+| ★ Reclamos «no sabía que no cubría» | Sobre el total de pólizas vendidas |
+| Comprensión | Preguntas: qué cubre, qué no, qué hacer |
+| Siniestros avisados fuera de plazo | Sobre el total de siniestros |
+| Quejas que llegan al socio | Por socio y producto |
 
 *Equipo* (A: flujo actual · B: Póliza Clara, asignando productos o socios a cada grupo). Responde al dolor 2.
 
-| Métrica | Cómo se mide | Meta |
-|---|---|---|
-| ★ Tiempo de simplificar | Días de nueva versión a publicada en el socio | [__] días |
-| Horas de trabajo por versión | Por rol: Legal, Marketing y Diseño | [__] h |
-| Vueltas a Legal | Por documento; hoy ↺ en cada cambio | 2 firmas |
-| Socios por versión certificada | Una certificación, varios socios | [__] |
+| Métrica | Cómo se mide |
+|---|---|
+| ★ Tiempo de simplificar | De nueva versión a publicada en el socio |
+| Horas de trabajo por versión | Por rol: Legal, Marketing y Diseño |
+| Vueltas a Legal | Por documento, en cada cambio |
+| Socios por versión certificada | Una certificación, varios socios |
 
-**Afirmación:** **Sin línea base no prometo «de semanas a horas».** El grupo A es la línea base: las metas [__] se fijan con sus datos. Si la precisión baja, no se escala.
+**Si preguntan por cifras (no van en la lámina):** hoy el prototipo verifica entre 91 y 100 % de las citas y sube la legibilidad INFLESZ de 41–43 a 57–65 (ver [`docs/metricas-prototipo.md`](../metricas-prototipo.md)). Las metas del piloto se fijan con los datos del grupo A.
+
+**Afirmación:** **Sin línea base no prometo «de semanas a horas».** El grupo A es la línea base: las metas se fijan con sus datos. Si la precisión baja, no se escala.
 
 **Notas del orador (1 min):**
-Separo las métricas en dos tipos. Las del proceso miden la calidad del agente en cada documento y salen solas: precisión de las citas, cifras con respaldo y legibilidad; la auditoría de Cumplimiento confirma que no haya diferencias con la póliza. Las de impacto se miden con A/B, porque solo comparando sé si el cambio viene de la solución. Con clientes: un grupo recibe solo la póliza y otro la póliza más el resumen; la métrica que manda es cuántos reclaman por «no sabía que no cubría». Con el equipo: unos productos o socios siguen el flujo actual y otros usan Póliza Clara; la métrica que manda es cuánto tarda en publicarse en el socio. El grupo A da la línea base; por eso las metas van en corchetes. Si la precisión baja, no se escala.
+Separo las métricas en dos tipos. Las del proceso miden la calidad del agente en cada documento y salen solas: precisión de las citas, cifras con respaldo y legibilidad; la auditoría de Cumplimiento confirma que no haya diferencias con la póliza. Las de impacto se miden con A/B, porque solo comparando sé si el cambio viene de la solución. Con clientes: un grupo recibe solo la póliza y otro la póliza más el resumen; la métrica que manda es cuántos reclaman por «no sabía que no cubría». Con el equipo: unos productos o socios siguen el flujo actual y otros usan Póliza Clara; la métrica que manda es cuánto tarda en publicarse en el socio. El grupo A da la línea base; por eso la lámina no lleva metas ni cifras. Si la precisión baja, no se escala.
 
 **Fuentes:** dolores de la lámina 2; cifras de hoy en [`docs/metricas-prototipo.md`](../metricas-prototipo.md) (citas verificadas 91–100 %, INFLESZ 41–43 → 57–65). Ninguna lámina muestra SLAs ni líneas base inventados.
 
@@ -430,3 +431,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-26: lámina 6. Se quita la línea del marco legal; queda en este archivo como respuesta si preguntan.
 - 2026-11-26: lámina 8. Métricas por dolor (cliente y socio; equipo y socio) y rigor como límite; días de ciclo hasta la publicación en el socio.
 - 2026-11-26: lámina 8. Métricas por tipo: proceso (precisión del agente) y A/B testing (cliente y equipo).
+- 2026-11-26: lámina 8 sin cifras: se quitan metas, valores de hoy y corchetes.
