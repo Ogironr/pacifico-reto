@@ -304,9 +304,11 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 ## 08 · Cómo medir el éxito
 
 **Etiqueta:** 06 · Cómo medir el éxito
-**Título:** Dos tipos de métricas: *calidad del agente e impacto con A/B*
+**Título:** Tres niveles de métricas: *proceso, negocio y cliente*
 
-**Proceso · precisión del agente** (en cada documento, automático). La lámina no lleva cifras.
+La lámina no lleva cifras. En cada columna, la métrica principal (★) y tres que la explican.
+
+**1 · Proceso · precisión del agente** (en cada documento, automático)
 
 | Métrica | Cómo se mide |
 |---|---|
@@ -315,9 +317,16 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 | Diferencias resumen–póliza | Auditoría periódica de Cumplimiento |
 | Legibilidad | Índice INFLESZ de la póliza frente al resumen |
 
-**A/B testing · impacto**
+**2 · Negocio · equipo y socio** (A/B · A: flujo actual · B: Póliza Clara, asignando productos o socios a cada grupo). Responde al dolor 2.
 
-*Cliente* (A: solo póliza · B: póliza + resumen). Responde al dolor 1.
+| Métrica | Cómo se mide |
+|---|---|
+| ★ Lead time del contenido simple | De nueva versión de la póliza a resumen publicado en el socio |
+| Horas de trabajo por versión | Por rol: Legal, Marketing y Diseño |
+| Vueltas a Legal | Por documento, en cada cambio |
+| Socios por versión certificada | Una certificación, varios socios |
+
+**3 · Cliente · y su socio** (A/B · A: solo póliza · B: póliza + resumen). Responde al dolor 1.
 
 | Métrica | Cómo se mide |
 |---|---|
@@ -326,21 +335,12 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 | Siniestros avisados fuera de plazo | Sobre el total de siniestros |
 | Quejas que llegan al socio | Por socio y producto |
 
-*Equipo* (A: flujo actual · B: Póliza Clara, asignando productos o socios a cada grupo). Responde al dolor 2.
-
-| Métrica | Cómo se mide |
-|---|---|
-| ★ Tiempo de simplificar | De nueva versión a publicada en el socio |
-| Horas de trabajo por versión | Por rol: Legal, Marketing y Diseño |
-| Vueltas a Legal | Por documento, en cada cambio |
-| Socios por versión certificada | Una certificación, varios socios |
-
 **Si preguntan por cifras (no van en la lámina):** hoy el prototipo verifica entre 91 y 100 % de las citas y sube la legibilidad INFLESZ de 41–43 a 57–65 (ver [`docs/metricas-prototipo.md`](../metricas-prototipo.md)). Las metas del piloto se fijan con los datos del grupo A.
 
-**Afirmación:** **Sin línea base no prometo «de semanas a horas».** El grupo A es la línea base: las metas se fijan con sus datos. Si la precisión baja, no se escala.
+**Afirmación:** **Negocio y cliente se miden con A/B testing.** Un grupo sigue como hoy (A) y otro usa Póliza Clara (B), al mismo tiempo. Así sabemos que la mejora viene de la solución y no de otra causa, y el grupo A nos da la línea base para fijar las metas.
 
 **Notas del orador (1 min):**
-Separo las métricas en dos tipos. Las del proceso miden la calidad del agente en cada documento y salen solas: precisión de las citas, cifras con respaldo y legibilidad; la auditoría de Cumplimiento confirma que no haya diferencias con la póliza. Las de impacto se miden con A/B, porque solo comparando sé si el cambio viene de la solución. Con clientes: un grupo recibe solo la póliza y otro la póliza más el resumen; la métrica que manda es la cantidad de reclamos. Si preguntan, se puede abrir por motivo: el que más debería bajar es «no sabía que no cubría». Con el equipo: unos productos o socios siguen el flujo actual y otros usan Póliza Clara; la métrica que manda es cuánto tarda en publicarse en el socio. El grupo A da la línea base; por eso la lámina no lleva metas ni cifras. Si la precisión baja, no se escala.
+Tres niveles. El primero es el proceso: la precisión del agente, que se mide sola en cada documento. Los otros dos se miden con A/B testing. En negocio, la métrica que manda es el lead time: cuánto tarda una nueva versión de la póliza en llegar como resumen publicado al socio. En cliente, la cantidad de reclamos; si preguntan, se puede abrir por motivo, y el que más debería bajar es «no sabía que no cubría». ¿Por qué A/B? Porque compara dos grupos en el mismo período: si el grupo B mejora y el A no, la mejora es de la solución y no de la temporada o de otra campaña. Y el grupo A es la línea base: por eso no pongo metas inventadas. En negocio, los grupos se arman por producto o por socio, no por documento, para que el mismo equipo no trabaje con los dos flujos a la vez.
 
 **Fuentes:** dolores de la lámina 2; cifras de hoy en [`docs/metricas-prototipo.md`](../metricas-prototipo.md) (citas verificadas 91–100 %, INFLESZ 41–43 → 57–65). Ninguna lámina muestra SLAs ni líneas base inventados.
 
@@ -435,3 +435,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-26: lámina 9. Flujo DEV (3 meses) → QA piloto (3 meses) → PROD (1 mes); los complementos pasan a una franja «En todo el proceso».
 - 2026-11-26: lámina 9. DEV abarca todos los productos y estilos de socios; el piloto, varios productos y socios. Tarjetas con alcance, lista y criterio de paso.
 - 2026-11-26: lámina 9. «Cambio en el equipo» con etiquetas HOY y DESPUÉS.
+- 2026-11-26: lámina 8. Tres niveles (proceso, negocio con lead time, cliente con cantidad de reclamos); la afirmación explica el A/B testing.
