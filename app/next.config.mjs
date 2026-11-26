@@ -2,6 +2,10 @@
 const nextConfig = {
   output: "standalone", // imagen Docker liviana; Vercel lo ignora sin problema
   serverExternalPackages: ["unpdf"],
+  // /presentacion abre las láminas publicadas (public/presentacion/index.html)
+  async rewrites() {
+    return [{ source: "/presentacion", destination: "/presentacion/index.html" }];
+  },
   async headers() {
     return [
       {

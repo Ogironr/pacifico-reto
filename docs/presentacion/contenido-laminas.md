@@ -6,6 +6,7 @@
 - **Diseño:** estilo «póliza anotada» con la paleta de Pacífico, generado con la skill frontend-slides.
 - **Estructura:** responde a los 6 puntos de «Debe cubrir» y a los 5 de «Qué vamos a valorar» del correo del reto.
 - **Pies de página:** solo el número de página; la portada lleva «Autor: Omar Giron».
+- **Publicada en:** https://poliza-clara-five.vercel.app/presentacion (solo lectura: sin modo edición y con noindex). Cada lámina tiene su enlace: `…/presentacion#3`. **Para republicar tras un cambio**, desde `app/`: `npm run sync:presentacion` y luego `npx vercel deploy --prod`.
 - **Tipografía estandarizada:** cuatro fuentes con un papel fijo (Instrument Serif para títulos y cifras, Geist para el texto, Geist Mono para etiquetas y Newsreader solo para simular el texto legal). Los tamaños salen de una escala única definida al inicio de `poliza-clara.html`: título 76 · cifra 64 · afirmación 27 · título de tarjeta 26 · ítem 22 · texto 21 · detalle 17 · etiqueta 17 · chip 14. La cursiva solo va en la parte destacada de cada título. Excepciones a propósito: portada, encabezado de lámina, texto legal simulado y la maqueta del documento del cliente (lámina 7).
 - **Fuentes de las cifras:** [`docs/metricas-prototipo.md`](../metricas-prototipo.md) y [`docs/analisis-polizas.md`](../analisis-polizas.md).
 
@@ -456,3 +457,4 @@ Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la
 - 2026-11-26: lámina 7. Se quita «frente a semanas» (no es un dato medido).
 - 2026-11-26: lámina 7 con las cifras de la prueba en vivo (prompt v1.4, 9 corridas por la interfaz): 26–45 s, −90 % de palabras, 89–100 % de citas, INFLESZ 42–44 → 57–67.
 - 2026-11-26: lámina 7 con la segunda prueba en vivo, ya con el validador que acepta cifras del anexo certificado: 29–48 s, −90 %, 91–100 %, INFLESZ 42–44 → 57–68.
+- 2026-11-26: presentación publicada por enlace junto al prototipo en Vercel (/presentacion).
