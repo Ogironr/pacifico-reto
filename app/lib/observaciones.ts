@@ -46,7 +46,8 @@ export const MARCA_ANEXO = "ANEXO DE CURACIÓN CERTIFICADO POR LEGAL";
 export function separarAnexo(text: string): { base: string; anexo: string } {
   const i = text.indexOf(MARCA_ANEXO);
   if (i < 0) return { base: text, anexo: "" };
-  return { base: text.slice(0, i).trimEnd(), anexo: text.slice(i) };
+  // el anexo va como título Markdown («## ANEXO…»): los «#» no son parte de la póliza
+  return { base: text.slice(0, i).replace(/#+\s*$/, "").trimEnd(), anexo: text.slice(i) };
 }
 
 function plano(text: string): string {
@@ -265,7 +266,7 @@ export function construirAnexo(obs: Observacion[], res: Resoluciones, revisor: s
       lineas.push(`Dato del socio: para bloquear la tarjeta y avisar, el canal es ${limpio(r.valores!.canal)}.`);
     }
   }
-  return `${MARCA_ANEXO}\nRevisado por ${limpio(revisor)}. Resuelve las observaciones de la curación; donde la póliza es ambigua o remite a las condiciones particulares, prevalece este anexo.\n${lineas.map((l, k) => `${k + 1}. ${l}`).join("\n")}`;
+  return `## ${MARCA_ANEXO}\n\nRevisado por ${limpio(revisor)}. Resuelve las observaciones de la curación; donde la póliza es ambigua o remite a las condiciones particulares, prevalece este anexo.\n\n${lineas.map((l, k) => `${k + 1}. ${l}`).join("\n")}`;
 }
 
 /** Resoluciones de ejemplo para scripts de prueba (nunca las usa la interfaz por sí sola). */

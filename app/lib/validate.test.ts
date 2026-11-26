@@ -170,3 +170,19 @@ test("Cifra respaldada por el anexo de curación certificado (y no por números 
   const sin = validateItem(indexSource(base), "Te cubrimos las compras hasta 72 horas antes del bloqueo.", cita);
   assert.deepEqual(sin.cifrasSinRespaldo, ["72"]);
 });
+
+test("Cita aproximada: se ubica en el pasaje real, no en el índice que repite el título", () => {
+  const indice = "ÍNDICE\nARTÍCULO 11º AVISO DEL SINIESTRO Y PROCEDIMIENTO PARA SOLICITAR LA COBERTURA\nARTÍCULO 12º AJUSTE DE PRIMAS\n";
+  const relleno = "Texto de otras cláusulas del contrato sin relación con el siniestro. ".repeat(20);
+  const pasaje = "Para solicitar la cobertura de su siniestro deberá presentar en las oficinas de PACIFICO SEGUROS los siguientes documentos en original: reporte de siniestros, denuncia policial y estado de cuenta.";
+  const fuente = `${indice}${relleno}\n${pasaje}\n${relleno}`;
+  const idx = indexSource(fuente);
+  // la IA cambió una palabra («deberá entregar» en vez de «deberá presentar»): es aproximada
+  const cita = "Para solicitar la cobertura de su siniestro deberá entregar en las oficinas de PACIFICO SEGUROS los siguientes documentos en original: reporte de siniestros, denuncia policial y estado de cuenta.";
+  const v = validateItem(idx, "Entrega los documentos en las oficinas.", cita);
+  assert.notEqual(v.cita, "verificada"); // no es literal: lo revisa Legal
+  assert.ok(v.rango, "debe ubicar la cita");
+  const resaltado = fuente.slice(v.rango![0], v.rango![1]);
+  assert.ok(v.rango![0] > fuente.indexOf(relleno), "no debe resaltar el índice");
+  assert.match(resaltado, /deberá presentar en las oficinas/);
+});

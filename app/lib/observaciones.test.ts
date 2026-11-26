@@ -46,7 +46,7 @@ test("El anexo se agrega a la fuente y no genera observaciones nuevas", () => {
   const t = leer("tarjeta-plus");
   const obs = detectarObservaciones(t);
   const anexo = construirAnexo(obs, resolucionesDemo(obs), "Revisora Demo");
-  assert.ok(anexo.startsWith(MARCA_ANEXO));
+  assert.ok(anexo.startsWith(`## ${MARCA_ANEXO}`));
   assert.match(anexo, /el plazo es de 72 horas/);
   assert.match(anexo, /la prima del plan es S\/ 9\.90 mensuales/);
   const conAnexo = `${t}\n\n${anexo}`;

@@ -281,7 +281,7 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 | Cifra | Texto |
 |---|---|
 | 29–48 s | por póliza (3 pólizas públicas, 13–18 págs.) |
-| −90 % | palabras (~7.000 → 480–860); legibilidad INFLESZ 42–44 → 57–68 |
+| −90 % | palabras (~7.000 → 480–860); legibilidad INFLESZ 47–48 → 57–68 |
 | 91–100 % | citas literales verificadas; el resto se bloquea |
 
 
@@ -336,7 +336,7 @@ La lámina no lleva cifras. En cada columna, la métrica principal (★) y tres 
 | Siniestros avisados fuera de plazo | Sobre el total de siniestros |
 | Quejas que llegan al socio | Por socio y producto |
 
-**Si preguntan por cifras (no van en la lámina):** hoy el prototipo verifica entre 91 y 100 % de las citas y sube la legibilidad INFLESZ de 42–44 a 57–68 (prueba en vivo del 26-nov) (ver [`docs/metricas-prototipo.md`](../metricas-prototipo.md)). Las metas del piloto se fijan con los datos del grupo A.
+**Si preguntan por cifras (no van en la lámina):** hoy el prototipo verifica entre 91 y 100 % de las citas y sube la legibilidad INFLESZ de 47–48 a 57–68 (prueba en vivo del 26-nov) (ver [`docs/metricas-prototipo.md`](../metricas-prototipo.md)). Las metas del piloto se fijan con los datos del grupo A.
 
 **Afirmación:** **Negocio y cliente se miden con A/B testing.** Un grupo sigue como hoy (A) y otro usa Póliza Clara (B), al mismo tiempo. Así sabemos que la mejora viene de la solución y no de otra causa, y el grupo A nos da la línea base para fijar las metas.
 
@@ -459,3 +459,4 @@ Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la
 - 2026-11-26: lámina 7 con la segunda prueba en vivo, ya con el validador que acepta cifras del anexo certificado: 29–48 s, −90 %, 91–100 %, INFLESZ 42–44 → 57–68.
 - 2026-11-26: presentación publicada por enlace junto al prototipo en Vercel (/presentacion).
 - 2026-11-26: lámina 6. Control de «Paráfrasis imprecisa» redactado sin «Verde =».
+- 2026-11-26: curación a Markdown (sin índice ni maquetación). El INFLESZ de la póliza se mide ahora sobre el texto limpio: 47–48 (antes 42–44, distorsionado por los cortes de línea del PDF y el índice). Lámina 7 actualizada.

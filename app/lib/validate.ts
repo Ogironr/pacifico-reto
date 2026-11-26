@@ -154,6 +154,44 @@ export function indexSource(source: string): FuenteIndexada {
   return { original: source, norm: text, map, grams, anexo: lineasAnexo(source) };
 }
 
+/**
+ * Ubica una cita aproximada: cada 4-grama de la cita "vota" por dónde empezaría la cita
+ * en la fuente (su posición menos su desplazamiento dentro de la cita) y gana la zona con
+ * más votos. Así unas pocas palabras repetidas en el índice o en un título no le ganan al
+ * pasaje real, que concentra la mayoría de los 4-gramas.
+ */
+function ubicarAproximada(norm: string, words: string[], grams: string[]): [number, number] | null {
+  const largo = words.join(" ").length;
+  const votos = new Map<number, number[]>();
+  let desplaz = 0;
+  for (let k = 0; k < grams.length; k++) {
+    let pos = norm.indexOf(grams[k]);
+    for (let n = 0; pos >= 0 && n < 40; n++) {
+      const inicio = Math.max(0, pos - desplaz);
+      const zona = Math.round(inicio / 60);
+      const lista = votos.get(zona) ?? [];
+      lista.push(inicio);
+      votos.set(zona, lista);
+      pos = norm.indexOf(grams[k], pos + 1);
+    }
+    desplaz += words[k].length + 1;
+  }
+  // La zona ganadora es la que, sumando sus vecinas (el inicio puede caer en el borde), junta más votos.
+  let mejorZona: number | null = null;
+  let mejorTotal = 0;
+  for (const [zona, lista] of votos) {
+    const total = lista.length + (votos.get(zona - 1)?.length ?? 0) + (votos.get(zona + 1)?.length ?? 0);
+    if (total > mejorTotal) {
+      mejorTotal = total;
+      mejorZona = zona;
+    }
+  }
+  if (mejorZona === null) return null;
+  const inicios = [...(votos.get(mejorZona - 1) ?? []), ...(votos.get(mejorZona) ?? []), ...(votos.get(mejorZona + 1) ?? [])].sort((a, b) => a - b);
+  const inicio = inicios[Math.floor(inicios.length / 2)];
+  return [inicio, Math.min(norm.length - 1, inicio + largo - 1)];
+}
+
 export function validateItem(
   fuente: FuenteIndexada,
   textoClaro: string,
@@ -242,12 +280,9 @@ export function validateItem(
         const hits = g.filter((x) => fuente.grams.has(x)).length;
         similitud = hits / g.length;
         if (similitud >= 0.85) estado = "aproximada";
-        // ubicar aproximadamente: primer 4-grama encontrado
-        const first = g.find((x) => fuente.grams.has(x));
-        if (first && similitud >= 0.5) {
-          const i = fuente.norm.indexOf(first);
-          const end = Math.min(fuente.norm.length - 1, i + cita.length);
-          rango = [fuente.map[i], fuente.map[end] + 1];
+        if (similitud >= 0.5) {
+          const zona = ubicarAproximada(fuente.norm, words, g);
+          if (zona) rango = [fuente.map[zona[0]], fuente.map[zona[1]] + 1];
         }
       }
     }
@@ -307,7 +342,8 @@ export function anchorToSource(fuente: FuenteIndexada, citaLiteral: string): str
 
 /** Encabezados de artículos/cláusulas de la fuente, para medir cobertura. */
 export function findClauses(source: string): { ref: string; index: number }[] {
-  const re = /^\s*((?:ART[IÍ]CULO|CL[AÁ]USULA|Art[ií]culo|Cl[aá]usula)\s+\d+[°º]?(?:\.\d+)*)/gm;
+  // admite títulos en Markdown («### ARTÍCULO 5°») de la fuente curada
+  const re = /^\s*(?:#+\s*)?((?:ART[IÍ]CULO|CL[AÁ]USULA|Art[ií]culo|Cl[aá]usula)\s+\d+[°º]?(?:\.\d+)*)/gm;
   const out: { ref: string; index: number }[] = [];
   let m: RegExpExecArray | null;
   while ((m = re.exec(source))) out.push({ ref: m[1].trim(), index: m.index });

@@ -3,6 +3,7 @@ import { clasificarDocumento, detectarTensiones } from "@/lib/curate";
 import { anonimizar } from "@/lib/anonimizar";
 import { detectarObservaciones } from "@/lib/observaciones";
 import { MAX_CHARS } from "@/lib/guard";
+import { aMarkdown } from "@/lib/markdown";
 
 export const runtime = "nodejs";
 
@@ -20,7 +21,7 @@ export async function POST(req: Request) {
   if (original.length > MAX_CHARS) return Response.json({ error: "El texto supera el límite permitido." }, { status: 413 });
 
   const anon = anonimizar(original);
-  const text = anon.texto;
+  const text = aMarkdown(anon.texto).trimEnd();
   return Response.json({
     clasificacion: clasificarDocumento(text),
     tensiones: detectarTensiones(text),

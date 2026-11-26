@@ -2,6 +2,7 @@ import { clasificarDocumento, checklistSecciones } from "@/lib/curate";
 import { anonimizar } from "@/lib/anonimizar";
 import { firmarValidacion } from "@/lib/validacion";
 import { MAX_CHARS } from "@/lib/guard";
+import { aMarkdown } from "@/lib/markdown";
 import { detectarObservaciones, faltantes, construirAnexo, separarAnexo, type Resoluciones } from "@/lib/observaciones";
 
 export const runtime = "nodejs";
@@ -22,7 +23,8 @@ export async function POST(req: Request) {
   if (revisor.length < 3) return Response.json({ error: "Indica el nombre del revisor de Legal." }, { status: 400 });
 
   // Si el texto ya traía un anexo (se vuelve a certificar), se reemplaza por uno nuevo.
-  const base = separarAnexo(anonimizar((body.text ?? "").trim()).texto).base;
+  // Curación a Markdown: lo que Legal certifica es el documento limpio (sin índice ni maquetación).
+  const base = aMarkdown(separarAnexo(anonimizar((body.text ?? "").trim()).texto).base).trimEnd();
   if (base.length < 500) return Response.json({ error: "El texto es muy corto para ser una póliza." }, { status: 400 });
   if (base.length > MAX_CHARS) return Response.json({ error: "El texto supera el límite permitido." }, { status: 413 });
 

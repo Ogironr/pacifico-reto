@@ -153,7 +153,8 @@ const SECCIONES_MINIMAS: { clave: string; nombre: string; critica: boolean; re: 
 
 /** Prefiere una línea que parezca título (mayúsculas, numerada, ARTÍCULO/CAPÍTULO); si no, la primera mención. */
 function citaSeccion(text: string, re: RegExp): string | null {
-  const lineas = text.split(/\n/);
+  // la fuente curada viene en Markdown: «### ARTÍCULO 5° EXCLUSIONES» se lee sin los «#»
+  const lineas = text.split(/\n/).map((l) => l.replace(/^\s*#+\s*/, ""));
   const titulo = lineas.find((l) => {
     const t = l.trim();
     if (!re.test(t) || t.length > 140) return false;

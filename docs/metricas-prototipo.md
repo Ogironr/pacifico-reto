@@ -17,7 +17,7 @@ Desde `app/`, con la app corriendo en Docker:
 node --experimental-strip-types scripts/metrics.ts                     # métricas de los ejemplos publicados (public/samples)
 node --experimental-strip-types scripts/corte.ts ../docs/polizas <salida> 3   # prueba de corte: 3 rondas por póliza (llama al modelo)
 node --experimental-strip-types scripts/rescore.ts <salida>            # re-puntúa resultados ya generados, sin llamar al modelo
-node --experimental-strip-types --test lib/*.test.ts                   # 35 pruebas
+node --experimental-strip-types --test lib/*.test.ts                   # 41 pruebas
 node scripts/e2e-curacion.mjs                                          # candados de punta a punta, sin llamar al modelo
 ```
 
@@ -78,6 +78,23 @@ Los ajustes del validador conservan la regla central: **una cita inventada nunca
 | 2 · Anonimización | Celu: 13 datos reemplazados; el nombre del asegurado no aparece en el texto curado |
 | 3 · Fuente validada | Sin validar → 428 · texto alterado → 409 · firma falsa → 403 |
 | 4 · Secciones mínimas | Póliza incompleta: sin confirmar → 422; confirmada → 200, con la constancia firmada |
+
+## Curación a Markdown (26-nov)
+
+La curación convierte el texto del PDF en un documento Markdown limpio antes de que Legal lo certifique (`app/lib/markdown.ts`, sin IA): quita el índice y los «Página N de M», une las líneas cortadas y marca capítulos y artículos como títulos. No cambia ninguna palabra del contrato (cubierto por pruebas: 41 de 41). La fuente certificada se puede descargar en `.md` con la constancia de firma (revisor, fecha y huella).
+
+**Por qué:** el índice repetía los títulos de los artículos y el resaltado de una cita aproximada podía caer en el índice (caso real: «Presentar documentos», art. 11 de Tarjeta Plus). Además, ahora la cita aproximada se ubica por votación de 4-gramas (la zona que concentra más coincidencias), no por la primera coincidencia.
+
+**Efectos medidos (prueba en vivo, una corrida por póliza):**
+
+| Póliza | Palabras de la póliza (crudo → Markdown) | INFLESZ de la póliza (crudo → Markdown) | Citas verificadas | Artículos reflejados |
+|---|---|---|---|---|
+| Celu | 7.424 → 7.389 | 42 → 48 | 96 % | 3/24 |
+| Viajero | 4.942 → 4.915 | 44 → 47 | 100 % | 8/19 |
+| Tarjeta Plus | 8.585 → 8.428 | 44 → 48 | 100 % | 10/25 (antes /50: el índice duplicaba los artículos) |
+
+- El INFLESZ de la póliza sube porque ahora se mide sobre el texto limpio: los cortes de línea del PDF y el índice distorsionaban el conteo de oraciones. La lámina 7 usa 47–48 → 57–68.
+- Los resultados precalculados verifican igual sobre el Markdown que sobre el texto crudo (21/23, 31/34, 37/37).
 
 ## Segunda prueba en vivo: validador con cifras del anexo (26-nov, prompt v1.4)
 

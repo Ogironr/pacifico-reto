@@ -12,6 +12,7 @@ import { isBlocking, type Meta, type ReviewItem } from "@/lib/types";
 import { detectarObservaciones, faltantes, resolucionesDemo, type Observacion, type Resoluciones } from "@/lib/observaciones";
 import { GUIAS, guiaPorId } from "@/lib/guia";
 import { PLANTILLAS, plantillaPorId } from "@/lib/plantillas";
+import { aMarkdown } from "@/lib/markdown";
 
 const MAX_CHARS = 150_000;
 
@@ -116,9 +117,29 @@ export default function Home() {
     }
   }
 
+  // Fuente certificada en Markdown: el texto exacto que firmó Legal (con su anexo) y la constancia.
+  function descargarFuente() {
+    if (!validacion) return;
+    const constancia = [
+      "---",
+      `certificado_por: "${validacion.revisor}"`,
+      `fecha: "${validacion.fecha}"`,
+      `huella_sha256: "${validacion.huella}"`,
+      validacion.observacion ? `constancia: "${validacion.observacion.replace(/"/g, "'")}"` : "",
+      "---",
+      "",
+    ].filter((l, k) => l || k === 6).join("\n");
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([constancia + validacion.texto + "\n"], { type: "text/markdown" }));
+    a.download = `fuente-certificada-${validacion.huella.slice(0, 12)}.md`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 10_000);
+  }
+
   function cargarTexto(raw: string) {
+    // Curación: datos personales fuera y documento en Markdown limpio (sin índice ni maquetación).
     const a = anonimizar(raw);
-    setSource(a.texto);
+    setSource(aMarkdown(a.texto).trimEnd());
     setAnon({ total: a.total, reemplazos: a.reemplazos });
     setResol({});
     setValidacion(null);
@@ -596,6 +617,9 @@ export default function Home() {
                                 {new Date(validacion!.fecha).toLocaleString("es-PE", { dateStyle: "medium", timeStyle: "short" })} · huella {validacion!.huella.slice(0, 12)}…
                               </span>
                               {validacion!.observacion && <span className="chip warn">{validacion!.observacion}</span>}
+                              <button className="btn sm" onClick={descargarFuente} title="Fuente curada en Markdown, con el anexo y la constancia de firma">
+                                Descargar fuente certificada (.md)
+                              </button>
                             </div>
                           ) : (
                             <>
