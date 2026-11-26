@@ -1,6 +1,6 @@
 # Métricas del prototipo
 
-Última medición: 25-nov-2026. Todas las cifras de la presentación salen de aquí.
+Última medición: 26-nov-2026 (prueba en vivo por la interfaz). Todas las cifras de la presentación salen de aquí.
 
 **Alcance:** se midieron **3 pólizas públicas** pasadas por el pipeline completo:
 1. curación (tipo de documento, anonimización y checklist);
@@ -78,6 +78,23 @@ Los ajustes del validador conservan la regla central: **una cita inventada nunca
 | 2 · Anonimización | Celu: 13 datos reemplazados; el nombre del asegurado no aparece en el texto curado |
 | 3 · Fuente validada | Sin validar → 428 · texto alterado → 409 · firma falsa → 403 |
 | 4 · Secciones mínimas | Póliza incompleta: sin confirmar → 422; confirmada → 200, con la constancia firmada |
+
+## Prueba en vivo por la interfaz (26-nov, prompt v1.4, flujo de cinco pasos)
+
+**Cómo se hizo:** Playwright maneja la app en Docker como lo haría una persona: carga la póliza, completa las observaciones con las respuestas de ejemplo, certifica la fuente, elige la guía «Cercana» y genera. 3 pólizas × 3 rondas = 9 generaciones con Azure OpenAI gpt-4.1-mini. Las cifras son las que muestra la app en pantalla. Sin errores de consola.
+
+| Póliza | Ronda 1 | Ronda 2 | Ronda 3 |
+|---|---|---|---|
+| Celu Seguro (2 observaciones) | 93 % · 31 s · 496 pal. | 96 % · 38 s · 531 pal. | 96 % · 31 s · 535 pal. |
+| Viajero Seguro (3 observaciones) | 97 % · 40 s · 748 pal. | **89 %** · 26 s · 558 pal. | 100 % · 36 s · 659 pal. |
+| Protección de Tarjeta Plus (7 observaciones) | 93 % · 45 s · 922 pal. | 100 % · 42 s · 872 pal. | 100 % · 43 s · 898 pal. |
+
+(Porcentaje = citas verificadas literalmente.)
+
+- **Tiempo:** 26–45 s. **Palabras:** 20.951 → 1.961–2.166 por ronda (−90 %). **INFLESZ:** 42–44 → 57–67.
+- **Contra el criterio del consejo (≥ 94 % de citas):** 6 de 9 corridas. Con v1.3 fueron 8 de 9.
+- **Hallazgo: cifras del anexo citadas desde la cláusula original.** En Tarjeta Plus, entre 6 y 7 ítems por corrida usan cifras del socio (S/ 3000, 72 horas, 30 días) pero citan la cláusula con «XX» y no la línea del anexo; el validador los bloquea por «cifra sin respaldo» (30 a 34 de 36 a 40 ítems con cifras respaldadas). Solo la ronda 1 citó el anexo (3 ítems). Nada llega mal al cliente, pero Legal tiene más ítems por resolver. La regla 11 del prompt no basta para que el modelo cite el anexo de forma estable.
+- Estas cifras reemplazan a las de v1.3 en la lámina 7.
 
 ## Flujo de cinco pasos: observaciones y anexo de curación (25-nov, prompt v1.4)
 
