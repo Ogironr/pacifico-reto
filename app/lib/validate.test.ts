@@ -149,3 +149,24 @@ test("detecta artículos y la legibilidad del resumen supera a la de la póliza"
   const claro = readability("Si te roban el celular con violencia, te pagamos. Avisa en 48 horas. Llama al número de la póliza.").inflesz;
   assert.ok(claro > legal, `${claro} > ${legal}`);
 });
+
+test("Cifra respaldada por el anexo de curación certificado (y no por números de orden del anexo)", async () => {
+  const { MARCA_ANEXO } = await import("./observaciones.ts");
+  const base = "Se cubrirán las compras no reconocidas hasta XX horas previas al bloqueo de la tarjeta del asegurado.";
+  const anexo = `${MARCA_ANEXO}\nRevisado por Ana.\n1. Criterio de Legal: la expresión y/o se lee de forma inclusiva.\n2. Dato del socio: donde la póliza dice XX horas antes del bloqueo, el plazo es de 72 horas.`;
+  const idx = indexSource(`${base}\n\n${anexo}`);
+  const cita = "Se cubrirán las compras no reconocidas hasta XX horas previas al bloqueo";
+  const ok = validateItem(idx, "Te cubrimos las compras hasta 72 horas antes del bloqueo.", cita);
+  assert.equal(ok.cita, "verificada");
+  assert.deepEqual(ok.cifrasSinRespaldo, []);
+  assert.equal(ok.cifrasDelAnexo?.[0].cifra, "72");
+  // Una cifra que no está ni en la cita ni en el anexo sigue bloqueada.
+  const mal = validateItem(idx, "Te cubrimos las compras hasta 48 horas antes del bloqueo.", cita);
+  assert.deepEqual(mal.cifrasSinRespaldo, ["48"]);
+  // El número de orden de la línea del anexo ("2.") no respalda la cifra 2.
+  const orden = validateItem(idx, "Tienes 2 días para avisar.", cita);
+  assert.deepEqual(orden.cifrasSinRespaldo, ["2"]);
+  // Sin anexo, no cambia nada.
+  const sin = validateItem(indexSource(base), "Te cubrimos las compras hasta 72 horas antes del bloqueo.", cita);
+  assert.deepEqual(sin.cifrasSinRespaldo, ["72"]);
+});

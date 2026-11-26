@@ -1,6 +1,8 @@
 // Validador determinístico (sin IA). Es la pieza que garantiza el rigor:
 // el modelo propone, este código comprueba contra el texto fuente.
 
+import { MARCA_ANEXO } from "./observaciones.ts";
+
 export type CitaEstado = "verificada" | "aproximada" | "no_encontrada";
 
 export interface ItemValidacion {
@@ -13,6 +15,8 @@ export interface ItemValidacion {
   rango: [number, number] | null;
   /** si la cita venía en fragmentos ("…"), cuántos se verificaron literalmente y en orden */
   fragmentos?: number;
+  /** cifras que no están en la cita pero sí en una línea del anexo de curación certificado */
+  cifrasDelAnexo?: { cifra: string; linea: string }[];
 }
 
 const QUOTES = /[“”«»„‟"]/g;
@@ -129,12 +133,25 @@ export interface FuenteIndexada {
   norm: string;
   map: number[];
   grams: Set<string>;
+  /** líneas numeradas del anexo de curación (sin el número de orden), si la fuente lo trae */
+  anexo: string[];
+}
+
+/** Líneas del anexo de curación certificado por Legal: "3. Dato del socio: …" → "Dato del socio: …". */
+function lineasAnexo(source: string): string[] {
+  const i = source.indexOf(MARCA_ANEXO);
+  if (i < 0) return [];
+  return source
+    .slice(i)
+    .split(/\r?\n/)
+    .map((l) => /^\s*\d+\.\s+(.*)$/.exec(l)?.[1]?.trim() ?? "")
+    .filter((l) => l.length > 0);
 }
 
 export function indexSource(source: string): FuenteIndexada {
   const { text, map } = normalizeWithMap(source);
   const grams = new Set(ngrams(text.split(" "), 4));
-  return { original: source, norm: text, map, grams };
+  return { original: source, norm: text, map, grams, anexo: lineasAnexo(source) };
 }
 
 export function validateItem(
@@ -239,9 +256,24 @@ export function validateItem(
   // Toda cifra del texto claro debe estar respaldada por la cita.
   // En el texto claro solo se exigen cifras escritas con dígitos ("una cuenta" no es la cifra 1).
   const enCita = numbersInCita(citaLiteral);
-  const cifrasSinRespaldo = extractNumbers(textoClaro).filter((n) => !enCita.has(n));
+  const faltan = extractNumbers(textoClaro).filter((n) => !enCita.has(n));
+  // Una cifra que no está en la cita también cuenta como respaldada si está en una línea
+  // del anexo de curación: ese anexo es parte de la fuente que firmó Legal (datos del socio).
+  const cifrasDelAnexo: { cifra: string; linea: string }[] = [];
+  const cifrasSinRespaldo = faltan.filter((n) => {
+    const linea = (fuente.anexo ?? []).find((l) => numbersInCita(l).has(n));
+    if (linea) cifrasDelAnexo.push({ cifra: n, linea });
+    return !linea;
+  });
 
-  return { cita: estado, similitud, cifrasSinRespaldo, rango, ...(fragmentos ? { fragmentos } : {}) };
+  return {
+    cita: estado,
+    similitud,
+    cifrasSinRespaldo,
+    rango,
+    ...(fragmentos ? { fragmentos } : {}),
+    ...(cifrasDelAnexo.length ? { cifrasDelAnexo } : {}),
+  };
 }
 
 /**

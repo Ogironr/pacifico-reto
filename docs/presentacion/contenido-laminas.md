@@ -279,9 +279,9 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 
 | Cifra | Texto |
 |---|---|
-| 26–45 s | por póliza (3 pólizas públicas, 13–18 págs.) |
-| −90 % | palabras (~7.000 → 500–920); legibilidad INFLESZ 42–44 → 57–67 |
-| 89–100 % | citas literales verificadas; el resto se bloquea |
+| 29–48 s | por póliza (3 pólizas públicas, 13–18 págs.) |
+| −90 % | palabras (~7.000 → 480–860); legibilidad INFLESZ 42–44 → 57–68 |
+| 91–100 % | citas literales verificadas; el resto se bloquea |
 
 
 **Notas del orador (6 min, demo):**
@@ -293,7 +293,7 @@ La demo recorre los cinco pasos de la lámina 4 (la barra de arriba de la app lo
 5. **Plantilla del socio:** cambiar entre «Banco (demo)» y «Aerolínea (demo)» y exportar el HTML.
 6. **Si hay tiempo:** cargar «Ficha comercial de tarjeta · se rechaza» (bloqueo con la razón citada y la tensión del «cambiazo») y «Celu Seguro» (13 datos personales reemplazados antes de llamar al modelo).
 
-**Si preguntan por el 89 % de Viajero:** no es un error que llegue al cliente. Las citas que no se verifican literalmente (el modelo combinó textos de lugares distintos o inventó una «cita» para decir que algo no aparece) quedan bloqueadas para Legal. El porcentaje mide cuánto tiene que tocar Legal, no cuánto se equivoca el documento publicado.
+**Si preguntan por el 91 % de Viajero:** no es un error que llegue al cliente. Las citas que no se verifican literalmente (el modelo combinó textos de lugares distintos o inventó una «cita» para decir que algo no aparece) quedan bloqueadas para Legal. El porcentaje mide cuánto tiene que tocar Legal, no cuánto se equivoca el documento publicado.
 
 **Plan B:** si la demo en vivo falla o tarda más de 60 s, pasar al video grabado o usar «Usar resultado precalculado».
 
@@ -335,7 +335,7 @@ La lámina no lleva cifras. En cada columna, la métrica principal (★) y tres 
 | Siniestros avisados fuera de plazo | Sobre el total de siniestros |
 | Quejas que llegan al socio | Por socio y producto |
 
-**Si preguntan por cifras (no van en la lámina):** hoy el prototipo verifica entre 89 y 100 % de las citas y sube la legibilidad INFLESZ de 42–44 a 57–67 (prueba en vivo del 26-nov) (ver [`docs/metricas-prototipo.md`](../metricas-prototipo.md)). Las metas del piloto se fijan con los datos del grupo A.
+**Si preguntan por cifras (no van en la lámina):** hoy el prototipo verifica entre 91 y 100 % de las citas y sube la legibilidad INFLESZ de 42–44 a 57–68 (prueba en vivo del 26-nov) (ver [`docs/metricas-prototipo.md`](../metricas-prototipo.md)). Las metas del piloto se fijan con los datos del grupo A.
 
 **Afirmación:** **Negocio y cliente se miden con A/B testing.** Un grupo sigue como hoy (A) y otro usa Póliza Clara (B), al mismo tiempo. Así sabemos que la mejora viene de la solución y no de otra causa, y el grupo A nos da la línea base para fijar las metas.
 
@@ -455,3 +455,4 @@ Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la
 - 2026-11-26: lámina 7. Se quita la cifra «0 citas inventadas aceptadas»; quedan tres cifras en fila. Guion de la demo actualizado a los cinco pasos.
 - 2026-11-26: lámina 7. Se quita «frente a semanas» (no es un dato medido).
 - 2026-11-26: lámina 7 con las cifras de la prueba en vivo (prompt v1.4, 9 corridas por la interfaz): 26–45 s, −90 % de palabras, 89–100 % de citas, INFLESZ 42–44 → 57–67.
+- 2026-11-26: lámina 7 con la segunda prueba en vivo, ya con el validador que acepta cifras del anexo certificado: 29–48 s, −90 %, 91–100 %, INFLESZ 42–44 → 57–68.

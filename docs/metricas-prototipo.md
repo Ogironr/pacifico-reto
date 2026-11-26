@@ -17,7 +17,7 @@ Desde `app/`, con la app corriendo en Docker:
 node --experimental-strip-types scripts/metrics.ts                     # métricas de los ejemplos publicados (public/samples)
 node --experimental-strip-types scripts/corte.ts ../docs/polizas <salida> 3   # prueba de corte: 3 rondas por póliza (llama al modelo)
 node --experimental-strip-types scripts/rescore.ts <salida>            # re-puntúa resultados ya generados, sin llamar al modelo
-node --experimental-strip-types --test lib/*.test.ts                   # 34 pruebas
+node --experimental-strip-types --test lib/*.test.ts                   # 35 pruebas
 node scripts/e2e-curacion.mjs                                          # candados de punta a punta, sin llamar al modelo
 ```
 
@@ -79,7 +79,24 @@ Los ajustes del validador conservan la regla central: **una cita inventada nunca
 | 3 · Fuente validada | Sin validar → 428 · texto alterado → 409 · firma falsa → 403 |
 | 4 · Secciones mínimas | Póliza incompleta: sin confirmar → 422; confirmada → 200, con la constancia firmada |
 
-## Prueba en vivo por la interfaz (26-nov, prompt v1.4, flujo de cinco pasos)
+## Segunda prueba en vivo: validador con cifras del anexo (26-nov, prompt v1.4)
+
+**Qué cambió:** el validador acepta una cifra si está en su cita **o en una línea del anexo de curación** que firmó Legal (sin contar el número de orden de la línea). Sigue siendo código, sin IA; en la revisión de Legal el ítem muestra el chip «📎 Cifra del anexo certificado» con la línea de donde sale. Cubierto por pruebas (35 de 35).
+
+Mismo método: Playwright por la interfaz, 3 pólizas × 3 rondas. La ronda 2 de Celu se cortó por una caída de red del equipo (`ERR_NETWORK_IO_SUSPENDED`) y se repitió.
+
+| Póliza | Ronda 1 | Ronda 2 | Ronda 3 |
+|---|---|---|---|
+| Celu Seguro | 96 % · 29 s · 494 pal. | 96 % · 31 s · 512 pal. | **92 %** · 31 s · 483 pal. |
+| Viajero Seguro | 94 % · 30 s · 672 pal. | **91 %** · 34 s · 625 pal. | 97 % · 32 s · 652 pal. |
+| Protección de Tarjeta Plus | 97 % · 48 s · 838 pal. | 100 % · 43 s · 862 pal. | 97 % · 42 s · 812 pal. |
+
+- **Tiempo:** 29–48 s. **Palabras:** 20.951 → 1.947–2.004 por ronda (−90 %). **INFLESZ:** 42–44 → 57–68.
+- **Criterio del consejo (≥ 94 % de citas):** 7 de 9 corridas.
+- **Cifras de Tarjeta Plus:** 38 de 38, 34 de 36 y 36 de 36 ítems con cifras respaldadas (antes, 30 a 34). Entre 6 y 8 ítems por corrida se respaldan con el anexo.
+- Estas son las cifras de la lámina 7.
+
+## Primera prueba en vivo por la interfaz (26-nov, prompt v1.4, antes de ajustar el validador)
 
 **Cómo se hizo:** Playwright maneja la app en Docker como lo haría una persona: carga la póliza, completa las observaciones con las respuestas de ejemplo, certifica la fuente, elige la guía «Cercana» y genera. 3 pólizas × 3 rondas = 9 generaciones con Azure OpenAI gpt-4.1-mini. Las cifras son las que muestra la app en pantalla. Sin errores de consola.
 
@@ -94,7 +111,7 @@ Los ajustes del validador conservan la regla central: **una cita inventada nunca
 - **Tiempo:** 26–45 s. **Palabras:** 20.951 → 1.961–2.166 por ronda (−90 %). **INFLESZ:** 42–44 → 57–67.
 - **Contra el criterio del consejo (≥ 94 % de citas):** 6 de 9 corridas. Con v1.3 fueron 8 de 9.
 - **Hallazgo: cifras del anexo citadas desde la cláusula original.** En Tarjeta Plus, entre 6 y 7 ítems por corrida usan cifras del socio (S/ 3000, 72 horas, 30 días) pero citan la cláusula con «XX» y no la línea del anexo; el validador los bloquea por «cifra sin respaldo» (30 a 34 de 36 a 40 ítems con cifras respaldadas). Solo la ronda 1 citó el anexo (3 ítems). Nada llega mal al cliente, pero Legal tiene más ítems por resolver. La regla 11 del prompt no basta para que el modelo cite el anexo de forma estable.
-- Estas cifras reemplazan a las de v1.3 en la lámina 7.
+- Estas cifras se reemplazaron por las de la segunda prueba en vivo.
 
 ## Flujo de cinco pasos: observaciones y anexo de curación (25-nov, prompt v1.4)
 

@@ -866,6 +866,11 @@ function ItemCard({
         <span className="spacer" />
         {citaChip}
         {i.v.cifrasSinRespaldo.length > 0 && <span className="chip bad">Cifra sin respaldo: {i.v.cifrasSinRespaldo.join(", ")}</span>}
+        {i.v.cifrasDelAnexo && i.v.cifrasDelAnexo.length > 0 && (
+          <span className="chip neutral" title={i.v.cifrasDelAnexo.map((c) => `${c.cifra}: «${c.linea}»`).join(" · ")}>
+            📎 Cifra del anexo certificado: {i.v.cifrasDelAnexo.map((c) => c.cifra).join(", ")}
+          </span>
+        )}
         {i.citaModelo && !i.editado && <span className="chip neutral" title={`Cita propuesta por la IA: “${i.citaModelo}”`}>⚓ Anclada al texto exacto</span>}
         {i.editado && <span className="chip neutral">Editado por revisor</span>}
         {i.override && <span className="chip warn">Confirmado manualmente</span>}
