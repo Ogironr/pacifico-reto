@@ -377,7 +377,7 @@ Siete meses en tres ambientes. Tres meses de desarrollo sobre lo que ya funciona
 **Etiqueta:** 08 · Liderar al equipo que lo construye
 **Título:** Un equipo pequeño, *cada paso con dueño*
 
-**El equipo (tres grupos):**
+**El equipo (tres grupos) y los stakeholders:**
 
 | Grupo | Rol | Qué hace |
 |---|---|---|
@@ -390,6 +390,17 @@ Siete meses en tres ambientes. Tres meses de desarrollo sobre lo que ya funciona
 | Negocio · con tiempo asignado | **Legal** | Certifica fuentes, fija criterios y aprueba resúmenes |
 | Negocio · con tiempo asignado | **Marketing** | Guía de tono y glosario, una vez |
 | Negocio · con tiempo asignado | **Diseño** | Plantilla de cada socio, con los estilos que trae el PO |
+
+**Stakeholders (cuarta columna):**
+
+| Stakeholder | Qué le toca |
+|---|---|
+| **Socios comerciales** | Dan sus estilos y canal; reciben el resumen |
+| **Cumplimiento** | Audita muestras y recibe las tensiones |
+| **TI y Seguridad** | Aprueban ambientes y el uso de datos |
+| **Atención y siniestros** | Reciben los reclamos; miden si bajan |
+
+**Diseño:** fondo claro como las demás láminas: cuatro columnas con borde de color y cierre con el recuadro de afirmación.
 
 **Cómo lo lideraría:**
 1. **La IA propone, una persona firma.**
@@ -404,7 +415,7 @@ Siete meses en tres ambientes. Tres meses de desarrollo sobre lo que ya funciona
 **Línea al pie:** Prototipo hecho con: Azure OpenAI · Next.js y Docker · Claude Code para construir, con agentes de producto y QA.
 
 **Notas del orador (1 min):**
-Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la puerta a los socios, el PO es dueño del lead time y consigue con cada socio sus estilos, y el líder técnico responde por la calidad. El equipo técnico es chico: backend, frontend y un arquitecto para los ambientes y la seguridad de datos. Y negocio con tiempo asignado: Legal certifica y aprueba, Marketing hace la guía de tono una vez y Diseño arma la plantilla de cada socio. Las herramientas son las del prototipo, llevadas a tres ambientes. Lo que pido es este equipo y a Legal desde el primer día, no al final.
+Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la puerta a los socios, el PO es dueño del lead time y consigue con cada socio sus estilos, y el líder técnico responde por la calidad. El equipo técnico es chico: backend, frontend y un arquitecto para los ambientes y la seguridad de datos. Y negocio con tiempo asignado: Legal certifica y aprueba, Marketing hace la guía de tono una vez y Diseño arma la plantilla de cada socio. Afuera del equipo, pero con algo en juego, están los stakeholders: los socios, que dan sus estilos y reciben el resumen; Cumplimiento, que audita; TI y Seguridad, que aprueban los ambientes; y Atención y siniestros, que reciben los reclamos y nos dirán si bajan. Las herramientas son las del prototipo, llevadas a tres ambientes. Lo que pido es este equipo y a Legal desde el primer día, no al final.
 
 ---
 
@@ -439,3 +450,4 @@ Nueve personas y cada paso con dueño. Arriba, la dirección: el sponsor abre la
 - 2026-11-26: lámina 8. Tres niveles (proceso, negocio con lead time, cliente con cantidad de reclamos); la afirmación explica el A/B testing.
 - 2026-11-26: lámina 8. Lead time hasta la entrega del resumen aprobado al socio; «Horas de trabajo por versión» pasa a «Esfuerzo por póliza».
 - 2026-11-26: lámina 10. Equipo por roles (Sponsor, PO, Líder técnico; backend, frontend y arquitecto; Legal, Marketing y Diseño), herramientas, y sin rangos de días.
+- 2026-11-26: lámina 10. Se agregan los stakeholders y pasa al diseño claro de las demás láminas.

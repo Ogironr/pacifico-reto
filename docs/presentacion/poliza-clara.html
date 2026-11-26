@@ -216,21 +216,22 @@ b{font-weight:600;color:var(--ink)}
 .chg .chgt strong{color:#fff}
 .chg .chgl{color:#FFC2D6;font-weight:700}
 /* Equipo y liderazgo (lámina 10) */
-.team3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
-.tgrp{border-top:4px solid var(--c);background:rgba(255,255,255,.05);padding:14px 20px 8px}
-.tgrp.g1{--c:#AADDEE}.tgrp.g2{--c:#4FC3EE}.tgrp.g3{--c:#E02667}
-.tlab{display:block;font:600 15px var(--font-mono);letter-spacing:2px;text-transform:uppercase;color:var(--marker);margin-bottom:6px}
-.tgrp .tlab{color:var(--c)}
-.role{padding:8px 0;border-bottom:1px solid rgba(170,221,238,.18)}
+.team4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.tgrp{background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-top:8px solid var(--c);padding:14px 20px 6px}
+.tgrp.g1{--c:#004C66}.tgrp.g2{--c:#0099CC}.tgrp.g3{--c:#E02667}.tgrp.g4{--c:#5235A2}
+.tlab{display:block;font:600 15px var(--font-mono);letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:6px}
+.tgrp .tlab{color:var(--c);padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.role{padding:8px 0;border-bottom:1px solid var(--line)}
 .role:last-child{border-bottom:0}
-.role b{display:block;font:600 22px var(--font-body);color:#fff}
-.role span{display:block;font-size:17px;line-height:1.35;color:#C9E3EC;margin-top:2px}
+.role b{display:block;font:600 21px var(--font-body);color:var(--ink)}
+.role span{display:block;font-size:16px;line-height:1.35;color:var(--ink-2);margin-top:2px}
 .lead2{display:grid;grid-template-columns:1.25fr 1fr;gap:40px}
 .princ{margin:0;padding:0;list-style:none;counter-reset:p;display:grid;grid-template-columns:1fr 1fr;gap:6px 26px}
-.princ li{counter-increment:p;position:relative;padding-left:30px;font-size:19px;line-height:1.35;color:#D7EAF0}
-.princ li::before{content:counter(p);position:absolute;left:0;top:0;font:600 19px var(--font-mono);color:var(--marker)}
+.princ li{counter-increment:p;position:relative;padding-left:30px;font-size:19px;line-height:1.35;color:var(--ink-2)}
+.princ li b{color:var(--ink)}
+.princ li::before{content:counter(p);position:absolute;left:0;top:0;font:600 19px var(--font-mono);color:var(--blue)}
 .tools{display:flex;flex-wrap:wrap;gap:8px}
-.tools span{font:600 15px var(--font-mono);color:#fff;border:1px solid rgba(170,221,238,.45);background:rgba(170,221,238,.1);padding:6px 12px;border-radius:999px}
+.tools span{font:600 15px var(--font-mono);color:var(--deep);border:1px solid var(--marker);background:var(--cyan-light);padding:6px 12px;border-radius:999px}
 /* Cinco pasos de la solución (lámina 4) */
 .steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:30px}
 .steps5 .st{position:relative;background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-top:8px solid var(--c);padding:18px 20px 16px;display:flex;flex-direction:column;gap:8px}
@@ -746,15 +747,16 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
 <!-- =========================================================
      10 · LIDERAZGO DEL EQUIPO
      ========================================================= -->
-<section class="slide dark" aria-label="Liderazgo">
+<section class="slide" aria-label="Liderazgo">
   <div class="ruled"></div><div class="margin-line"></div>
   <div class="chrome top"><span>08 · Liderar al equipo que lo construye</span><span class="brand">Póliza Clara</span></div>
   <h2 class="title reveal">Un equipo pequeño, <em>cada paso con dueño</em></h2>
-  <div class="body" style="gap:26px">
-    <div class="team3 reveal" style="--i:1">
-      <div class="tgrp g1"><span class="tlab">Dirección</span><div class="role"><b>Sponsor</b><span>Patrocina, asegura el presupuesto y abre la puerta a los socios.</span></div><div class="role"><b>Product Owner</b><span>Dueño del backlog y del lead time. Consigue con cada socio sus estilos.</span></div><div class="role"><b>Líder técnico</b><span>Guía al equipo y responde por calidad, seguridad y entregas.</span></div></div>
-      <div class="tgrp g2"><span class="tlab">Equipo técnico</span><div class="role"><b>Desarrollador backend</b><span>Pipeline, validador, APIs y auditoría.</span></div><div class="role"><b>Desarrollador frontend</b><span>Pantallas de curación, revisión de Legal y plantillas.</span></div><div class="role"><b>Arquitecto</b><span>Integración, ambientes DEV, QA y PROD, y datos seguros.</span></div></div>
-      <div class="tgrp g3"><span class="tlab">Negocio · con tiempo asignado</span><div class="role"><b>Legal</b><span>Certifica fuentes, fija criterios y aprueba resúmenes.</span></div><div class="role"><b>Marketing</b><span>Guía de tono y glosario, una vez.</span></div><div class="role"><b>Diseño</b><span>Plantilla de cada socio, con los estilos que trae el PO.</span></div></div>
+  <div class="body" style="gap:22px">
+    <div class="team4 reveal" style="--i:1">
+      <div class="tgrp g1"><span class="tlab">Dirección</span><div class="role"><b>Sponsor</b><span>Patrocina, asegura el presupuesto y abre la puerta a los socios.</span></div><div class="role"><b>Product Owner</b><span>Dueño del backlog y del lead time. Consigue con cada socio sus estilos.</span></div><div class="role"><b>Líder técnico</b><span>Guía al equipo; responde por calidad, seguridad y entregas.</span></div></div>
+      <div class="tgrp g2"><span class="tlab">Equipo técnico</span><div class="role"><b>Dev backend</b><span>Pipeline, validador, APIs y auditoría.</span></div><div class="role"><b>Dev frontend</b><span>Curación, revisión de Legal y plantillas.</span></div><div class="role"><b>Arquitecto</b><span>Integración, ambientes DEV, QA y PROD, y datos seguros.</span></div></div>
+      <div class="tgrp g3"><span class="tlab">Negocio · tiempo asignado</span><div class="role"><b>Legal</b><span>Certifica fuentes, fija criterios y aprueba resúmenes.</span></div><div class="role"><b>Marketing</b><span>Guía de tono y glosario, una vez.</span></div><div class="role"><b>Diseño</b><span>Plantilla de cada socio, con los estilos que trae el PO.</span></div></div>
+      <div class="tgrp g4"><span class="tlab">Stakeholders</span><div class="role"><b>Socios comerciales</b><span>Dan sus estilos y canal; reciben el resumen.</span></div><div class="role"><b>Cumplimiento</b><span>Audita muestras y recibe las tensiones.</span></div><div class="role"><b>TI y Seguridad</b><span>Aprueban ambientes y el uso de datos.</span></div><div class="role"><b>Atención y siniestros</b><span>Reciben los reclamos; miden si bajan.</span></div></div>
     </div>
     <div class="lead2 reveal" style="--i:2">
       <div>
@@ -773,11 +775,11 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
         </div>
       </div>
     </div>
-    <div class="reveal" style="--i:3;border-top:1px solid rgba(170,221,238,.3);padding-top:18px;display:flex;justify-content:space-between;align-items:baseline;gap:30px">
-      <p style="font:400 38px/1.2 var(--font-display);color:#fff">Lo que pido: <em style="color:var(--marker)">este equipo y Legal desde el día uno.</em></p>
-      <p style="font:500 18px var(--font-mono);color:#9CC3D1;letter-spacing:2px;white-space:nowrap">LA IA REDACTA · LA CLÁUSULA MANDA · LEGAL FIRMA</p>
+    <div class="statement reveal" style="--i:3;padding:18px 34px;display:flex;justify-content:space-between;align-items:center;gap:30px">
+      <p><b>Lo que pido:</b> este equipo y Legal desde el día uno.</p>
+      <p style="font:500 17px var(--font-mono);letter-spacing:2px;color:var(--marker);white-space:nowrap">LA IA REDACTA · LA CLÁUSULA MANDA · LEGAL FIRMA</p>
     </div>
-    <p class="small reveal" style="--i:4;color:#9CC3D1">Prototipo hecho con: Azure OpenAI · Next.js y Docker · Claude Code para construir, con agentes de producto y QA.</p>
+    <p class="small reveal" style="--i:4;color:var(--ink-2)">Prototipo hecho con: Azure OpenAI · Next.js y Docker · Claude Code para construir, con agentes de producto y QA.</p>
   </div>
   <div class="chrome bot"><span></span><span>10 / 10</span></div>
 </section>
