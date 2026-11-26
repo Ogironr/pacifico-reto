@@ -13,7 +13,7 @@
 | Dónde | Qué falta |
 |---|---|
 | Lámina 7 | Video o enlace de la demo; nombre del `[Socio]` en la maqueta del cliente |
-| Lámina 8 | Metas `[__]`: puntos de mejora en comprensión, días de ciclo, horas por versión y socios por versión certificada |
+| Lámina 8 | Metas `[__]`: puntos de mejora en comprensión, días para publicar en el socio, horas por versión y socios por versión certificada (salen del grupo A del A/B) |
 | Lámina 9 | Meta `[__]` de socios por versión curada |
 
 ## Mapa contra el correo
@@ -306,41 +306,41 @@ Seré explícito con el límite: verde significa que la cita existe literalmente
 ## 08 · Cómo medir el éxito
 
 **Etiqueta:** 06 · Cómo medir el éxito
-**Título:** Cada dolor con su métrica, *y el rigor como límite*
+**Título:** Dos tipos de métricas: *calidad del agente e impacto con A/B*
 
-Tres columnas. En cada una, la métrica principal (★) y tres que la explican.
+**Proceso · precisión del agente** (en cada documento, automático)
 
-**Dolor 1 · Cliente y socio**
-
-| Métrica | Cómo se mide | Meta del piloto |
+| Métrica | Cómo se mide | Meta |
 |---|---|---|
-| ★ Comprensión | 5 preguntas: qué cubre, qué no y qué hacer; resumen frente a póliza | +[__] pts |
-| Reclamos «no sabía que no cubría» | Tipificación, con grupo de control | Baja |
-| Siniestros avisados fuera de plazo | % del total de siniestros | Baja |
-| Quejas que llegan al socio | Por socio y producto | Baja |
-
-**Dolor 2 · Equipo y socio**
-
-| Métrica | Cómo se mide | Meta del piloto |
-|---|---|---|
-| ★ Días de ciclo | De nueva versión de la póliza a publicada en todos sus socios | [__] |
-| Vueltas a Legal por documento | Hoy ↺ en cada cambio de tono o formato | 2 firmas (fuente y aprobación) |
-| Horas de trabajo por versión | Por rol: Legal, Marketing y Diseño | [__] h |
-| Socios por versión certificada | Una certificación sirve a varios socios | [__] |
-
-**Rigor · nunca empeora**
-
-| Métrica | Cómo se mide | Meta del piloto |
-|---|---|---|
-| ★ Diferencias resumen–póliza | Auditoría mensual de Cumplimiento, después de publicar | 0 |
-| Frases verificadas sin corrección | Validador; hoy 91–100 % | ≥ 95 % |
-| Observaciones resueltas antes de generar | Legal y el socio; lo exige el sistema | 100 % |
+| ★ Precisión de las respuestas | Frases con cita verificada sin corrección; hoy 91–100 % | ≥ 95 % |
+| Cifras con respaldo | Cada monto, plazo o teléfono está en su cita | 100 % |
+| Diferencias resumen–póliza | Auditoría mensual de Cumplimiento | 0 |
 | Legibilidad INFLESZ | Hoy 41–43 → 57–65 | ≥ 55 |
 
-**Afirmación:** **Sin línea base no prometo «de semanas a horas».** Las semanas 1–2 del piloto miden el proceso actual y ahí se fijan las metas [__]. Si el rigor empeora, no se escala.
+**A/B testing · impacto**
+
+*Cliente* (A: solo póliza · B: póliza + resumen). Responde al dolor 1.
+
+| Métrica | Cómo se mide | Meta |
+|---|---|---|
+| ★ Reclamos «no sabía que no cubría» | Por cada 1.000 pólizas | Baja |
+| Comprensión | 5 preguntas: qué cubre, qué no, qué hacer | +[__] pts |
+| Siniestros avisados fuera de plazo | % del total | Baja |
+| Quejas que llegan al socio | Por socio y producto | Baja |
+
+*Equipo* (A: flujo actual · B: Póliza Clara, asignando productos o socios a cada grupo). Responde al dolor 2.
+
+| Métrica | Cómo se mide | Meta |
+|---|---|---|
+| ★ Tiempo de simplificar | Días de nueva versión a publicada en el socio | [__] días |
+| Horas de trabajo por versión | Por rol: Legal, Marketing y Diseño | [__] h |
+| Vueltas a Legal | Por documento; hoy ↺ en cada cambio | 2 firmas |
+| Socios por versión certificada | Una certificación, varios socios | [__] |
+
+**Afirmación:** **Sin línea base no prometo «de semanas a horas».** El grupo A es la línea base: las metas [__] se fijan con sus datos. Si la precisión baja, no se escala.
 
 **Notas del orador (1 min):**
-Cada dolor tiene su métrica principal. Para el cliente, que entienda: qué cubre, qué no y qué hacer. Para el equipo, los días hasta que el socio publica, no hasta que Legal firma, porque el socio no lanza sin documento. Las otras métricas explican el porqué: si bajan las vueltas a Legal, el ciclo se acorta; si una versión certificada sirve a más socios, escala. La tercera columna es el límite: el rigor no puede empeorar. La métrica más importante ahí es cero diferencias entre el resumen y la póliza, que es justo el riesgo que pide cuidar el reto. Los corchetes se completan con datos reales de la aseguradora; no los invento.
+Separo las métricas en dos tipos. Las del proceso miden la calidad del agente en cada documento y salen solas: precisión de las citas, cifras con respaldo y legibilidad; la auditoría de Cumplimiento confirma que no haya diferencias con la póliza. Las de impacto se miden con A/B, porque solo comparando sé si el cambio viene de la solución. Con clientes: un grupo recibe solo la póliza y otro la póliza más el resumen; la métrica que manda es cuántos reclaman por «no sabía que no cubría». Con el equipo: unos productos o socios siguen el flujo actual y otros usan Póliza Clara; la métrica que manda es cuánto tarda en publicarse en el socio. El grupo A da la línea base; por eso las metas van en corchetes. Si la precisión baja, no se escala.
 
 **Fuentes:** dolores de la lámina 2; cifras de hoy en [`docs/metricas-prototipo.md`](../metricas-prototipo.md) (citas verificadas 91–100 %, INFLESZ 41–43 → 57–65). Ninguna lámina muestra SLAs ni líneas base inventados.
 
@@ -429,3 +429,4 @@ Cerrar con el pedido concreto. El equipo es pequeño a propósito: cada paso tie
 - 2026-11-25: lámina 5. Carril «Automatización + IA», caja «01 · Curación + IA» e íconos en Datos, Linaje y Modelos.
 - 2026-11-26: lámina 6. Se quita la línea del marco legal; queda en este archivo como respuesta si preguntan.
 - 2026-11-26: lámina 8. Métricas por dolor (cliente y socio; equipo y socio) y rigor como límite; días de ciclo hasta la publicación en el socio.
+- 2026-11-26: lámina 8. Métricas por tipo: proceso (precisión del agente) y A/B testing (cliente y equipo).

@@ -176,6 +176,11 @@ b{font-weight:600;color:var(--ink)}
 .mcol li .meta{font:600 18px var(--font-mono);color:var(--c);white-space:nowrap;padding-top:2px}
 .mcol li.main{background:color-mix(in srgb,var(--c) 8%,#fff);margin:8px -10px 0;padding:12px 10px}
 .mcol li.main b{font-size:23px}
+.mcols2{display:grid;grid-template-columns:1fr 2.05fr;gap:26px}
+.mcol.c4{--c:#5235A2}
+.mnote{font-size:16px;color:var(--ink-2);margin:10px 0 0}
+.mnote b{color:var(--c)}
+.mcols2 .sub2{gap:28px}
 /* Cinco pasos de la solución (lámina 4) */
 .steps5{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:30px}
 .steps5 .st{position:relative;background:rgba(255,255,255,.85);border:1.5px solid var(--line);border-top:8px solid var(--c);padding:18px 20px 16px;display:flex;flex-direction:column;gap:8px}
@@ -613,38 +618,44 @@ body.editing [contenteditable="true"]{outline:2px dashed rgba(224,38,103,.55);ou
 <section class="slide" aria-label="Medición">
   <div class="ruled"></div><div class="margin-line"></div>
   <div class="chrome top"><span>06 · Cómo medir el éxito</span><span class="brand">Póliza Clara</span></div>
-  <h2 class="title reveal">Cada dolor con su métrica, <em>y el rigor como límite</em></h2>
+  <h2 class="title reveal">Dos tipos de métricas: <em>calidad del agente e impacto con A/B</em></h2>
   <div class="body" style="gap:24px">
-    <div class="mcols reveal" style="--i:1">
-      <div class="mcol c1">
-        <div class="mhead"><span class="label">Dolor 1 · Cliente y socio</span></div>
-        <ul>
-          <li class="main"><div><b>★ Comprensión</b><small>5 preguntas: qué cubre, qué no y qué hacer; resumen frente a póliza</small></div><span class="meta">+<span class="ph">[__]</span> pts</span></li>
-          <li><div><b>Reclamos «no sabía que no cubría»</b><small>Tipificación, con grupo de control</small></div><span class="meta">Baja</span></li>
-          <li><div><b>Siniestros avisados fuera de plazo</b><small>% del total de siniestros</small></div><span class="meta">Baja</span></li>
-          <li><div><b>Quejas que llegan al socio</b><small>Por socio y producto</small></div><span class="meta">Baja</span></li>
-        </ul>
-      </div>
-      <div class="mcol c2">
-        <div class="mhead"><span class="label">Dolor 2 · Equipo y socio</span></div>
-        <ul>
-          <li class="main"><div><b>★ Días de ciclo</b><small>De nueva versión de la póliza a publicada en todos sus socios</small></div><span class="meta"><span class="ph">[__]</span></span></li>
-          <li><div><b>Vueltas a Legal por documento</b><small>Hoy ↺ en cada cambio de tono o formato</small></div><span class="meta">2 firmas</span></li>
-          <li><div><b>Horas de trabajo por versión</b><small>Por rol: Legal, Marketing y Diseño</small></div><span class="meta"><span class="ph">[__]</span> h</span></li>
-          <li><div><b>Socios por versión certificada</b><small>Una certificación sirve a varios socios</small></div><span class="meta"><span class="ph">[__]</span></span></li>
-        </ul>
-      </div>
+    <div class="mcols2 reveal" style="--i:1">
       <div class="mcol c3">
-        <div class="mhead"><span class="label">Rigor · nunca empeora</span></div>
+        <div class="mhead"><span class="label">Proceso · precisión del agente</span></div>
+        <p class="mnote">En cada documento, automático</p>
         <ul>
-          <li class="main"><div><b>★ Diferencias resumen–póliza</b><small>Auditoría mensual de Cumplimiento, después de publicar</small></div><span class="meta">0</span></li>
-          <li><div><b>Frases verificadas sin corrección</b><small>Validador; hoy 91–100 %</small></div><span class="meta">≥ 95 %</span></li>
-          <li><div><b>Observaciones resueltas antes de generar</b><small>Legal y el socio; lo exige el sistema</small></div><span class="meta">100 %</span></li>
+          <li class="main"><div><b>★ Precisión de las respuestas</b><small>Frases con cita verificada sin corrección; hoy 91–100 %</small></div><span class="meta">≥ 95 %</span></li>
+          <li><div><b>Cifras con respaldo</b><small>Cada monto, plazo o teléfono está en su cita</small></div><span class="meta">100 %</span></li>
+          <li><div><b>Diferencias resumen–póliza</b><small>Auditoría mensual de Cumplimiento</small></div><span class="meta">0</span></li>
           <li><div><b>Legibilidad INFLESZ</b><small>Hoy 41–43 → 57–65</small></div><span class="meta">≥ 55</span></li>
         </ul>
       </div>
+      <div class="mcol c4">
+        <div class="mhead"><span class="label">A/B testing · impacto</span></div>
+        <div class="sub2">
+          <div>
+            <p class="mnote"><b>Cliente</b> · A: solo póliza · B: póliza + resumen</p>
+            <ul>
+              <li class="main"><div><b>★ Reclamos «no sabía que no cubría»</b><small>Por cada 1.000 pólizas</small></div><span class="meta">Baja</span></li>
+              <li><div><b>Comprensión</b><small>5 preguntas: qué cubre, qué no, qué hacer</small></div><span class="meta">+<span class="ph">[__]</span> pts</span></li>
+              <li><div><b>Siniestros avisados fuera de plazo</b><small>% del total</small></div><span class="meta">Baja</span></li>
+              <li><div><b>Quejas que llegan al socio</b><small>Por socio y producto</small></div><span class="meta">Baja</span></li>
+            </ul>
+          </div>
+          <div>
+            <p class="mnote"><b>Equipo</b> · A: flujo actual · B: Póliza Clara</p>
+            <ul>
+              <li class="main"><div><b>★ Tiempo de simplificar</b><small>Días de nueva versión a publicada en el socio</small></div><span class="meta"><span class="ph">[__]</span> días</span></li>
+              <li><div><b>Horas de trabajo por versión</b><small>Por rol: Legal, Marketing y Diseño</small></div><span class="meta"><span class="ph">[__]</span> h</span></li>
+              <li><div><b>Vueltas a Legal</b><small>Por documento; hoy ↺ en cada cambio</small></div><span class="meta">2 firmas</span></li>
+              <li><div><b>Socios por versión certificada</b><small>Una certificación, varios socios</small></div><span class="meta"><span class="ph">[__]</span></span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="statement reveal" style="--i:2;padding:18px 34px"><p><b>Sin línea base no prometo «de semanas a horas».</b> Las semanas 1–2 del piloto miden el proceso actual y ahí se fijan las metas <span class="ph">[__]</span>. Si el rigor empeora, no se escala.</p></div>
+    <div class="statement reveal" style="--i:2;padding:18px 34px"><p><b>Sin línea base no prometo «de semanas a horas».</b> El grupo A es la línea base: las metas <span class="ph">[__]</span> se fijan con sus datos. Si la precisión baja, no se escala.</p></div>
   </div>
   <div class="chrome bot"><span></span><span>08 / 10</span></div>
 </section>
